@@ -9,17 +9,15 @@
   <a href="#how-the-atlas-is-built">Behind the build</a>
 </p>
 
-<a href="https://dewpoint-analytics.github.io/hexlah/"><img src="assets/atlas-preview.png" alt="Hexlah showing Peninsular Malaysia and Malaysian Borneo as a hex strategy map. Click to open the atlas."></a>
+<p align="center"><a href="https://dewpoint-analytics.github.io/hexlah/"><img src="assets/hexlah-reel.gif" width="100%" alt="Hexlah highlights: Mount Kinabalu, poverty across Sabah, gold per person in Sarawak, density in Kuala Lumpur, Langkawi and the durian lens. Click to open the atlas."></a></p>
 
-<p align="center"><sub>Click the map to open the live atlas.</sub></p>
+<p align="center"><sub><b>Click the reel to open the live atlas</b> · <a href="https://dewpoint-analytics.github.io/hexlah/?trailer">▶ watch the full 68-second trailer</a></sub></p>
 
 **What if you could explore Malaysia’s economy like a strategy map?** Hexlah brings that idea to life using Andrej Karpathy’s original [USACiv renderer](https://karpathy.ai/usaciv/) and real data from the Department of Statistics Malaysia (DOSM). Pan from Peninsular Malaysia to Sabah and Sarawak, hover any hex to see its district, and switch lenses to watch the country change colour, from household income and poverty to population density and the economy.
 
 **1,284 Malaysian hexes · 10 km tile radius · 160 districts · 13 states and 3 federal territories · 23 data lenses · 14 seaports**
 
 ## Watch the trailer
-
-<a href="https://dewpoint-analytics.github.io/hexlah/?trailer"><img src="assets/trailer-preview.gif" width="640" alt="Trailer preview: Sabah seen through the poverty, inequality, non-citizen and growth lenses, with district popups."></a>
 
 A 68-second fly-through, recorded straight from the atlas. It zooms in on Mount Kinabalu, opens Sabah's state panel, then tours all 23 lenses, the seaports and Langkawi with real figures: poverty and inequality across Sabah, Bintulu's gold per person, piped water in Sarawak, income and density in the Klang Valley, Port Klang's cargo, and more. **[▶ Watch the trailer in the atlas](https://dewpoint-analytics.github.io/hexlah/?trailer)**: it plays over the live map, and closing it drops you straight into Hexlah.
 
@@ -83,7 +81,7 @@ Every photo is a door: click one to fly there in the atlas.
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><a href="https://dewpoint-analytics.github.io/hexlah/#lens=tea&at=486,440,2.2"><img width="290" alt="Green BOH tea plantations across the Cameron Highlands in Pahang" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/BOH_tea_plantations%2C_Cameron_Highlands%2C_Pahang%2C_Malaysia.jpg/960px-BOH_tea_plantations%2C_Cameron_Highlands%2C_Pahang%2C_Malaysia.jpg"></a><br><strong>Cameron Highlands, Pahang</strong><br><em>“Ninety-five percent of a nation’s tea, grown in the mist.”</em><br><sub>opens the Tea lens</sub></td>
+<td align="center" valign="top" width="33%"><a href="https://dewpoint-analytics.github.io/hexlah/#lens=tea&at=486,440,2.2"><img width="290" alt="Sunrise over rolling tea rows in the Cameron Highlands, with mist in the valley" src="assets/photos/cameron-highlands.jpg"></a><br><strong>Cameron Highlands, Pahang</strong><br><em>“Ninety-five percent of a nation’s tea, grown in the mist.”</em><br><sub>opens the Tea lens</sub></td>
 <td align="center" valign="top" width="33%"><a href="https://dewpoint-analytics.github.io/hexlah/#lens=services&at=310,232,2.8"><img width="290" alt="The curved Langkawi Sky Bridge above the rainforest and the Andaman Sea" src="assets/photos/langkawi-skybridge.jpg"></a><br><strong>Sky Bridge, Langkawi</strong><br><em>“2.8 million visitors a year, and the horizon still has room for one more.”</em><br><sub>opens Services: 80% of Langkawi’s output · hover the island for visitors</sub></td>
 </tr>
 </table>
@@ -159,7 +157,7 @@ For GitHub Pages, publish from **`main` → `/docs`**. Keep `docs/index.html` an
 <summary>Photography credits</summary>
 
 - Kuala Lumpur at dusk, Petronas Twin Towers from above, Rafflesia, Langkawi Sky Bridge, the wet market, kuih and the Malaysian table: supplied by DewPoint Analytics.
-- Cameron Highlands by Vyacheslav Argenberg. [Photo](https://commons.wikimedia.org/wiki/File:BOH_tea_plantations,_Cameron_Highlands,_Pahang,_Malaysia.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Cameron Highlands sunrise by Josh Kirk. [Photo](https://unsplash.com/photos/fRVkcaBqBwU) · [Unsplash License](https://unsplash.com/license)
 - Mount Kinabalu by Lim Kelvin. [Photo](https://commons.wikimedia.org/wiki/File:Above_the_clouds_on_Mt_Kinabalu.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Mount Murud by Wilson Chin. [Photo](https://commons.wikimedia.org/wiki/File:View_of_mountain_ranges_from_the_summit_of_Mount_Murud.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Putra Mosque by Htenbos. [Photo and public-domain dedication](https://commons.wikimedia.org/wiki/File:Putrajaya_-_Putra_Mosque.jpg)
