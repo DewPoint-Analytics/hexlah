@@ -4,22 +4,17 @@
 
 <p align="center">
   <a href="https://dewpoint-analytics.github.io/hexlah/"><strong>Open the atlas ↗</strong></a> ·
-  <a href="#watch-the-trailer">Trailer</a> ·
   <a href="#explore-the-map">Explore the map</a> ·
   <a href="#how-the-atlas-is-built">Behind the build</a>
 </p>
 
-<p align="center"><a href="https://dewpoint-analytics.github.io/hexlah/"><img src="assets/hexlah-reel.gif" width="100%" alt="Hexlah highlights: Mount Kinabalu, poverty across Sabah, gold per person in Sarawak, density in Kuala Lumpur, Langkawi and the durian lens. Click to open the atlas."></a></p>
+TRAILER_VIDEO_GOES_HERE
 
-<p align="center"><sub><b>Click the reel to open the live atlas</b> · <a href="https://dewpoint-analytics.github.io/hexlah/?trailer">▶ watch the full 68-second trailer</a></sub></p>
+<p align="center"><b><a href="https://dewpoint-analytics.github.io/hexlah/">🗺️ Open the live atlas ↗</a></b></p>
 
 **What if you could explore Malaysia’s economy like a strategy map?** Hexlah brings that idea to life using Andrej Karpathy’s original [USACiv renderer](https://karpathy.ai/usaciv/) and real data from the Department of Statistics Malaysia (DOSM). Pan from Peninsular Malaysia to Sabah and Sarawak, hover any hex to see its district, and switch lenses to watch the country change colour, from household income and poverty to population density and the economy.
 
 **1,284 Malaysian hexes · 10 km tile radius · 160 districts · 13 states and 3 federal territories · 23 data lenses · 14 seaports**
-
-## Watch the trailer
-
-A 68-second fly-through, recorded straight from the atlas. It zooms in on Mount Kinabalu, opens Sabah's state panel, then tours all 23 lenses, the seaports and Langkawi with real figures: poverty and inequality across Sabah, Bintulu's gold per person, piped water in Sarawak, income and density in the Klang Valley, Port Klang's cargo, and more. **[▶ Watch the trailer in the atlas](https://dewpoint-analytics.github.io/hexlah/?trailer)**: it plays over the live map, and closing it drops you straight into Hexlah.
 
 ## Explore the map
 
