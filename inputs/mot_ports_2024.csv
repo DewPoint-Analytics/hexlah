@@ -1,0 +1,15 @@
+id,name,state,lon,lat,cargo_2023_kt,cargo_2024_kt,teu_2024,note
+klang,Port Klang,Selangor,101.32,2.99,242597,248579,14644527,Westports and Northport
+pelepas,Port of Tanjung Pelepas,Johor,103.55,1.36,148261,135372,12253309,
+bintulu,Bintulu Port,Sarawak,113.07,3.28,42803,45263,342429,LNG and palm oil
+penang,Penang Port,Pulau Pinang,100.36,5.42,32088,32333,1416450,North Butterworth Container Terminal
+johor,Johor Port,Johor,103.90,1.44,29050,29870,1059117,Pasir Gudang
+sabah,Sabah Ports,Sabah,116.08,6.08,27547,28870,501944,All Sabah Ports terminals; marker at Sapangar Bay
+kuantan,Kuantan Port,Pahang,103.43,3.97,25272,25772,147460,
+dickson,Port Dickson,Negeri Sembilan,101.79,2.52,17280,13199,,Oil terminals
+kuching,Kuching Port,Sarawak,110.42,1.58,9349,10093,305197,Senari terminal
+kemaman,Kemaman Port,Terengganu,103.45,4.25,5322,7069,,
+miri,Miri Port,Sarawak,113.98,4.43,3119,3263,27331,
+teluk_ewa,Teluk Ewa,Kedah,99.77,6.43,1931,2003,,Langkawi cement and bulk port
+rajang,Rajang Port,Sarawak,111.83,2.30,1411,1478,86311,Sibu
+tanjung_bruas,Tanjung Bruas Port,Melaka,102.15,2.22,535,504,14402,
