@@ -155,7 +155,7 @@ For GitHub Pages, publish from **`main` → `/docs`**. Keep `docs/index.html` an
 <details>
 <summary>Photography credits</summary>
 
-- Kuala Lumpur at dusk, Petronas Twin Towers from above, Rafflesia, Langkawi Sky Bridge, the wet market, kuih and the Malaysian table: supplied by DewPoint Analytics.
+
 - Cameron Highlands sunrise by Josh Kirk. [Photo](https://unsplash.com/photos/fRVkcaBqBwU) · [Unsplash License](https://unsplash.com/license)
 - Mount Kinabalu by Lim Kelvin. [Photo](https://commons.wikimedia.org/wiki/File:Above_the_clouds_on_Mt_Kinabalu.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Mount Murud by Wilson Chin. [Photo](https://commons.wikimedia.org/wiki/File:View_of_mountain_ranges_from_the_summit_of_Mount_Murud.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
