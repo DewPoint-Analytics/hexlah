@@ -1,0 +1,967 @@
+series,state,district,date,sector,value
+abs,Johor,Batu Pahat,2020-01-01,p0,14327.8642
+abs,Johor,Batu Pahat,2020-01-01,p1,2679.8127
+abs,Johor,Batu Pahat,2020-01-01,p2,16.6364
+abs,Johor,Batu Pahat,2020-01-01,p3,3950.9125
+abs,Johor,Batu Pahat,2020-01-01,p4,174.8017
+abs,Johor,Batu Pahat,2020-01-01,p5,7357.3782
+abs,Johor,Johor Bahru,2020-01-01,p0,64279.001
+abs,Johor,Johor Bahru,2020-01-01,p1,1292.7065
+abs,Johor,Johor Bahru,2020-01-01,p2,190.2128
+abs,Johor,Johor Bahru,2020-01-01,p3,21961.8593
+abs,Johor,Johor Bahru,2020-01-01,p4,2266.1614
+abs,Johor,Johor Bahru,2020-01-01,p5,37827.9486
+abs,Johor,Kluang,2020-01-01,p0,9133.62
+abs,Johor,Kluang,2020-01-01,p1,3574.71
+abs,Johor,Kluang,2020-01-01,p2,10.0725
+abs,Johor,Kluang,2020-01-01,p3,1807.6778
+abs,Johor,Kluang,2020-01-01,p4,49.7283
+abs,Johor,Kluang,2020-01-01,p5,3626.8045
+abs,Johor,Kota Tinggi,2020-01-01,p0,6356.232
+abs,Johor,Kota Tinggi,2020-01-01,p1,1951.7939
+abs,Johor,Kota Tinggi,2020-01-01,p2,177.8495
+abs,Johor,Kota Tinggi,2020-01-01,p3,673.565
+abs,Johor,Kota Tinggi,2020-01-01,p4,1132.9472
+abs,Johor,Kota Tinggi,2020-01-01,p5,2393.3618
+abs,Johor,Kulai,2020-01-01,p0,10526.6583
+abs,Johor,Kulai,2020-01-01,p1,507.9035
+abs,Johor,Kulai,2020-01-01,p2,145.7698
+abs,Johor,Kulai,2020-01-01,p3,5209.8164
+abs,Johor,Kulai,2020-01-01,p4,99.3886
+abs,Johor,Kulai,2020-01-01,p5,4407.4944
+abs,Johor,Mersing,2020-01-01,p0,1851.2352
+abs,Johor,Mersing,2020-01-01,p1,984.919
+abs,Johor,Mersing,2020-01-01,p2,22.9337
+abs,Johor,Mersing,2020-01-01,p3,156.8176
+abs,Johor,Mersing,2020-01-01,p4,
+abs,Johor,Mersing,2020-01-01,p5,675.2084
+abs,Johor,Muar,2020-01-01,p0,7204.5068
+abs,Johor,Muar,2020-01-01,p1,1083.8445
+abs,Johor,Muar,2020-01-01,p2,78.0755
+abs,Johor,Muar,2020-01-01,p3,1886.586
+abs,Johor,Muar,2020-01-01,p4,111.8168
+abs,Johor,Muar,2020-01-01,p5,3969.0632
+abs,Johor,Pontian,2020-01-01,p0,4301.9548
+abs,Johor,Pontian,2020-01-01,p1,1544.03
+abs,Johor,Pontian,2020-01-01,p2,
+abs,Johor,Pontian,2020-01-01,p3,758.4556
+abs,Johor,Pontian,2020-01-01,p4,248.2073
+abs,Johor,Pontian,2020-01-01,p5,1723.4814
+abs,Johor,Segamat,2020-01-01,p0,4922.139
+abs,Johor,Segamat,2020-01-01,p1,1587.79
+abs,Johor,Segamat,2020-01-01,p2,12.786
+abs,Johor,Segamat,2020-01-01,p3,564.2925
+abs,Johor,Segamat,2020-01-01,p4,76.6827
+abs,Johor,Segamat,2020-01-01,p5,2648.9938
+abs,Johor,Tangkak,2020-01-01,p0,5170.3524
+abs,Johor,Tangkak,2020-01-01,p1,1649.0403
+abs,Johor,Tangkak,2020-01-01,p2,
+abs,Johor,Tangkak,2020-01-01,p3,1680.7065
+abs,Johor,Tangkak,2020-01-01,p4,12.0068
+abs,Johor,Tangkak,2020-01-01,p5,1776.4319
+abs,Kedah,Baling,2020-01-01,p0,1525.7974
+abs,Kedah,Baling,2020-01-01,p1,396.3094
+abs,Kedah,Baling,2020-01-01,p2,23.8608
+abs,Kedah,Baling,2020-01-01,p3,228.838
+abs,Kedah,Baling,2020-01-01,p4,8.6473
+abs,Kedah,Baling,2020-01-01,p5,862.7873
+abs,Kedah,Bandar Baharu,2020-01-01,p0,625.6151
+abs,Kedah,Bandar Baharu,2020-01-01,p1,271.9672
+abs,Kedah,Bandar Baharu,2020-01-01,p2,0.0
+abs,Kedah,Bandar Baharu,2020-01-01,p3,30.4871
+abs,Kedah,Bandar Baharu,2020-01-01,p4,
+abs,Kedah,Bandar Baharu,2020-01-01,p5,317.8431
+abs,Kedah,Kota Setar,2020-01-01,p0,11000.6288
+abs,Kedah,Kota Setar,2020-01-01,p1,834.269
+abs,Kedah,Kota Setar,2020-01-01,p2,
+abs,Kedah,Kota Setar,2020-01-01,p3,1431.2894
+abs,Kedah,Kota Setar,2020-01-01,p4,425.5866
+abs,Kedah,Kota Setar,2020-01-01,p5,8260.2438
+abs,Kedah,Kuala Muda,2020-01-01,p0,11337.9669
+abs,Kedah,Kuala Muda,2020-01-01,p1,817.6781
+abs,Kedah,Kuala Muda,2020-01-01,p2,19.506
+abs,Kedah,Kuala Muda,2020-01-01,p3,3852.609
+abs,Kedah,Kuala Muda,2020-01-01,p4,215.1189
+abs,Kedah,Kuala Muda,2020-01-01,p5,6371.1606
+abs,Kedah,Kubang Pasu,2020-01-01,p0,3553.6538
+abs,Kedah,Kubang Pasu,2020-01-01,p1,757.9821
+abs,Kedah,Kubang Pasu,2020-01-01,p2,7.2521
+abs,Kedah,Kubang Pasu,2020-01-01,p3,527.5649
+abs,Kedah,Kubang Pasu,2020-01-01,p4,39.9057
+abs,Kedah,Kubang Pasu,2020-01-01,p5,2208.8044
+abs,Kedah,Kulim,2020-01-01,p0,10659.2995
+abs,Kedah,Kulim,2020-01-01,p1,266.0548
+abs,Kedah,Kulim,2020-01-01,p2,
+abs,Kedah,Kulim,2020-01-01,p3,7226.2967
+abs,Kedah,Kulim,2020-01-01,p4,134.5544
+abs,Kedah,Kulim,2020-01-01,p5,2927.5107
+abs,Kedah,Langkawi,2020-01-01,p0,2415.9042
+abs,Kedah,Langkawi,2020-01-01,p1,153.6691
+abs,Kedah,Langkawi,2020-01-01,p2,9.3553
+abs,Kedah,Langkawi,2020-01-01,p3,67.7226
+abs,Kedah,Langkawi,2020-01-01,p4,254.543
+abs,Kedah,Langkawi,2020-01-01,p5,1925.2244
+abs,Kedah,Padang Terap,2020-01-01,p0,868.0232
+abs,Kedah,Padang Terap,2020-01-01,p1,327.3821
+abs,Kedah,Padang Terap,2020-01-01,p2,6.3875
+abs,Kedah,Padang Terap,2020-01-01,p3,59.7273
+abs,Kedah,Padang Terap,2020-01-01,p4,
+abs,Kedah,Padang Terap,2020-01-01,p5,469.0825
+abs,Kedah,Pendang,2020-01-01,p0,1260.1074
+abs,Kedah,Pendang,2020-01-01,p1,480.7497
+abs,Kedah,Pendang,2020-01-01,p2,41.4799
+abs,Kedah,Pendang,2020-01-01,p3,17.548
+abs,Kedah,Pendang,2020-01-01,p4,
+abs,Kedah,Pendang,2020-01-01,p5,713.8043
+abs,Kedah,Pokok Sena,2020-01-01,p0,1503.4751
+abs,Kedah,Pokok Sena,2020-01-01,p1,952.0404
+abs,Kedah,Pokok Sena,2020-01-01,p2,0.0
+abs,Kedah,Pokok Sena,2020-01-01,p3,91.0773
+abs,Kedah,Pokok Sena,2020-01-01,p4,14.6556
+abs,Kedah,Pokok Sena,2020-01-01,p5,443.1238
+abs,Kedah,Sik,2020-01-01,p0,560.6324
+abs,Kedah,Sik,2020-01-01,p1,125.7669
+abs,Kedah,Sik,2020-01-01,p2,0.0
+abs,Kedah,Sik,2020-01-01,p3,45.9837
+abs,Kedah,Sik,2020-01-01,p4,
+abs,Kedah,Sik,2020-01-01,p5,385.8102
+abs,Kedah,Yan,2020-01-01,p0,731.354
+abs,Kedah,Yan,2020-01-01,p1,133.9741
+abs,Kedah,Yan,2020-01-01,p2,0.0
+abs,Kedah,Yan,2020-01-01,p3,39.6294
+abs,Kedah,Yan,2020-01-01,p4,7.0127
+abs,Kedah,Yan,2020-01-01,p5,548.3513
+abs,Kelantan,Bachok,2020-01-01,p0,1851.5688
+abs,Kelantan,Bachok,2020-01-01,p1,955.3024
+abs,Kelantan,Bachok,2020-01-01,p2,6.2103
+abs,Kelantan,Bachok,2020-01-01,p3,10.3458
+abs,Kelantan,Bachok,2020-01-01,p4,6.6879
+abs,Kelantan,Bachok,2020-01-01,p5,872.4273
+abs,Kelantan,Gua Musang,2020-01-01,p0,1629.4192
+abs,Kelantan,Gua Musang,2020-01-01,p1,803.029
+abs,Kelantan,Gua Musang,2020-01-01,p2,36.7675
+abs,Kelantan,Gua Musang,2020-01-01,p3,147.772
+abs,Kelantan,Gua Musang,2020-01-01,p4,20.637
+abs,Kelantan,Gua Musang,2020-01-01,p5,619.847
+abs,Kelantan,Jeli,2020-01-01,p0,675.8258
+abs,Kelantan,Jeli,2020-01-01,p1,359.6337
+abs,Kelantan,Jeli,2020-01-01,p2,
+abs,Kelantan,Jeli,2020-01-01,p3,16.9735
+abs,Kelantan,Jeli,2020-01-01,p4,14.4137
+abs,Kelantan,Jeli,2020-01-01,p5,284.3235
+abs,Kelantan,Kecil Lojing,2020-01-01,p0,878.8034
+abs,Kelantan,Kecil Lojing,2020-01-01,p1,831.0201
+abs,Kelantan,Kecil Lojing,2020-01-01,p2,0.0
+abs,Kelantan,Kecil Lojing,2020-01-01,p3,0.0
+abs,Kelantan,Kecil Lojing,2020-01-01,p4,
+abs,Kelantan,Kecil Lojing,2020-01-01,p5,47.5794
+abs,Kelantan,Kota Bharu,2020-01-01,p0,10490.7422
+abs,Kelantan,Kota Bharu,2020-01-01,p1,268.6457
+abs,Kelantan,Kota Bharu,2020-01-01,p2,82.4339
+abs,Kelantan,Kota Bharu,2020-01-01,p3,773.8234
+abs,Kelantan,Kota Bharu,2020-01-01,p4,276.3234
+abs,Kelantan,Kota Bharu,2020-01-01,p5,9075.8425
+abs,Kelantan,Kuala Krai,2020-01-01,p0,1506.5282
+abs,Kelantan,Kuala Krai,2020-01-01,p1,419.3196
+abs,Kelantan,Kuala Krai,2020-01-01,p2,
+abs,Kelantan,Kuala Krai,2020-01-01,p3,112.0397
+abs,Kelantan,Kuala Krai,2020-01-01,p4,42.5991
+abs,Kelantan,Kuala Krai,2020-01-01,p5,930.5734
+abs,Kelantan,Machang,2020-01-01,p0,1350.6356
+abs,Kelantan,Machang,2020-01-01,p1,524.1262
+abs,Kelantan,Machang,2020-01-01,p2,59.324
+abs,Kelantan,Machang,2020-01-01,p3,19.6315
+abs,Kelantan,Machang,2020-01-01,p4,
+abs,Kelantan,Machang,2020-01-01,p5,742.2356
+abs,Kelantan,Pasir Mas,2020-01-01,p0,1865.9363
+abs,Kelantan,Pasir Mas,2020-01-01,p1,300.5059
+abs,Kelantan,Pasir Mas,2020-01-01,p2,10.231
+abs,Kelantan,Pasir Mas,2020-01-01,p3,19.8602
+abs,Kelantan,Pasir Mas,2020-01-01,p4,7.9686
+abs,Kelantan,Pasir Mas,2020-01-01,p5,1525.8268
+abs,Kelantan,Pasir Puteh,2020-01-01,p0,1449.8489
+abs,Kelantan,Pasir Puteh,2020-01-01,p1,554.2995
+abs,Kelantan,Pasir Puteh,2020-01-01,p2,20.3292
+abs,Kelantan,Pasir Puteh,2020-01-01,p3,20.1084
+abs,Kelantan,Pasir Puteh,2020-01-01,p4,11.7249
+abs,Kelantan,Pasir Puteh,2020-01-01,p5,842.6365
+abs,Kelantan,Tanah Merah,2020-01-01,p0,1995.8433
+abs,Kelantan,Tanah Merah,2020-01-01,p1,442.0583
+abs,Kelantan,Tanah Merah,2020-01-01,p2,124.5454
+abs,Kelantan,Tanah Merah,2020-01-01,p3,82.219
+abs,Kelantan,Tanah Merah,2020-01-01,p4,6.2899
+abs,Kelantan,Tanah Merah,2020-01-01,p5,1338.6096
+abs,Kelantan,Tumpat,2020-01-01,p0,1492.5559
+abs,Kelantan,Tumpat,2020-01-01,p1,359.5627
+abs,Kelantan,Tumpat,2020-01-01,p2,
+abs,Kelantan,Tumpat,2020-01-01,p3,31.2378
+abs,Kelantan,Tumpat,2020-01-01,p4,5.0432
+abs,Kelantan,Tumpat,2020-01-01,p5,1094.2907
+abs,Melaka,Alor Gajah,2020-01-01,p0,10575.1605
+abs,Melaka,Alor Gajah,2020-01-01,p1,1886.6133
+abs,Melaka,Alor Gajah,2020-01-01,p2,42.0605
+abs,Melaka,Alor Gajah,2020-01-01,p3,4618.7657
+abs,Melaka,Alor Gajah,2020-01-01,p4,345.7992
+abs,Melaka,Alor Gajah,2020-01-01,p5,3657.284
+abs,Melaka,Jasin,2020-01-01,p0,3562.524
+abs,Melaka,Jasin,2020-01-01,p1,1378.848
+abs,Melaka,Jasin,2020-01-01,p2,8.6985
+abs,Melaka,Jasin,2020-01-01,p3,425.6803
+abs,Melaka,Jasin,2020-01-01,p4,72.6386
+abs,Melaka,Jasin,2020-01-01,p5,1672.8029
+abs,Melaka,Melaka Tengah,2020-01-01,p0,26892.764
+abs,Melaka,Melaka Tengah,2020-01-01,p1,1318.0702
+abs,Melaka,Melaka Tengah,2020-01-01,p2,8.5239
+abs,Melaka,Melaka Tengah,2020-01-01,p3,10277.9845
+abs,Melaka,Melaka Tengah,2020-01-01,p4,573.5056
+abs,Melaka,Melaka Tengah,2020-01-01,p5,14639.6061
+abs,Negeri Sembilan,Jelebu,2020-01-01,p0,1014.6141
+abs,Negeri Sembilan,Jelebu,2020-01-01,p1,418.5113
+abs,Negeri Sembilan,Jelebu,2020-01-01,p2,28.9138
+abs,Negeri Sembilan,Jelebu,2020-01-01,p3,35.6961
+abs,Negeri Sembilan,Jelebu,2020-01-01,p4,
+abs,Negeri Sembilan,Jelebu,2020-01-01,p5,522.5909
+abs,Negeri Sembilan,Jempol,2020-01-01,p0,3390.3282
+abs,Negeri Sembilan,Jempol,2020-01-01,p1,879.0359
+abs,Negeri Sembilan,Jempol,2020-01-01,p2,0.0
+abs,Negeri Sembilan,Jempol,2020-01-01,p3,652.415
+abs,Negeri Sembilan,Jempol,2020-01-01,p4,80.0866
+abs,Negeri Sembilan,Jempol,2020-01-01,p5,1737.574
+abs,Negeri Sembilan,Kuala Pilah,2020-01-01,p0,1524.4684
+abs,Negeri Sembilan,Kuala Pilah,2020-01-01,p1,359.7403
+abs,Negeri Sembilan,Kuala Pilah,2020-01-01,p2,8.5039
+abs,Negeri Sembilan,Kuala Pilah,2020-01-01,p3,128.0042
+abs,Negeri Sembilan,Kuala Pilah,2020-01-01,p4,13.4153
+abs,Negeri Sembilan,Kuala Pilah,2020-01-01,p5,999.7677
+abs,Negeri Sembilan,Port Dickson,2020-01-01,p0,7560.4802
+abs,Negeri Sembilan,Port Dickson,2020-01-01,p1,504.5508
+abs,Negeri Sembilan,Port Dickson,2020-01-01,p2,22.324
+abs,Negeri Sembilan,Port Dickson,2020-01-01,p3,3769.1605
+abs,Negeri Sembilan,Port Dickson,2020-01-01,p4,372.4001
+abs,Negeri Sembilan,Port Dickson,2020-01-01,p5,2708.8025
+abs,Negeri Sembilan,Rembau,2020-01-01,p0,1175.4004
+abs,Negeri Sembilan,Rembau,2020-01-01,p1,249.8469
+abs,Negeri Sembilan,Rembau,2020-01-01,p2,
+abs,Negeri Sembilan,Rembau,2020-01-01,p3,392.4825
+abs,Negeri Sembilan,Rembau,2020-01-01,p4,18.2096
+abs,Negeri Sembilan,Rembau,2020-01-01,p5,496.5576
+abs,Negeri Sembilan,Seremban,2020-01-01,p0,29430.6306
+abs,Negeri Sembilan,Seremban,2020-01-01,p1,441.6901
+abs,Negeri Sembilan,Seremban,2020-01-01,p2,100.2655
+abs,Negeri Sembilan,Seremban,2020-01-01,p3,11434.374
+abs,Negeri Sembilan,Seremban,2020-01-01,p4,854.7566
+abs,Negeri Sembilan,Seremban,2020-01-01,p5,16024.9653
+abs,Negeri Sembilan,Tampin,2020-01-01,p0,2240.1787
+abs,Negeri Sembilan,Tampin,2020-01-01,p1,465.3272
+abs,Negeri Sembilan,Tampin,2020-01-01,p2,37.8937
+abs,Negeri Sembilan,Tampin,2020-01-01,p3,348.8456
+abs,Negeri Sembilan,Tampin,2020-01-01,p4,28.3902
+abs,Negeri Sembilan,Tampin,2020-01-01,p5,1331.8097
+abs,Pahang,Bentong,2020-01-01,p0,6517.1955
+abs,Pahang,Bentong,2020-01-01,p1,587.6832
+abs,Pahang,Bentong,2020-01-01,p2,10.9108
+abs,Pahang,Bentong,2020-01-01,p3,726.9998
+abs,Pahang,Bentong,2020-01-01,p4,318.7721
+abs,Pahang,Bentong,2020-01-01,p5,4868.4557
+abs,Pahang,Bera,2020-01-01,p0,1898.8924
+abs,Pahang,Bera,2020-01-01,p1,1012.8338
+abs,Pahang,Bera,2020-01-01,p2,6.7397
+abs,Pahang,Bera,2020-01-01,p3,75.3943
+abs,Pahang,Bera,2020-01-01,p4,20.5067
+abs,Pahang,Bera,2020-01-01,p5,782.0303
+abs,Pahang,Cameron Highlands,2020-01-01,p0,3556.513
+abs,Pahang,Cameron Highlands,2020-01-01,p1,2619.7927
+abs,Pahang,Cameron Highlands,2020-01-01,p2,
+abs,Pahang,Cameron Highlands,2020-01-01,p3,28.7809
+abs,Pahang,Cameron Highlands,2020-01-01,p4,110.7285
+abs,Pahang,Cameron Highlands,2020-01-01,p5,795.362
+abs,Pahang,Jerantut,2020-01-01,p0,2103.9148
+abs,Pahang,Jerantut,2020-01-01,p1,971.1281
+abs,Pahang,Jerantut,2020-01-01,p2,18.1183
+abs,Pahang,Jerantut,2020-01-01,p3,298.8353
+abs,Pahang,Jerantut,2020-01-01,p4,44.8355
+abs,Pahang,Jerantut,2020-01-01,p5,769.0831
+abs,Pahang,Kuantan,2020-01-01,p0,23191.5817
+abs,Pahang,Kuantan,2020-01-01,p1,1381.1129
+abs,Pahang,Kuantan,2020-01-01,p2,293.3439
+abs,Pahang,Kuantan,2020-01-01,p3,7736.4982
+abs,Pahang,Kuantan,2020-01-01,p4,620.1002
+abs,Pahang,Kuantan,2020-01-01,p5,13113.8557
+abs,Pahang,Lipis,2020-01-01,p0,1808.9596
+abs,Pahang,Lipis,2020-01-01,p1,668.6085
+abs,Pahang,Lipis,2020-01-01,p2,242.5265
+abs,Pahang,Lipis,2020-01-01,p3,190.1941
+abs,Pahang,Lipis,2020-01-01,p4,21.5881
+abs,Pahang,Lipis,2020-01-01,p5,684.8727
+abs,Pahang,Maran,2020-01-01,p0,1807.9108
+abs,Pahang,Maran,2020-01-01,p1,562.6275
+abs,Pahang,Maran,2020-01-01,p2,
+abs,Pahang,Maran,2020-01-01,p3,385.8399
+abs,Pahang,Maran,2020-01-01,p4,49.4872
+abs,Pahang,Maran,2020-01-01,p5,807.0046
+abs,Pahang,Pekan,2020-01-01,p0,4288.2571
+abs,Pahang,Pekan,2020-01-01,p1,1075.86
+abs,Pahang,Pekan,2020-01-01,p2,
+abs,Pahang,Pekan,2020-01-01,p3,2118.5379
+abs,Pahang,Pekan,2020-01-01,p4,67.9178
+abs,Pahang,Pekan,2020-01-01,p5,1017.1318
+abs,Pahang,Raub,2020-01-01,p0,2076.4235
+abs,Pahang,Raub,2020-01-01,p1,942.3797
+abs,Pahang,Raub,2020-01-01,p2,6.9205
+abs,Pahang,Raub,2020-01-01,p3,48.7146
+abs,Pahang,Raub,2020-01-01,p4,38.3987
+abs,Pahang,Raub,2020-01-01,p5,1038.5935
+abs,Pahang,Rompin,2020-01-01,p0,3593.4472
+abs,Pahang,Rompin,2020-01-01,p1,2490.1722
+abs,Pahang,Rompin,2020-01-01,p2,
+abs,Pahang,Rompin,2020-01-01,p3,165.2962
+abs,Pahang,Rompin,2020-01-01,p4,22.5696
+abs,Pahang,Rompin,2020-01-01,p5,910.6512
+abs,Pahang,Temerloh,2020-01-01,p0,4042.3666
+abs,Pahang,Temerloh,2020-01-01,p1,689.2652
+abs,Pahang,Temerloh,2020-01-01,p2,29.6257
+abs,Pahang,Temerloh,2020-01-01,p3,470.9951
+abs,Pahang,Temerloh,2020-01-01,p4,37.0754
+abs,Pahang,Temerloh,2020-01-01,p5,2810.1432
+abs,Perak,Bagan Datuk,2020-01-01,p0,2832.4184
+abs,Perak,Bagan Datuk,2020-01-01,p1,1432.4579
+abs,Perak,Bagan Datuk,2020-01-01,p2,0.0
+abs,Perak,Bagan Datuk,2020-01-01,p3,500.0959
+abs,Perak,Bagan Datuk,2020-01-01,p4,23.9538
+abs,Perak,Bagan Datuk,2020-01-01,p5,874.5174
+abs,Perak,Batang Padang,2020-01-01,p0,2821.8528
+abs,Perak,Batang Padang,2020-01-01,p1,961.4363
+abs,Perak,Batang Padang,2020-01-01,p2,67.629
+abs,Perak,Batang Padang,2020-01-01,p3,247.2099
+abs,Perak,Batang Padang,2020-01-01,p4,60.4971
+abs,Perak,Batang Padang,2020-01-01,p5,1483.9409
+abs,Perak,Hilir Perak,2020-01-01,p0,3977.1
+abs,Perak,Hilir Perak,2020-01-01,p1,714.0669
+abs,Perak,Hilir Perak,2020-01-01,p2,
+abs,Perak,Hilir Perak,2020-01-01,p3,475.6254
+abs,Perak,Hilir Perak,2020-01-01,p4,73.1607
+abs,Perak,Hilir Perak,2020-01-01,p5,2710.3675
+abs,Perak,Hulu Perak,2020-01-01,p0,1314.3816
+abs,Perak,Hulu Perak,2020-01-01,p1,397.2989
+abs,Perak,Hulu Perak,2020-01-01,p2,74.0043
+abs,Perak,Hulu Perak,2020-01-01,p3,11.5437
+abs,Perak,Hulu Perak,2020-01-01,p4,26.6092
+abs,Perak,Hulu Perak,2020-01-01,p5,804.5214
+abs,Perak,Kampar,2020-01-01,p0,2073.9911
+abs,Perak,Kampar,2020-01-01,p1,112.4912
+abs,Perak,Kampar,2020-01-01,p2,208.7405
+abs,Perak,Kampar,2020-01-01,p3,52.0355
+abs,Perak,Kampar,2020-01-01,p4,23.1653
+abs,Perak,Kampar,2020-01-01,p5,1676.8677
+abs,Perak,Kerian,2020-01-01,p0,3353.6432
+abs,Perak,Kerian,2020-01-01,p1,931.1213
+abs,Perak,Kerian,2020-01-01,p2,
+abs,Perak,Kerian,2020-01-01,p3,583.1899
+abs,Perak,Kerian,2020-01-01,p4,68.7974
+abs,Perak,Kerian,2020-01-01,p5,1768.2162
+abs,Perak,Kinta,2020-01-01,p0,33753.1373
+abs,Perak,Kinta,2020-01-01,p1,1214.0051
+abs,Perak,Kinta,2020-01-01,p2,54.4185
+abs,Perak,Kinta,2020-01-01,p3,8504.1032
+abs,Perak,Kinta,2020-01-01,p4,1219.799
+abs,Perak,Kinta,2020-01-01,p5,22731.5781
+abs,Perak,Kuala Kangsar,2020-01-01,p0,3135.3832
+abs,Perak,Kuala Kangsar,2020-01-01,p1,558.9072
+abs,Perak,Kuala Kangsar,2020-01-01,p2,
+abs,Perak,Kuala Kangsar,2020-01-01,p3,595.0036
+abs,Perak,Kuala Kangsar,2020-01-01,p4,29.8567
+abs,Perak,Kuala Kangsar,2020-01-01,p5,1948.6924
+abs,Perak,Larut Dan Matang,2020-01-01,p0,6858.8903
+abs,Perak,Larut Dan Matang,2020-01-01,p1,1195.772
+abs,Perak,Larut Dan Matang,2020-01-01,p2,5.814
+abs,Perak,Larut Dan Matang,2020-01-01,p3,1009.4654
+abs,Perak,Larut Dan Matang,2020-01-01,p4,122.0923
+abs,Perak,Larut Dan Matang,2020-01-01,p5,4521.7596
+abs,Perak,Manjung,2020-01-01,p0,9019.8316
+abs,Perak,Manjung,2020-01-01,p1,1863.3862
+abs,Perak,Manjung,2020-01-01,p2,18.6437
+abs,Perak,Manjung,2020-01-01,p3,1752.3458
+abs,Perak,Manjung,2020-01-01,p4,283.6041
+abs,Perak,Manjung,2020-01-01,p5,5096.0988
+abs,Perak,Muallim,2020-01-01,p0,2230.9899
+abs,Perak,Muallim,2020-01-01,p1,911.6598
+abs,Perak,Muallim,2020-01-01,p2,0.0
+abs,Perak,Muallim,2020-01-01,p3,257.2815
+abs,Perak,Muallim,2020-01-01,p4,14.443
+abs,Perak,Muallim,2020-01-01,p5,1046.7641
+abs,Perak,Perak Tengah,2020-01-01,p0,2303.8226
+abs,Perak,Perak Tengah,2020-01-01,p1,801.478
+abs,Perak,Perak Tengah,2020-01-01,p2,
+abs,Perak,Perak Tengah,2020-01-01,p3,157.3665
+abs,Perak,Perak Tengah,2020-01-01,p4,103.9443
+abs,Perak,Perak Tengah,2020-01-01,p5,1239.4956
+abs,Perak,Selama,2020-01-01,p0,588.5454
+abs,Perak,Selama,2020-01-01,p1,336.2828
+abs,Perak,Selama,2020-01-01,p2,0.0
+abs,Perak,Selama,2020-01-01,p3,10.6132
+abs,Perak,Selama,2020-01-01,p4,7.4946
+abs,Perak,Selama,2020-01-01,p5,233.9994
+abs,Perlis,Perlis,2020-01-01,p0,5785.067
+abs,Perlis,Perlis,2020-01-01,p1,1087.742
+abs,Perlis,Perlis,2020-01-01,p2,30.067
+abs,Perlis,Perlis,2020-01-01,p3,443.996
+abs,Perlis,Perlis,2020-01-01,p4,150.603
+abs,Perlis,Perlis,2020-01-01,p5,4032.247
+abs,Pulau Pinang,Barat Daya,2020-01-01,p0,28222.9654
+abs,Pulau Pinang,Barat Daya,2020-01-01,p1,169.5243
+abs,Pulau Pinang,Barat Daya,2020-01-01,p2,
+abs,Pulau Pinang,Barat Daya,2020-01-01,p3,20728.8552
+abs,Pulau Pinang,Barat Daya,2020-01-01,p4,389.5519
+abs,Pulau Pinang,Barat Daya,2020-01-01,p5,6664.0303
+abs,Pulau Pinang,Seberang Perai Selatan,2020-01-01,p0,8038.9139
+abs,Pulau Pinang,Seberang Perai Selatan,2020-01-01,p1,632.8104
+abs,Pulau Pinang,Seberang Perai Selatan,2020-01-01,p2,
+abs,Pulau Pinang,Seberang Perai Selatan,2020-01-01,p3,4043.5589
+abs,Pulau Pinang,Seberang Perai Selatan,2020-01-01,p4,358.3998
+abs,Pulau Pinang,Seberang Perai Selatan,2020-01-01,p5,2944.5758
+abs,Pulau Pinang,Seberang Perai Tengah,2020-01-01,p0,26886.9163
+abs,Pulau Pinang,Seberang Perai Tengah,2020-01-01,p1,491.9237
+abs,Pulau Pinang,Seberang Perai Tengah,2020-01-01,p2,123.2908
+abs,Pulau Pinang,Seberang Perai Tengah,2020-01-01,p3,13619.3961
+abs,Pulau Pinang,Seberang Perai Tengah,2020-01-01,p4,410.0182
+abs,Pulau Pinang,Seberang Perai Tengah,2020-01-01,p5,12028.0031
+abs,Pulau Pinang,Seberang Perai Utara,2020-01-01,p0,7922.7508
+abs,Pulau Pinang,Seberang Perai Utara,2020-01-01,p1,581.0802
+abs,Pulau Pinang,Seberang Perai Utara,2020-01-01,p2,
+abs,Pulau Pinang,Seberang Perai Utara,2020-01-01,p3,2061.4304
+abs,Pulau Pinang,Seberang Perai Utara,2020-01-01,p4,158.8605
+abs,Pulau Pinang,Seberang Perai Utara,2020-01-01,p5,5071.94
+abs,Pulau Pinang,Timur Laut,2020-01-01,p0,21619.1351
+abs,Pulau Pinang,Timur Laut,2020-01-01,p1,173.5116
+abs,Pulau Pinang,Timur Laut,2020-01-01,p2,9.2362
+abs,Pulau Pinang,Timur Laut,2020-01-01,p3,1173.3294
+abs,Pulau Pinang,Timur Laut,2020-01-01,p4,917.2871
+abs,Pulau Pinang,Timur Laut,2020-01-01,p5,19270.0187
+abs,Sabah,Beaufort,2020-01-01,p0,766.6438
+abs,Sabah,Beaufort,2020-01-01,p1,207.2142
+abs,Sabah,Beaufort,2020-01-01,p2,6.2722
+abs,Sabah,Beaufort,2020-01-01,p3,24.6567
+abs,Sabah,Beaufort,2020-01-01,p4,37.1248
+abs,Sabah,Beaufort,2020-01-01,p5,487.7055
+abs,Sabah,Beluran,2020-01-01,p0,1881.6314
+abs,Sabah,Beluran,2020-01-01,p1,1378.3102
+abs,Sabah,Beluran,2020-01-01,p2,8.9731
+abs,Sabah,Beluran,2020-01-01,p3,171.7418
+abs,Sabah,Beluran,2020-01-01,p4,18.4477
+abs,Sabah,Beluran,2020-01-01,p5,300.6031
+abs,Sabah,Kalabakan,2020-01-01,p0,508.0058
+abs,Sabah,Kalabakan,2020-01-01,p1,326.8029
+abs,Sabah,Kalabakan,2020-01-01,p2,0.0
+abs,Sabah,Kalabakan,2020-01-01,p3,8.9218
+abs,Sabah,Kalabakan,2020-01-01,p4,
+abs,Sabah,Kalabakan,2020-01-01,p5,170.7664
+abs,Sabah,Keningau,2020-01-01,p0,1453.3374
+abs,Sabah,Keningau,2020-01-01,p1,341.6165
+abs,Sabah,Keningau,2020-01-01,p2,
+abs,Sabah,Keningau,2020-01-01,p3,105.5285
+abs,Sabah,Keningau,2020-01-01,p4,61.7084
+abs,Sabah,Keningau,2020-01-01,p5,934.835
+abs,Sabah,Kinabatangan,2020-01-01,p0,2518.453
+abs,Sabah,Kinabatangan,2020-01-01,p1,2058.2013
+abs,Sabah,Kinabatangan,2020-01-01,p2,12.3388
+abs,Sabah,Kinabatangan,2020-01-01,p3,42.1875
+abs,Sabah,Kinabatangan,2020-01-01,p4,6.7576
+abs,Sabah,Kinabatangan,2020-01-01,p5,397.5659
+abs,Sabah,Kota Belud,2020-01-01,p0,657.9502
+abs,Sabah,Kota Belud,2020-01-01,p1,249.4419
+abs,Sabah,Kota Belud,2020-01-01,p2,12.8094
+abs,Sabah,Kota Belud,2020-01-01,p3,14.1155
+abs,Sabah,Kota Belud,2020-01-01,p4,5.2789
+abs,Sabah,Kota Belud,2020-01-01,p5,374.886
+abs,Sabah,Kota Kinabalu,2020-01-01,p0,19966.485
+abs,Sabah,Kota Kinabalu,2020-01-01,p1,506.2752
+abs,Sabah,Kota Kinabalu,2020-01-01,p2,636.0767
+abs,Sabah,Kota Kinabalu,2020-01-01,p3,947.7255
+abs,Sabah,Kota Kinabalu,2020-01-01,p4,1068.3256
+abs,Sabah,Kota Kinabalu,2020-01-01,p5,16701.3768
+abs,Sabah,Kota Marudu,2020-01-01,p0,566.6574
+abs,Sabah,Kota Marudu,2020-01-01,p1,171.5784
+abs,Sabah,Kota Marudu,2020-01-01,p2,
+abs,Sabah,Kota Marudu,2020-01-01,p3,5.4868
+abs,Sabah,Kota Marudu,2020-01-01,p4,23.7965
+abs,Sabah,Kota Marudu,2020-01-01,p5,361.2815
+abs,Sabah,Kuala Penyu,2020-01-01,p0,155.6477
+abs,Sabah,Kuala Penyu,2020-01-01,p1,46.9516
+abs,Sabah,Kuala Penyu,2020-01-01,p2,0.0
+abs,Sabah,Kuala Penyu,2020-01-01,p3,
+abs,Sabah,Kuala Penyu,2020-01-01,p4,
+abs,Sabah,Kuala Penyu,2020-01-01,p5,102.7355
+abs,Sabah,Kudat,2020-01-01,p0,787.2896
+abs,Sabah,Kudat,2020-01-01,p1,348.5733
+abs,Sabah,Kudat,2020-01-01,p2,10.4293
+abs,Sabah,Kudat,2020-01-01,p3,11.5763
+abs,Sabah,Kudat,2020-01-01,p4,12.9812
+abs,Sabah,Kudat,2020-01-01,p5,401.3895
+abs,Sabah,Kunak,2020-01-01,p0,639.928
+abs,Sabah,Kunak,2020-01-01,p1,301.3735
+abs,Sabah,Kunak,2020-01-01,p2,0.0
+abs,Sabah,Kunak,2020-01-01,p3,30.719
+abs,Sabah,Kunak,2020-01-01,p4,
+abs,Sabah,Kunak,2020-01-01,p5,301.4155
+abs,Sabah,Lahad Datu,2020-01-01,p0,4488.866
+abs,Sabah,Lahad Datu,2020-01-01,p1,1497.8749
+abs,Sabah,Lahad Datu,2020-01-01,p2,18.4193
+abs,Sabah,Lahad Datu,2020-01-01,p3,1221.3496
+abs,Sabah,Lahad Datu,2020-01-01,p4,109.9148
+abs,Sabah,Lahad Datu,2020-01-01,p5,1614.4499
+abs,Sabah,Nabawan,2020-01-01,p0,267.6354
+abs,Sabah,Nabawan,2020-01-01,p1,161.3604
+abs,Sabah,Nabawan,2020-01-01,p2,0.0
+abs,Sabah,Nabawan,2020-01-01,p3,
+abs,Sabah,Nabawan,2020-01-01,p4,
+abs,Sabah,Nabawan,2020-01-01,p5,104.6766
+abs,Sabah,Papar,2020-01-01,p0,1397.1022
+abs,Sabah,Papar,2020-01-01,p1,213.5573
+abs,Sabah,Papar,2020-01-01,p2,
+abs,Sabah,Papar,2020-01-01,p3,52.0701
+abs,Sabah,Papar,2020-01-01,p4,56.5457
+abs,Sabah,Papar,2020-01-01,p5,1069.0146
+abs,Sabah,Penampang,2020-01-01,p0,1925.4373
+abs,Sabah,Penampang,2020-01-01,p1,19.4111
+abs,Sabah,Penampang,2020-01-01,p2,9.4309
+abs,Sabah,Penampang,2020-01-01,p3,44.3053
+abs,Sabah,Penampang,2020-01-01,p4,228.9523
+abs,Sabah,Penampang,2020-01-01,p5,1615.9209
+abs,Sabah,Pitas,2020-01-01,p0,287.2363
+abs,Sabah,Pitas,2020-01-01,p1,134.2267
+abs,Sabah,Pitas,2020-01-01,p2,15.3403
+abs,Sabah,Pitas,2020-01-01,p3,12.6801
+abs,Sabah,Pitas,2020-01-01,p4,
+abs,Sabah,Pitas,2020-01-01,p5,122.8251
+abs,Sabah,Putatan,2020-01-01,p0,521.0799
+abs,Sabah,Putatan,2020-01-01,p1,
+abs,Sabah,Putatan,2020-01-01,p2,0.0
+abs,Sabah,Putatan,2020-01-01,p3,20.1616
+abs,Sabah,Putatan,2020-01-01,p4,19.1459
+abs,Sabah,Putatan,2020-01-01,p5,477.3552
+abs,Sabah,Ranau,2020-01-01,p0,700.1255
+abs,Sabah,Ranau,2020-01-01,p1,242.2042
+abs,Sabah,Ranau,2020-01-01,p2,
+abs,Sabah,Ranau,2020-01-01,p3,
+abs,Sabah,Ranau,2020-01-01,p4,33.5534
+abs,Sabah,Ranau,2020-01-01,p5,419.9641
+abs,Sabah,Sandakan,2020-01-01,p0,7911.0978
+abs,Sabah,Sandakan,2020-01-01,p1,1384.2705
+abs,Sabah,Sandakan,2020-01-01,p2,14.6237
+abs,Sabah,Sandakan,2020-01-01,p3,1915.8383
+abs,Sabah,Sandakan,2020-01-01,p4,159.3294
+abs,Sabah,Sandakan,2020-01-01,p5,4390.457
+abs,Sabah,Semporna,2020-01-01,p0,1647.089
+abs,Sabah,Semporna,2020-01-01,p1,986.7751
+abs,Sabah,Semporna,2020-01-01,p2,
+abs,Sabah,Semporna,2020-01-01,p3,79.355
+abs,Sabah,Semporna,2020-01-01,p4,31.3186
+abs,Sabah,Semporna,2020-01-01,p5,543.9564
+abs,Sabah,Sipitang,2020-01-01,p0,506.5014
+abs,Sabah,Sipitang,2020-01-01,p1,86.3033
+abs,Sabah,Sipitang,2020-01-01,p2,
+abs,Sabah,Sipitang,2020-01-01,p3,52.8409
+abs,Sabah,Sipitang,2020-01-01,p4,124.9908
+abs,Sabah,Sipitang,2020-01-01,p5,237.8374
+abs,Sabah,Supra,2020-01-01,p0,19100.1746
+abs,Sabah,Supra,2020-01-01,p1,0.0
+abs,Sabah,Supra,2020-01-01,p2,19100.1746
+abs,Sabah,Supra,2020-01-01,p3,0.0
+abs,Sabah,Supra,2020-01-01,p4,0.0
+abs,Sabah,Supra,2020-01-01,p5,0.0
+abs,Sabah,Tambunan,2020-01-01,p0,151.1283
+abs,Sabah,Tambunan,2020-01-01,p1,40.357
+abs,Sabah,Tambunan,2020-01-01,p2,0.0
+abs,Sabah,Tambunan,2020-01-01,p3,
+abs,Sabah,Tambunan,2020-01-01,p4,
+abs,Sabah,Tambunan,2020-01-01,p5,107.5805
+abs,Sabah,Tawau,2020-01-01,p0,6535.2142
+abs,Sabah,Tawau,2020-01-01,p1,1459.656
+abs,Sabah,Tawau,2020-01-01,p2,44.5043
+abs,Sabah,Tawau,2020-01-01,p3,746.6019
+abs,Sabah,Tawau,2020-01-01,p4,111.0306
+abs,Sabah,Tawau,2020-01-01,p5,4145.2869
+abs,Sabah,Telupid,2020-01-01,p0,605.5869
+abs,Sabah,Telupid,2020-01-01,p1,174.8831
+abs,Sabah,Telupid,2020-01-01,p2,0.0
+abs,Sabah,Telupid,2020-01-01,p3,293.5688
+abs,Sabah,Telupid,2020-01-01,p4,
+abs,Sabah,Telupid,2020-01-01,p5,130.2902
+abs,Sabah,Tenom,2020-01-01,p0,402.3878
+abs,Sabah,Tenom,2020-01-01,p1,61.6128
+abs,Sabah,Tenom,2020-01-01,p2,
+abs,Sabah,Tenom,2020-01-01,p3,21.993
+abs,Sabah,Tenom,2020-01-01,p4,20.3325
+abs,Sabah,Tenom,2020-01-01,p5,294.2963
+abs,Sabah,Tongod,2020-01-01,p0,192.5608
+abs,Sabah,Tongod,2020-01-01,p1,31.2485
+abs,Sabah,Tongod,2020-01-01,p2,0.0
+abs,Sabah,Tongod,2020-01-01,p3,64.4048
+abs,Sabah,Tongod,2020-01-01,p4,5.2482
+abs,Sabah,Tongod,2020-01-01,p5,90.3884
+abs,Sabah,Tuaran,2020-01-01,p0,1298.7993
+abs,Sabah,Tuaran,2020-01-01,p1,365.962
+abs,Sabah,Tuaran,2020-01-01,p2,29.6012
+abs,Sabah,Tuaran,2020-01-01,p3,151.7225
+abs,Sabah,Tuaran,2020-01-01,p4,47.5799
+abs,Sabah,Tuaran,2020-01-01,p5,698.5548
+abs,Sarawak,Asajaya,2020-01-01,p0,335.0814
+abs,Sarawak,Asajaya,2020-01-01,p1,212.1548
+abs,Sarawak,Asajaya,2020-01-01,p2,0.0
+abs,Sarawak,Asajaya,2020-01-01,p3,
+abs,Sarawak,Asajaya,2020-01-01,p4,
+abs,Sarawak,Asajaya,2020-01-01,p5,115.8325
+abs,Sarawak,Bau,2020-01-01,p0,498.6457
+abs,Sarawak,Bau,2020-01-01,p1,125.2928
+abs,Sarawak,Bau,2020-01-01,p2,21.5225
+abs,Sarawak,Bau,2020-01-01,p3,8.7562
+abs,Sarawak,Bau,2020-01-01,p4,19.0592
+abs,Sarawak,Bau,2020-01-01,p5,323.4972
+abs,Sarawak,Belaga,2020-01-01,p0,1823.4619
+abs,Sarawak,Belaga,2020-01-01,p1,550.9333
+abs,Sarawak,Belaga,2020-01-01,p2,
+abs,Sarawak,Belaga,2020-01-01,p3,0.0
+abs,Sarawak,Belaga,2020-01-01,p4,
+abs,Sarawak,Belaga,2020-01-01,p5,1267.9752
+abs,Sarawak,Beluru,2020-01-01,p0,425.1636
+abs,Sarawak,Beluru,2020-01-01,p1,348.9671
+abs,Sarawak,Beluru,2020-01-01,p2,0.0
+abs,Sarawak,Beluru,2020-01-01,p3,0.0
+abs,Sarawak,Beluru,2020-01-01,p4,
+abs,Sarawak,Beluru,2020-01-01,p5,75.9308
+abs,Sarawak,Betong,2020-01-01,p0,773.9313
+abs,Sarawak,Betong,2020-01-01,p1,304.6996
+abs,Sarawak,Betong,2020-01-01,p2,
+abs,Sarawak,Betong,2020-01-01,p3,
+abs,Sarawak,Betong,2020-01-01,p4,270.0465
+abs,Sarawak,Betong,2020-01-01,p5,192.4991
+abs,Sarawak,Bintulu,2020-01-01,p0,35248.0715
+abs,Sarawak,Bintulu,2020-01-01,p1,1722.1158
+abs,Sarawak,Bintulu,2020-01-01,p2,74.0791
+abs,Sarawak,Bintulu,2020-01-01,p3,27438.6753
+abs,Sarawak,Bintulu,2020-01-01,p4,866.0483
+abs,Sarawak,Bintulu,2020-01-01,p5,4894.7438
+abs,Sarawak,Bukit Mabong,2020-01-01,p0,71.7428
+abs,Sarawak,Bukit Mabong,2020-01-01,p1,17.1741
+abs,Sarawak,Bukit Mabong,2020-01-01,p2,0.0
+abs,Sarawak,Bukit Mabong,2020-01-01,p3,0.0
+abs,Sarawak,Bukit Mabong,2020-01-01,p4,
+abs,Sarawak,Bukit Mabong,2020-01-01,p5,54.4056
+abs,Sarawak,Dalat,2020-01-01,p0,369.9477
+abs,Sarawak,Dalat,2020-01-01,p1,294.8955
+abs,Sarawak,Dalat,2020-01-01,p2,0.0
+abs,Sarawak,Dalat,2020-01-01,p3,
+abs,Sarawak,Dalat,2020-01-01,p4,
+abs,Sarawak,Dalat,2020-01-01,p5,71.7255
+abs,Sarawak,Daro,2020-01-01,p0,469.9616
+abs,Sarawak,Daro,2020-01-01,p1,318.6456
+abs,Sarawak,Daro,2020-01-01,p2,0.0
+abs,Sarawak,Daro,2020-01-01,p3,18.025
+abs,Sarawak,Daro,2020-01-01,p4,24.8731
+abs,Sarawak,Daro,2020-01-01,p5,108.0129
+abs,Sarawak,Julau,2020-01-01,p0,115.8674
+abs,Sarawak,Julau,2020-01-01,p1,58.9061
+abs,Sarawak,Julau,2020-01-01,p2,0.0
+abs,Sarawak,Julau,2020-01-01,p3,
+abs,Sarawak,Julau,2020-01-01,p4,
+abs,Sarawak,Julau,2020-01-01,p5,55.0729
+abs,Sarawak,Kabong,2020-01-01,p0,59.4558
+abs,Sarawak,Kabong,2020-01-01,p1,8.1863
+abs,Sarawak,Kabong,2020-01-01,p2,0.0
+abs,Sarawak,Kabong,2020-01-01,p3,
+abs,Sarawak,Kabong,2020-01-01,p4,
+abs,Sarawak,Kabong,2020-01-01,p5,50.5039
+abs,Sarawak,Kanowit,2020-01-01,p0,387.6767
+abs,Sarawak,Kanowit,2020-01-01,p1,219.4178
+abs,Sarawak,Kanowit,2020-01-01,p2,0.0
+abs,Sarawak,Kanowit,2020-01-01,p3,8.1331
+abs,Sarawak,Kanowit,2020-01-01,p4,54.357
+abs,Sarawak,Kanowit,2020-01-01,p5,105.5892
+abs,Sarawak,Kapit,2020-01-01,p0,1596.1039
+abs,Sarawak,Kapit,2020-01-01,p1,1217.4249
+abs,Sarawak,Kapit,2020-01-01,p2,30.3982
+abs,Sarawak,Kapit,2020-01-01,p3,33.8591
+abs,Sarawak,Kapit,2020-01-01,p4,130.6993
+abs,Sarawak,Kapit,2020-01-01,p5,183.1993
+abs,Sarawak,Kuching,2020-01-01,p0,26458.6842
+abs,Sarawak,Kuching,2020-01-01,p1,1028.4237
+abs,Sarawak,Kuching,2020-01-01,p2,500.1003
+abs,Sarawak,Kuching,2020-01-01,p3,3249.9106
+abs,Sarawak,Kuching,2020-01-01,p4,1175.337
+abs,Sarawak,Kuching,2020-01-01,p5,20428.9741
+abs,Sarawak,Lawas,2020-01-01,p0,369.1372
+abs,Sarawak,Lawas,2020-01-01,p1,121.9972
+abs,Sarawak,Lawas,2020-01-01,p2,
+abs,Sarawak,Lawas,2020-01-01,p3,14.6032
+abs,Sarawak,Lawas,2020-01-01,p4,28.8049
+abs,Sarawak,Lawas,2020-01-01,p5,202.6752
+abs,Sarawak,Limbang,2020-01-01,p0,459.8608
+abs,Sarawak,Limbang,2020-01-01,p1,86.777
+abs,Sarawak,Limbang,2020-01-01,p2,5.7447
+abs,Sarawak,Limbang,2020-01-01,p3,13.7725
+abs,Sarawak,Limbang,2020-01-01,p4,8.3954
+abs,Sarawak,Limbang,2020-01-01,p5,344.5215
+abs,Sarawak,Lubok Antu,2020-01-01,p0,255.7068
+abs,Sarawak,Lubok Antu,2020-01-01,p1,73.2855
+abs,Sarawak,Lubok Antu,2020-01-01,p2,0.0
+abs,Sarawak,Lubok Antu,2020-01-01,p3,44.722
+abs,Sarawak,Lubok Antu,2020-01-01,p4,
+abs,Sarawak,Lubok Antu,2020-01-01,p5,134.6538
+abs,Sarawak,Lundu,2020-01-01,p0,529.0368
+abs,Sarawak,Lundu,2020-01-01,p1,267.6412
+abs,Sarawak,Lundu,2020-01-01,p2,
+abs,Sarawak,Lundu,2020-01-01,p3,23.9043
+abs,Sarawak,Lundu,2020-01-01,p4,23.7177
+abs,Sarawak,Lundu,2020-01-01,p5,210.7484
+abs,Sarawak,Maradong,2020-01-01,p0,172.2554
+abs,Sarawak,Maradong,2020-01-01,p1,50.4976
+abs,Sarawak,Maradong,2020-01-01,p2,0.0
+abs,Sarawak,Maradong,2020-01-01,p3,
+abs,Sarawak,Maradong,2020-01-01,p4,
+abs,Sarawak,Maradong,2020-01-01,p5,116.4607
+abs,Sarawak,Marudi,2020-01-01,p0,462.9671
+abs,Sarawak,Marudi,2020-01-01,p1,187.5659
+abs,Sarawak,Marudi,2020-01-01,p2,0.0
+abs,Sarawak,Marudi,2020-01-01,p3,
+abs,Sarawak,Marudi,2020-01-01,p4,120.4425
+abs,Sarawak,Marudi,2020-01-01,p5,154.0985
+abs,Sarawak,Matu,2020-01-01,p0,363.4494
+abs,Sarawak,Matu,2020-01-01,p1,289.0327
+abs,Sarawak,Matu,2020-01-01,p2,0.0
+abs,Sarawak,Matu,2020-01-01,p3,
+abs,Sarawak,Matu,2020-01-01,p4,
+abs,Sarawak,Matu,2020-01-01,p5,69.7612
+abs,Sarawak,Miri,2020-01-01,p0,10103.8308
+abs,Sarawak,Miri,2020-01-01,p1,1464.601
+abs,Sarawak,Miri,2020-01-01,p2,336.2523
+abs,Sarawak,Miri,2020-01-01,p3,1364.4193
+abs,Sarawak,Miri,2020-01-01,p4,308.0755
+abs,Sarawak,Miri,2020-01-01,p5,6608.5962
+abs,Sarawak,Mukah,2020-01-01,p0,2412.0187
+abs,Sarawak,Mukah,2020-01-01,p1,1064.2931
+abs,Sarawak,Mukah,2020-01-01,p2,126.1562
+abs,Sarawak,Mukah,2020-01-01,p3,239.2897
+abs,Sarawak,Mukah,2020-01-01,p4,513.0952
+abs,Sarawak,Mukah,2020-01-01,p5,466.926
+abs,Sarawak,Pakan,2020-01-01,p0,63.4752
+abs,Sarawak,Pakan,2020-01-01,p1,9.0288
+abs,Sarawak,Pakan,2020-01-01,p2,0.0
+abs,Sarawak,Pakan,2020-01-01,p3,0.0
+abs,Sarawak,Pakan,2020-01-01,p4,6.8914
+abs,Sarawak,Pakan,2020-01-01,p5,47.4393
+abs,Sarawak,Pusa,2020-01-01,p0,72.1176
+abs,Sarawak,Pusa,2020-01-01,p1,15.9729
+abs,Sarawak,Pusa,2020-01-01,p2,0.0
+abs,Sarawak,Pusa,2020-01-01,p3,
+abs,Sarawak,Pusa,2020-01-01,p4,
+abs,Sarawak,Pusa,2020-01-01,p5,55.6936
+abs,Sarawak,Samarahan,2020-01-01,p0,1799.7432
+abs,Sarawak,Samarahan,2020-01-01,p1,317.7485
+abs,Sarawak,Samarahan,2020-01-01,p2,29.8876
+abs,Sarawak,Samarahan,2020-01-01,p3,44.7567
+abs,Sarawak,Samarahan,2020-01-01,p4,190.0354
+abs,Sarawak,Samarahan,2020-01-01,p5,1215.4242
+abs,Sarawak,Saratok,2020-01-01,p0,394.9447
+abs,Sarawak,Saratok,2020-01-01,p1,202.9908
+abs,Sarawak,Saratok,2020-01-01,p2,0.0
+abs,Sarawak,Saratok,2020-01-01,p3,10.2173
+abs,Sarawak,Saratok,2020-01-01,p4,
+abs,Sarawak,Saratok,2020-01-01,p5,179.8456
+abs,Sarawak,Sarikei,2020-01-01,p0,996.1886
+abs,Sarawak,Sarikei,2020-01-01,p1,367.8374
+abs,Sarawak,Sarikei,2020-01-01,p2,0.0
+abs,Sarawak,Sarikei,2020-01-01,p3,47.7295
+abs,Sarawak,Sarikei,2020-01-01,p4,62.7848
+abs,Sarawak,Sarikei,2020-01-01,p5,516.6512
+abs,Sarawak,Sebauh,2020-01-01,p0,424.2084
+abs,Sarawak,Sebauh,2020-01-01,p1,277.3588
+abs,Sarawak,Sebauh,2020-01-01,p2,0.0
+abs,Sarawak,Sebauh,2020-01-01,p3,0.0
+abs,Sarawak,Sebauh,2020-01-01,p4,
+abs,Sarawak,Sebauh,2020-01-01,p5,146.2146
+abs,Sarawak,Selangau,2020-01-01,p0,209.3725
+abs,Sarawak,Selangau,2020-01-01,p1,113.516
+abs,Sarawak,Selangau,2020-01-01,p2,0.0
+abs,Sarawak,Selangau,2020-01-01,p3,
+abs,Sarawak,Selangau,2020-01-01,p4,
+abs,Sarawak,Selangau,2020-01-01,p5,92.441
+abs,Sarawak,Serian,2020-01-01,p0,932.9665
+abs,Sarawak,Serian,2020-01-01,p1,381.0677
+abs,Sarawak,Serian,2020-01-01,p2,8.3499
+abs,Sarawak,Serian,2020-01-01,p3,9.3966
+abs,Sarawak,Serian,2020-01-01,p4,7.2583
+abs,Sarawak,Serian,2020-01-01,p5,525.8856
+abs,Sarawak,Sibu,2020-01-01,p0,8279.2334
+abs,Sarawak,Sibu,2020-01-01,p1,1200.7154
+abs,Sarawak,Sibu,2020-01-01,p2,33.7484
+abs,Sarawak,Sibu,2020-01-01,p3,808.5525
+abs,Sarawak,Sibu,2020-01-01,p4,197.471
+abs,Sarawak,Sibu,2020-01-01,p5,6017.187
+abs,Sarawak,Simunjan,2020-01-01,p0,524.5008
+abs,Sarawak,Simunjan,2020-01-01,p1,331.1812
+abs,Sarawak,Simunjan,2020-01-01,p2,0.0
+abs,Sarawak,Simunjan,2020-01-01,p3,5.9097
+abs,Sarawak,Simunjan,2020-01-01,p4,
+abs,Sarawak,Simunjan,2020-01-01,p5,182.3852
+abs,Sarawak,Song,2020-01-01,p0,312.3489
+abs,Sarawak,Song,2020-01-01,p1,254.7434
+abs,Sarawak,Song,2020-01-01,p2,0.0
+abs,Sarawak,Song,2020-01-01,p3,0.0
+abs,Sarawak,Song,2020-01-01,p4,
+abs,Sarawak,Song,2020-01-01,p5,57.1576
+abs,Sarawak,Sri Aman,2020-01-01,p0,783.9634
+abs,Sarawak,Sri Aman,2020-01-01,p1,345.8105
+abs,Sarawak,Sri Aman,2020-01-01,p2,5.3293
+abs,Sarawak,Sri Aman,2020-01-01,p3,6.173
+abs,Sarawak,Sri Aman,2020-01-01,p4,21.4538
+abs,Sarawak,Sri Aman,2020-01-01,p5,404.4775
+abs,Sarawak,Subis,2020-01-01,p0,867.81
+abs,Sarawak,Subis,2020-01-01,p1,668.9513
+abs,Sarawak,Subis,2020-01-01,p2,0.0
+abs,Sarawak,Subis,2020-01-01,p3,6.7711
+abs,Sarawak,Subis,2020-01-01,p4,
+abs,Sarawak,Subis,2020-01-01,p5,191.1886
+abs,Sarawak,Supra,2020-01-01,p0,27408.8001
+abs,Sarawak,Supra,2020-01-01,p1,0.0
+abs,Sarawak,Supra,2020-01-01,p2,27408.8001
+abs,Sarawak,Supra,2020-01-01,p3,0.0
+abs,Sarawak,Supra,2020-01-01,p4,0.0
+abs,Sarawak,Supra,2020-01-01,p5,0.0
+abs,Sarawak,Tanjung Manis,2020-01-01,p0,148.518
+abs,Sarawak,Tanjung Manis,2020-01-01,p1,70.8034
+abs,Sarawak,Tanjung Manis,2020-01-01,p2,0.0
+abs,Sarawak,Tanjung Manis,2020-01-01,p3,
+abs,Sarawak,Tanjung Manis,2020-01-01,p4,22.3553
+abs,Sarawak,Tanjung Manis,2020-01-01,p5,54.6042
+abs,Sarawak,Tatau,2020-01-01,p0,416.6217
+abs,Sarawak,Tatau,2020-01-01,p1,264.1516
+abs,Sarawak,Tatau,2020-01-01,p2,5.1051
+abs,Sarawak,Tatau,2020-01-01,p3,15.0422
+abs,Sarawak,Tatau,2020-01-01,p4,
+abs,Sarawak,Tatau,2020-01-01,p5,131.4718
+abs,Sarawak,Tebedu,2020-01-01,p0,71.173
+abs,Sarawak,Tebedu,2020-01-01,p1,14.8598
+abs,Sarawak,Tebedu,2020-01-01,p2,0.0
+abs,Sarawak,Tebedu,2020-01-01,p3,
+abs,Sarawak,Tebedu,2020-01-01,p4,
+abs,Sarawak,Tebedu,2020-01-01,p5,55.8583
+abs,Sarawak,Telang Usan,2020-01-01,p0,88.2438
+abs,Sarawak,Telang Usan,2020-01-01,p1,37.7966
+abs,Sarawak,Telang Usan,2020-01-01,p2,0.0
+abs,Sarawak,Telang Usan,2020-01-01,p3,
+abs,Sarawak,Telang Usan,2020-01-01,p4,
+abs,Sarawak,Telang Usan,2020-01-01,p5,49.9731
+abs,Selangor,Gombak,2020-01-01,p0,27484.4903
+abs,Selangor,Gombak,2020-01-01,p1,141.7109
+abs,Selangor,Gombak,2020-01-01,p2,56.0406
+abs,Selangor,Gombak,2020-01-01,p3,7506.3691
+abs,Selangor,Gombak,2020-01-01,p4,917.1355
+abs,Selangor,Gombak,2020-01-01,p5,18189.5197
+abs,Selangor,Klang,2020-01-01,p0,50234.422
+abs,Selangor,Klang,2020-01-01,p1,557.4648
+abs,Selangor,Klang,2020-01-01,p2,23.3675
+abs,Selangor,Klang,2020-01-01,p3,18567.1912
+abs,Selangor,Klang,2020-01-01,p4,1804.3456
+abs,Selangor,Klang,2020-01-01,p5,28033.9912
+abs,Selangor,Kuala Langat,2020-01-01,p0,10351.0176
+abs,Selangor,Kuala Langat,2020-01-01,p1,660.7647
+abs,Selangor,Kuala Langat,2020-01-01,p2,189.5642
+abs,Selangor,Kuala Langat,2020-01-01,p3,4247.862
+abs,Selangor,Kuala Langat,2020-01-01,p4,774.1114
+abs,Selangor,Kuala Langat,2020-01-01,p5,4223.507
+abs,Selangor,Kuala Selangor,2020-01-01,p0,5328.5071
+abs,Selangor,Kuala Selangor,2020-01-01,p1,977.1395
+abs,Selangor,Kuala Selangor,2020-01-01,p2,12.355
+abs,Selangor,Kuala Selangor,2020-01-01,p3,1003.9197
+abs,Selangor,Kuala Selangor,2020-01-01,p4,266.2048
+abs,Selangor,Kuala Selangor,2020-01-01,p5,2990.8241
+abs,Selangor,Petaling,2020-01-01,p0,165748.2258
+abs,Selangor,Petaling,2020-01-01,p1,42.0339
+abs,Selangor,Petaling,2020-01-01,p2,163.5768
+abs,Selangor,Petaling,2020-01-01,p3,43112.7464
+abs,Selangor,Petaling,2020-01-01,p4,11127.7732
+abs,Selangor,Petaling,2020-01-01,p5,107516.087
+abs,Selangor,Sabak Bernam,2020-01-01,p0,2253.3286
+abs,Selangor,Sabak Bernam,2020-01-01,p1,918.1136
+abs,Selangor,Sabak Bernam,2020-01-01,p2,0.0
+abs,Selangor,Sabak Bernam,2020-01-01,p3,106.349
+abs,Selangor,Sabak Bernam,2020-01-01,p4,47.1119
+abs,Selangor,Sabak Bernam,2020-01-01,p5,1162.8559
+abs,Selangor,Sepang,2020-01-01,p0,12628.4314
+abs,Selangor,Sepang,2020-01-01,p1,281.3728
+abs,Selangor,Sepang,2020-01-01,p2,29.4512
+abs,Selangor,Sepang,2020-01-01,p3,469.0411
+abs,Selangor,Sepang,2020-01-01,p4,1993.4264
+abs,Selangor,Sepang,2020-01-01,p5,9739.5535
+abs,Selangor,Ulu Langat,2020-01-01,p0,42308.7658
+abs,Selangor,Ulu Langat,2020-01-01,p1,396.7484
+abs,Selangor,Ulu Langat,2020-01-01,p2,278.1527
+abs,Selangor,Ulu Langat,2020-01-01,p3,14128.0459
+abs,Selangor,Ulu Langat,2020-01-01,p4,1571.8298
+abs,Selangor,Ulu Langat,2020-01-01,p5,24975.7718
+abs,Selangor,Ulu Selangor,2020-01-01,p0,10468.1113
+abs,Selangor,Ulu Selangor,2020-01-01,p1,745.8728
+abs,Selangor,Ulu Selangor,2020-01-01,p2,
+abs,Selangor,Ulu Selangor,2020-01-01,p3,5972.1031
+abs,Selangor,Ulu Selangor,2020-01-01,p4,162.997
+abs,Selangor,Ulu Selangor,2020-01-01,p5,3295.3265
+abs,Terengganu,Besut,2020-01-01,p0,2050.4281
+abs,Terengganu,Besut,2020-01-01,p1,304.8443
+abs,Terengganu,Besut,2020-01-01,p2,9.9974
+abs,Terengganu,Besut,2020-01-01,p3,267.1501
+abs,Terengganu,Besut,2020-01-01,p4,38.2602
+abs,Terengganu,Besut,2020-01-01,p5,1429.181
+abs,Terengganu,Dungun,2020-01-01,p0,3183.2993
+abs,Terengganu,Dungun,2020-01-01,p1,598.5443
+abs,Terengganu,Dungun,2020-01-01,p2,10.1969
+abs,Terengganu,Dungun,2020-01-01,p3,130.9843
+abs,Terengganu,Dungun,2020-01-01,p4,28.9846
+abs,Terengganu,Dungun,2020-01-01,p5,2413.493
+abs,Terengganu,Hulu Terengganu,2020-01-01,p0,1311.9714
+abs,Terengganu,Hulu Terengganu,2020-01-01,p1,370.7322
+abs,Terengganu,Hulu Terengganu,2020-01-01,p2,
+abs,Terengganu,Hulu Terengganu,2020-01-01,p3,65.4121
+abs,Terengganu,Hulu Terengganu,2020-01-01,p4,53.2921
+abs,Terengganu,Hulu Terengganu,2020-01-01,p5,821.1313
+abs,Terengganu,Kemaman,2020-01-01,p0,17515.874
+abs,Terengganu,Kemaman,2020-01-01,p1,690.7372
+abs,Terengganu,Kemaman,2020-01-01,p2,108.7879
+abs,Terengganu,Kemaman,2020-01-01,p3,11074.9776
+abs,Terengganu,Kemaman,2020-01-01,p4,461.6511
+abs,Terengganu,Kemaman,2020-01-01,p5,5156.1752
+abs,Terengganu,Kuala Nerus,2020-01-01,p0,1427.1593
+abs,Terengganu,Kuala Nerus,2020-01-01,p1,109.7383
+abs,Terengganu,Kuala Nerus,2020-01-01,p2,40.9993
+abs,Terengganu,Kuala Nerus,2020-01-01,p3,28.3564
+abs,Terengganu,Kuala Nerus,2020-01-01,p4,8.4683
+abs,Terengganu,Kuala Nerus,2020-01-01,p5,1239.0156
+abs,Terengganu,Kuala Terengganu,2020-01-01,p0,6041.2339
+abs,Terengganu,Kuala Terengganu,2020-01-01,p1,316.6808
+abs,Terengganu,Kuala Terengganu,2020-01-01,p2,
+abs,Terengganu,Kuala Terengganu,2020-01-01,p3,206.6875
+abs,Terengganu,Kuala Terengganu,2020-01-01,p4,462.5951
+abs,Terengganu,Kuala Terengganu,2020-01-01,p5,5051.3062
+abs,Terengganu,Marang,2020-01-01,p0,1565.7133
+abs,Terengganu,Marang,2020-01-01,p1,183.6582
+abs,Terengganu,Marang,2020-01-01,p2,
+abs,Terengganu,Marang,2020-01-01,p3,42.9733
+abs,Terengganu,Marang,2020-01-01,p4,22.9861
+abs,Terengganu,Marang,2020-01-01,p5,1311.4752
+abs,Terengganu,Setiu,2020-01-01,p0,898.3523
+abs,Terengganu,Setiu,2020-01-01,p1,327.8815
+abs,Terengganu,Setiu,2020-01-01,p2,
+abs,Terengganu,Setiu,2020-01-01,p3,45.039
+abs,Terengganu,Setiu,2020-01-01,p4,
+abs,Terengganu,Setiu,2020-01-01,p5,520.8332
+abs,W.P. Kuala Lumpur,W.P. Kuala Lumpur,2020-01-01,p0,217447.043
+abs,W.P. Kuala Lumpur,W.P. Kuala Lumpur,2020-01-01,p1,0.0
+abs,W.P. Kuala Lumpur,W.P. Kuala Lumpur,2020-01-01,p2,138.272
+abs,W.P. Kuala Lumpur,W.P. Kuala Lumpur,2020-01-01,p3,5733.447
+abs,W.P. Kuala Lumpur,W.P. Kuala Lumpur,2020-01-01,p4,13589.06
+abs,W.P. Kuala Lumpur,W.P. Kuala Lumpur,2020-01-01,p5,194204.167
+abs,W.P. Labuan,W.P. Labuan,2020-01-01,p0,7613.361
+abs,W.P. Labuan,W.P. Labuan,2020-01-01,p1,115.129
+abs,W.P. Labuan,W.P. Labuan,2020-01-01,p2,0.0
+abs,W.P. Labuan,W.P. Labuan,2020-01-01,p3,1367.505
+abs,W.P. Labuan,W.P. Labuan,2020-01-01,p4,162.59
+abs,W.P. Labuan,W.P. Labuan,2020-01-01,p5,5910.296
