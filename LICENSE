@@ -1,37 +1,6 @@
-Hexlah
-Copyright (c) 2026 DewPoint Analytics. All rights reserved.
+MIT License
 
-Unless a part is listed below as licensed otherwise, everything in this
-repository created by DewPoint Analytics is All Rights Reserved. This includes
-the Malaysia data pipeline (build.py, districts.py, geography.py, metrics.sql),
-the district, port and tourism layers, the changes to the original renderer,
-the trailer, the README text and captions, and the photographs supplied by
-DewPoint Analytics. No part of this work may be copied, modified, distributed
-or used without prior written permission from DewPoint Analytics, except as
-allowed by law or by the GitHub Terms of Service for public repositories.
-
--------------------------------------------------------------------------------
-Third-party parts keep their own licences
--------------------------------------------------------------------------------
-
-1. The original USACiv renderer code and procedural art by Andrej Karpathy
-   (in docs/) are licensed under the MIT License, reproduced in full below.
-   Those parts remain under the MIT License.
-
-2. Data and imagery from other sources remain under their own terms, as listed
-   in the "Sources and credits" section of README.md, including:
-   - DOSM datasets: CC BY 4.0
-   - geoBoundaries / OpenStreetMap boundaries: ODbL 1.0
-   - Natural Earth data: public domain
-   - Mapzen Terrarium elevation tiles: see source terms
-   - Ministry of Transport and LADA statistics: government publications
-   - Wikimedia Commons photographs: the licence stated in each photo credit
-
--------------------------------------------------------------------------------
-MIT License (original USACiv renderer)
--------------------------------------------------------------------------------
-
-Copyright (c) 2026 Andrej Karpathy
+Copyright (c) 2026 (Dr.) SHABNAM
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
