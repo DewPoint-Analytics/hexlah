@@ -14,7 +14,7 @@ const TOP = 8;
 const GDP_ROWS = 8; // industries shown before "Show all"
 // A related map lens for some reports (shown only when lenses.json has it). These are related measures, not the
 // report's own total, and the button says so.
-const LENS_FOR = { population: "density", gold: "income", food: "farmland", unemployment: "poverty" };
+const LENS_FOR = { population: "density", gold: "income", food: "agriculture", production: "manufacturing", culture: "tourism", unemployment: "poverty" };
 // The advisor dashboard (ext/advisors) that explores each report further; `industry` preselects the Economy
 // advisor's specialisation ranking. Buttons show only when the advisors extension is installed.
 const ADVISOR_FOR = {
@@ -63,7 +63,7 @@ export function statDefs(nation) {
     yield: y,
     unit: y.unit,
     description: y.description || "",
-    source: y.key === "gold" ? nation.gdp_vintage || nation.vintage || "" : nation.vintage || "",
+    source: y.source ? y.source : y.key === "gold" ? nation.gdp_vintage || nation.vintage || "" : nation.vintage || "",
     value: y.key === "gold" ? n.gdp ?? n.yields?.gold ?? null : n.yields?.[y.key] ?? null,
   }));
   return [
@@ -74,7 +74,7 @@ export function statDefs(nation) {
     ...yields,
     {
       key: "unemployment", label: "Unemployment", name: "Unemployment rate", color: "#e8dcc0", iconId: "unemployment", emoji: "😐",
-      unit: "rate", description: "Unemployed ÷ civilian labour force (ACS B23025).", source: nation?.vintage || "", value: n.unemployment ?? null,
+      unit: "rate", description: "Unemployed ÷ labour force, 2024 (DOSM Labour Force Survey).", source: nation?.unemployment_source || nation?.vintage || "", value: n.unemployment ?? null,
     },
   ].filter((item) => fin(item.value));
 }
@@ -163,7 +163,9 @@ export function buildReport(key, { nation, states, cities, lenses, lensVintage }
 
   if (key === "population") reportPopulation(rep, n, st, metros);
   else if (key === "unemployment") reportUnemployment(rep, n, st, metros);
+  else if (def.unit === "rm" && key !== "gold") reportSector(rep, def, nation, n, st, metros);
   else if (def.unit === "rm") reportGold(rep, nation, n, st, metros);
+  else if (def.unit === "guests") reportGuests(rep, n, st, metros);
   else reportJobs(rep, def, nation, n, st, metros);
   return rep;
 }
@@ -232,7 +234,7 @@ function reportGold(rep, nation, n, st, metros) {
   const popYear = fin(nation.year) ? nation.year : null;
   const years = n.gdp_year && popYear && n.gdp_year !== popYear ? `${n.gdp_year} GDP ÷ ${popYear} residents` : "GDP ÷ residents";
   if (pp != null) rep.context.push(`${money(pp)} per person (${years})`);
-  if (n.gdp_year) rep.context.push(`Year ${n.gdp_year}, current dollars`);
+  if (n.gdp_year) rep.context.push(`Year ${n.gdp_year}, constant 2015 ringgit`);
 
   const rows = Object.entries(n.gdp_by_industry || {})
     .filter(([, v]) => fin(v))
@@ -252,6 +254,44 @@ function reportGold(rep, nation, n, st, metros) {
       states: rank(st, perPerson, { fmt: money, exact: dollars }), metros: rank(metros, perPerson, { fmt: money, exact: dollars, min: METRO_MIN }),
     },
   ].filter((item) => fin(item.value));
+}
+
+// A GDP yield made of some sectors (Food, Production): its share of GDP, the sectors, and the states that make most.
+function reportSector(rep, def, nation, n, st, metros) {
+  const key = def.key;
+  const share = ratio(rep.total, n.gdp);
+  if (share != null) rep.context.push(`${pct(share)} of GDP${n.gdp_year ? ` (${n.gdp_year}, constant 2015 ringgit)` : ""}`);
+  const pp = ratio(rep.total, n.population);
+  if (pp != null) rep.context.push(`${money(pp)} per person`);
+  const inds = Array.isArray(def.yield?.industries) ? def.yield.industries : [];
+  const rows = inds
+    .filter((k) => fin(n.gdp_by_industry?.[k]))
+    .map((k) => {
+      const v = n.gdp_by_industry[k];
+      const { label, full } = industryLabel(nation, k, true);
+      return { label, full, iconId: industryIcon(k), emoji: DISTRICT_ICON[k] || "•", value: v, text: money(v), sub: pct(v / rep.total) };
+    })
+    .sort((a, b) => b.value - a.value);
+  if (rows.length > 1) rep.breakdown = { title: "By sector", groups: [{ rows }] };
+  const y = (o) => o.yields?.[key];
+  const sh = (o) => ratio(y(o), o.gdp ?? o.yields?.gold);
+  rep.boards.modes = [
+    { id: "abs", label: "Largest", states: rank(st, y, { fmt: money, exact: dollars }), metros: [] },
+    { id: "rel", label: "Share of state GDP", hint: "How much of each state's economy this is.", states: rank(st, sh, { fmt: pct, exact: pct }), metros: [] },
+  ];
+}
+
+// Culture is tourism: hotel guests, in total and per resident.
+function reportGuests(rep, n, st, metros) {
+  const pp = ratio(rep.total, n.population);
+  if (pp != null) rep.context.push(`${pp.toFixed(1)} hotel guests per resident`);
+  rep.context.push("Domestic and international guests, 2024");
+  const y = (o) => o.yields?.culture;
+  const per = (o) => ratio(y(o), o.population);
+  rep.boards.modes = [
+    { id: "abs", label: "Most guests", states: rank(st, y), metros: [] },
+    { id: "rel", label: "Per resident", hint: "Hotel guests ÷ residents.", states: rank(st, per, { fmt: (v) => v.toFixed(1), exact: (v) => v.toFixed(2) }), metros: [] },
+  ];
 }
 
 function reportJobs(rep, def, nation, n, st, metros) {
