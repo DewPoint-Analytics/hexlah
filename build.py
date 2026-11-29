@@ -8,6 +8,7 @@ import sqlite3
 
 from geography import MissingTile, add_terrain, places, rivers
 import districts
+import mapart
 
 from shapely.geometry import Polygon, shape
 from shapely.strtree import STRtree
@@ -109,46 +110,6 @@ def world_data(states):
     result["rivers"] = rivers(read("rivers.geojson")["features"], result, project)
     return result, dict(zip((s["name"] for s in states), domestic))
 
-def ports(world):
-    """MOT 2024 seaport throughput as a 'resources' layer: one medallion per port on its nearest home hex."""
-    cols, owner = world["grid"]["cols"], world["owner"]
-    names = [s["name"] for s in world["states"]]
-    def centre(i):
-        r, c = divmod(i, cols)
-        return W * (c + 0.5 * (r % 2)), H * r
-    items = []
-    with (INPUT / "mot_ports_2024.csv").open(newline="") as src:
-        for p in csv.DictReader(src):
-            x, y = project(float(p["lon"]), float(p["lat"]))
-            st = names.index(p["state"])
-            cell = min((i for i, o in enumerate(owner) if o == st),
-                       key=lambda i: (centre(i)[0] - x) ** 2 + (centre(i)[1] - y) ** 2)
-            item = {"type": "port", "name": p["name"], "cell": cell, "value": int(p["cargo_2024_kt"]) * 1000,
-                    "x": round(x, 1), "y": round(y, 1),
-                    "growth": round(int(p["cargo_2024_kt"]) / int(p["cargo_2023_kt"]) - 1, 4)}
-            if p["teu_2024"]:
-                item["teu"] = int(p["teu_2024"])
-            if p["note"]:
-                item["note"] = p["note"]
-            items.append(item)
-    with (INPUT / "tourism.csv").open(newline="") as src:
-        for p in csv.DictReader(src):
-            x, y = project(float(p["lon"]), float(p["lat"]))
-            st = names.index(p["state"])
-            cell = min((i for i, o in enumerate(owner) if o == st),
-                       key=lambda i: (centre(i)[0] - x) ** 2 + (centre(i)[1] - y) ** 2)
-            items.append({"type": "tourism", "name": p["name"], "cell": cell, "value": int(p["visitors"]),
-                          "x": round(x, 1), "y": round(y, 1), "year": int(p["year"]), "note": p["source"]})
-    return {"label": "Ports & tourism", "types": [{"id": "port", "name": "Seaport", "icon": "t-port", "category": "trade",
-            "color": "#2b5f8a", "unit": "tonnes",
-            "description": "Every port authority in the Ministry of Transport's 2024 cargo table, sized by freight tonnes handled. "
-                           "Hover for container volume (TEU).", "source": "mot_ports"},
-            {"id": "tourism", "name": "Tourist destination", "icon": "w-landmark", "category": "trade",
-             "color": "#7a3f8f", "unit": "visitors",
-             "description": "Official visitor arrivals counted by the destination's own authority.", "source": "lada"}],
-            "items": items}
-
-
 def metrics():
     with sqlite3.connect(":memory:") as db:
         db.row_factory = sqlite3.Row
@@ -178,18 +139,52 @@ def main():
                        "yields":{"gold":gdp},"growth":row["growth"]/100,"growth_years":[2024,2025],
                        "growth_label":"Real GDP growth","growth_short":"GDP","growth_source":"DOSM real GDP at constant 2015 prices",
                        "gdp_by_industry":{key:row[key]*1e6 for key in sectors}})
-    for rank,state in enumerate(sorted(mapped,key=lambda s:s["gdp"],reverse=True),1):
-        state["ranks"] = {"gold":rank}
+    # Header yields beyond Gold: Food and Production from DOSM GDP by sector, Culture from hotel guests,
+    # unemployment from the district labour force survey summed by state.
+    econ = {r["state"]: r for r in csv.DictReader((INPUT / "state_economy.csv").open(encoding="utf-8"))}
+    lf, unemp, emp = {}, {}, {}
+    for r in csv.DictReader((INPUT / "dosm" / "lfs_district.csv").open(encoding="utf-8")):
+        if r["date"] == "2024-01-01" and r["lf"]:
+            lf[r["state"]] = lf.get(r["state"], 0) + float(r["lf"])
+            unemp[r["state"]] = unemp.get(r["state"], 0) + float(r["lf_unemployed"] or 0)
+            emp[r["state"]] = emp.get(r["state"], 0) + float(r["lf_employed"] or 0)
+    for state in mapped:
+        g = state["gdp_by_industry"]
+        e = econ[state["name"]]
+        state["yields"]["food"] = g["agriculture"]
+        state["yields"]["production"] = g["manufacturing"] + g["mining"] + g["construction"]
+        state["yields"]["culture"] = int(e["hotel_guests_domestic_2024"]) + int(e["hotel_guests_international_2024"])
+        if lf.get(state["name"]):
+            state["unemployment"] = round(unemp[state["name"]] / lf[state["name"]], 4)
+            state["employed"] = round(emp[state["name"]] * 1000)
+    for key in ("gold", "food", "production", "culture"):
+        val = (lambda s: s["gdp"]) if key == "gold" else (lambda s, k=key: s["yields"][k])
+        for rank, state in enumerate(sorted(mapped, key=val, reverse=True), 1):
+            state.setdefault("ranks", {})[key] = rank
     total = sum(s["gdp"] for s in mapped)
     population = sum(s["population"] for s in mapped)
     write("world", world)
-    write("resources", ports(world))
+    infrastructure, wonders, resources, trade = mapart.build(world, INPUT, project)
+    write("trade", trade)
+    write("infrastructure", infrastructure)
+    write("wonders", wonders)
+    write("resources", resources)
     write("cities", places(read("cities.geojson")["features"], world, project, W, H))
     write("states", mapped)
-    write("nation", {"vintage":"DOSM 2025 · 16 mapped regions","year":2025,"gdp_vintage":"DOSM real GDP, 2025 preliminary",
-                     "nation":{"population":population,"gdp":total,"gdp_year":2025,"yields":{"gold":total}},
-                     "yields":[{"key":"gold","icon":"y-gold","emoji":"💰","label":"Gold","color":"#f2c94c","unit":"rm",
-                                "industries":[],"description":"Real GDP in ringgit at constant 2015 prices. Mapped regional total excludes unallocated Supra GDP."}],
+    write("nation", {"vintage":"DOSM 2025 · 16 mapped regions","unemployment_source":"DOSM Labour Force Survey 2024 (national rate; states summed from districts, no data for Perlis and the Federal Territories)","year":2025,"gdp_vintage":"DOSM real GDP, 2025 preliminary",
+                     "nation":{"population":population,"gdp":total,"gdp_year":2025,
+                               "yields":{"gold":total,**{k:sum(s["yields"][k] for s in mapped) for k in ("food","production","culture")}},
+                               "gdp_by_industry":{k:sum(s["gdp_by_industry"][k] for s in mapped) for k in sectors},
+                               "unemployment":0.032,"employed":16_370_000},
+                     "yields":[
+                        {"key":"food","icon":"y-food","emoji":"🌾","label":"Food","color":"#8fc93a","unit":"rm","industries":["agriculture"],
+                         "description":"Agriculture, forestry and fishing GDP: palm oil, rubber, rice, fruit, fish and timber.","source":"DOSM real GDP by state, 2025"},
+                        {"key":"production","icon":"y-production","emoji":"⚙️","label":"Production","color":"#e8823a","unit":"rm","industries":["manufacturing","mining","construction"],
+                         "description":"Manufacturing (chips and electronics included), mining (oil and gas) and construction GDP.","source":"DOSM real GDP by state, 2025"},
+                        {"key":"gold","icon":"y-gold","emoji":"💰","label":"Gold","color":"#f2c94c","unit":"rm",
+                         "industries":[],"description":"Real GDP in ringgit at constant 2015 prices. Mapped regional total excludes unallocated Supra GDP."},
+                        {"key":"culture","icon":"y-culture","emoji":"🎭","label":"Culture","color":"#b98be0","unit":"guests","industries":[],
+                         "description":"Hotel guests in 2024, domestic plus international. Culture is tourism: who comes to stay.","source":"Tourism Malaysia, hotel guests by state, 2024"}],
                      "industries":{},"gdp_industries":{k:k.title() for k in sectors}})
     lenses = []
     for key,name,unit,field,source in [
@@ -204,9 +199,51 @@ def main():
                        "higher_is":"neutral","source":source,
                        "description":"DOSM 2025 regional value repeated across its tiles. Each tile displays the value of its region.",
                        "values":[values[o] if o>=0 else None for o in owner]})
+    # Faith: every mosque in the open masjid list, counted per hex and per district resident.
+    grid = mapart.Grid(world)
+    mosque_cell = [0] * len(owner)
+    for r in csv.DictReader((INPUT / "faith" / "masjid_malaysia_2026.csv").open(encoding="utf-8")):
+        i = grid.cell_at(*project(float(r["lon"]), float(r["lat"])))
+        if i < 0 or owner[i] < 0:
+            x, y = project(float(r["lon"]), float(r["lat"]))
+            i = grid.nearest_owned(x, y)
+        mosque_cell[i] += 1
+    county, counties = world["county"], world["counties"]
+    per_county = [0] * len(counties)
+    for i, n in enumerate(mosque_cell):
+        if county[i] >= 0:
+            per_county[county[i]] += n
+    lenses.append({"id":"mosques","name":"Mosques","group":"faith","unit":"mosques in this hex","format":"int","scale":"log",
+                   "domain":[1, max(mosque_cell)],"ramp":["#13261f","#1e5a45","#2f8f68","#9ccf8a","#f3f0c0"],"higher_is":"neutral","source":"masjid",
+                   "description":"Mosques in each hex (about 260 km²), from an open list of 6,921 mosques. Surau are not included; the list is not an official register.",
+                   "values":[mosque_cell[i] if owner[i] >= 0 else None for i in range(len(owner))]})
+    rate = [per_county[j] / counties[j]["population"] * 1e4 if counties[j].get("population") else None for j in range(len(counties))]
+    vals = [rate[county[i]] if owner[i] >= 0 and county[i] >= 0 else None for i in range(len(owner))]
+    fv = sorted(v for v in vals if v is not None)
+    lenses.append({"id":"mosques_pc","name":"Mosques per 10k","group":"faith","unit":"mosques per 10,000 residents","format":"float","scale":"linear",
+                   "domain":[round(fv[int(len(fv)*.02)],2), round(fv[int(len(fv)*.98)],2)],"ramp":["#13261f","#1e5a45","#2f8f68","#9ccf8a","#f3f0c0"],"higher_is":"neutral","source":"masjid",
+                   "description":"Mosques per 10,000 residents of each district (all residents, not only Muslims). Rural districts rank highest; big Selangor districts like Petaling and Hulu Langat have fewer, larger mosques. The open list is fuller in some states than others (Sabah lists 1,149, Selangor 448), so it is best compared within a state.",
+                   "values":[None if v is None else round(v, 3) for v in vals]})
+    extra = {r["state"]: r for r in csv.DictReader((INPUT / "state_economy.csv").open(encoding="utf-8"))}
+    land = {s["name"]: boundaries[s["name"]].area for s in mapped}
+    for key,name,group,unit,fmt,ramp,source,desc,value in [
+        ("oil_palm","Oil palm","food","of land","pct",["#2a2a1a","#3f5a22","#6f8f2e","#b5c84a","#f1f0a0"],"mpob_area",
+         "Share of each state's land planted with oil palm in December 2024 (MPOB). A state figure: every hex in a state shows the same value. Kuala Lumpur, Labuan and Putrajaya have none listed.",
+         lambda s: int(extra[s["name"]]["oil_palm_ha_2024"]) / 100 / land[s["name"]]),
+        ("tourism","Tourism","economy","hotel guests per resident","float",["#1d2140","#2f5c8a","#3aa39a","#f2c94c","#fff1c1"],"tourism_hotels",
+         "Hotel guests in 2024 (domestic plus international, Tourism Malaysia) per resident. A state figure: every hex in a state shows the same value.",
+         lambda s: (int(extra[s["name"]]["hotel_guests_domestic_2024"]) + int(extra[s["name"]]["hotel_guests_international_2024"])) / s["population"]),
+    ]:
+        values = [value(s) for s in mapped]
+        lenses.append({"id":key,"name":name,"group":group,"unit":unit,"format":fmt,"scale":"linear",
+                       "domain":[round(min(values),4),round(max(values),4)],"ramp":ramp,"higher_is":"neutral","source":source,
+                       "description":desc,"values":[round(values[o],4) if o>=0 else None for o in owner]})
     write("lenses",{"vintage":"DOSM, latest district and state releases","groups":districts.GROUPS,
                     "lenses":district_lenses+lenses})
     SOURCES.extend(districts.SOURCES)
+    SOURCES.extend(mapart.SOURCES)
+    SOURCES.append({"id":"mpob_area","name":"MPOB, oil palm planted area by state, December 2024","url":"https://bepi.mpob.gov.my/images/area/2024/Area_summary2024.pdf","license":"Government publication"})
+    SOURCES.append({"id":"tourism_hotels","name":"Tourism Malaysia, hotel guests by state, January-December 2024","url":"https://data.tourism.gov.my/frontend/pdf/infographic_paid_accommodation_survey_performance_january-december_2024_final.pdf","license":"Government publication"})
     SOURCES.append({"id":"lada","name":"Langkawi Development Authority (LADA), visitor arrivals 2023",
                     "url":"https://lada.gov.my/en/statistics","license":"Government publication"})
     SOURCES.append({"id":"mot_ports","name":"Ministry of Transport, Transport Statistics Malaysia 2024 (Tables 3.1 and 3.5)",

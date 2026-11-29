@@ -39,7 +39,7 @@ SINGLE = TERRITORIES + ("Perlis",)
 # Membakut was carved from both Beaufort and Papar, so their 2020-2025 growth is only meaningful pooled.
 GROWTH_POOLS = [[("Sabah", "Beaufort"), ("Sabah", "Papar")]]
 
-CROPS = ("coconut", "durian", "tea", "pineapple")
+CROPS = ("coconut", "durian", "tea", "pineapple", "banana", "sago", "coffee")
 
 GROUPS = [
     {"id": "people", "name": "People"},
@@ -48,10 +48,12 @@ GROUPS = [
     {"id": "economy", "name": "Economy"},
     {"id": "living", "name": "Living"},
     {"id": "food", "name": "Food"},
+    {"id": "faith", "name": "Faith"},
     {"id": "regions", "name": "States"},
 ]
 GOOD = ["#3b1f4f", "#3e5a8a", "#2f9a8f", "#9fd26a", "#f4f1a8"]
 BAD = ["#2a2440", "#6b3a6e", "#b84c5a", "#ef8a4c", "#ffe3a3"]
+POP = ["#1b0b3a", "#4c1a6e", "#8e2a7a", "#d8486a", "#f6893f", "#fde0a0"]
 NEUTRAL = ["#1f2d4f", "#2d5f8a", "#4aa3a8", "#a9d8b8", "#f6f2d4"]
 
 
@@ -306,13 +308,13 @@ def build(world, states, boundaries, input_dir, project):
                 pos = sorted(v for v in finite if v > 0)
                 lo = pos[int(len(pos) * 0.05)]
         return {"id": id_, "name": name, "group": group, "unit": unit, "format": fmt, "scale": scale,
-                "domain": [round(lo) if abs(lo) >= 10 else round(lo, 4), round(hi) if abs(hi) >= 10 else round(hi, 4)], "ramp": ramp, "higher_is": higher, "source": source,
+                "domain": [round(lo) if abs(lo) >= 10 else float(f"{lo:.3g}"), round(hi) if abs(hi) >= 10 else float(f"{hi:.3g}")], "ramp": ramp, "higher_is": higher, "source": source,
                 "description": desc, "values": [None if v is None else round(v, 4) for v in values]}
 
     pct = lambda f: [None if v is None else v / 100 for v in weighted(f)]
     lenses = [
-        lens("density", "Density", "people", "people per km²", "int", density(), NEUTRAL, "neutral",
-             "dosm_pop_district", "Residents per km² in 2025. Each district's people are spread evenly over its land.", "log"),
+        lens("density", "Population", "people", "people per km²", "int", density(), POP, "neutral",
+             "dosm_pop_district", "Residents per km² of land in 2025. Each district's people are spread evenly over its land, so a hex shows how crowded its share of each district is.", "log"),
         lens("pop_growth", "Pop. growth", "people", "", "pct", weighted("growth"), GOOD, "neutral",
              "dosm_pop_district", "Change in residents from 2020 to 2025."),
         lens("young", "Under 15", "people", "", "pct", weighted("young_share"), NEUTRAL, "neutral",
@@ -349,6 +351,8 @@ def build(world, states, boundaries, input_dir, project):
              "dosm_crops", "Tea harvested in 2024, in tonnes per km² of each district.", "log", clip=(0, 100)),
         lens("pineapple", "Pineapple", "food", "tonnes per km²", "float", per_km2("crop_pineapple"), GOOD, "neutral",
              "dosm_crops", "Pineapple harvested in 2024, in tonnes per km² of each district.", "log", clip=(5, 99)),
+        lens("coffee", "Coffee", "food", "tonnes per km²", "float", per_km2("crop_coffee"), GOOD, "neutral",
+             "dosm_crops", "Coffee beans harvested in 2024, in tonnes per km² of each district: the kopi in kopitiam.", "log", clip=(5, 99)),
         lens("piped_water", "Piped water", "living", "", "pct", pct("piped_water"), GOOD, "good",
              "dosm_amenities", "Share of households with piped water, 2024.", clip=(1, 100)),
     ]
