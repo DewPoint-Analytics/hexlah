@@ -1,5 +1,5 @@
 line,name,kind,color,status,note,station,lon,lat
-ecrl1,ECRL Phase 1 (Kota Bharu–Gombak),ecrl,#1f6fb2,opening,Opening 12 December 2026 · 523 km · 16 stations,Kota Bharu,102.24,6.08
+ecrl1,ECRL Phase 1 (Kota Bharu–Gombak),ecrl,#2b7fd8,opening,Opening 12 December 2026 · 523 km · 16 stations,Kota Bharu,102.24,6.08
 ecrl1,,,,,,Pasir Puteh,102.41,5.84
 ecrl1,,,,,,Jertih,102.50,5.74
 ecrl1,,,,,,Bandar Permaisuri,102.73,5.53
@@ -15,7 +15,7 @@ ecrl1,,,,,,Maran,102.77,3.58
 ecrl1,,,,,,Temerloh,102.40,3.47
 ecrl1,,,,,,Bentong,101.90,3.52
 ecrl1,,,,,,Gombak,101.72,3.27
-ecrl2,ECRL Phase 2 (Gombak–Port Klang),ecrl,#1f6fb2,construction,Under construction · opening January 2028,Gombak,101.72,3.27
+ecrl2,ECRL Phase 2 (Gombak–Port Klang),ecrl,#2b7fd8,construction,Under construction · opening January 2028,Gombak,101.72,3.27
 ecrl2,,,,,,Serendah,101.60,3.37
 ecrl2,,,,,,Puncak Alam,101.44,3.22
 ecrl2,,,,,,Kapar,101.38,3.13
