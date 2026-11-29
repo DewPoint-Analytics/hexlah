@@ -75,7 +75,8 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
       for (const pass of ["case", "line", "dash"]) {
         for (const ln of m.transit) {
           if (ln.kind !== "ecrl" && !urbanOk) continue;
-          const wide = ln.kind === "ecrl" ? 1.5 : 1;
+          // the ECRL is drawn bold (at least 5 css px) so the new intercity line reads from far out
+          const wide = ln.kind === "ecrl" ? Math.max(2.4, (5 / s) / lw) : 1;
           if (pass === "dash" && ln.kind !== "ecrl") continue;
           ctx.beginPath();
           for (const sg of ln.segs) {
