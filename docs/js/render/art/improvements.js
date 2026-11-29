@@ -490,6 +490,7 @@ export const MODE_STYLE = {
   multiple: { color: "#9b4fd0", dash: [2.4, 1.1], marker: "cart", label: "Multiple modes" },
   pipeline: { color: "#3a3430", dash: null, dots: "#f0a830", marker: "barrel", label: "Pipeline" },
   other: { color: "#7d7466", dash: [1.6, 1.4], marker: "cart", label: "Other / unknown" },
+  people: { color: "#e0703a", dash: [2.0, 1.0], marker: "person", label: "People moving" },
 };
 
 export const TOP_ROUTES = 10; // drawn wider and fully opaque; the rest thinner and lighter
@@ -723,6 +724,12 @@ function paintMarker(g, upx, kind, ring) {
   } else if (kind === "plane") {
     g.moveTo(0.7, 0); g.lineTo(-0.5, -0.12); g.lineTo(-0.2, -0.62); g.lineTo(-0.38, -0.62); g.lineTo(-0.72, -0.1);
     g.lineTo(-0.72, 0.1); g.lineTo(-0.38, 0.62); g.lineTo(-0.2, 0.62); g.lineTo(-0.5, 0.12); g.closePath();
+    g.fill();
+  } else if (kind === "person") {
+    g.arc(0, -0.42, 0.22, 0, Math.PI * 2);
+    g.fill();
+    g.beginPath();
+    g.moveTo(-0.42, 0.62); g.quadraticCurveTo(-0.42, -0.14, 0, -0.14); g.quadraticCurveTo(0.42, -0.14, 0.42, 0.62); g.closePath();
     g.fill();
   } else if (kind === "barrel") {
     g.ellipse(0, -0.42, 0.4, 0.13, 0, 0, Math.PI * 2);
