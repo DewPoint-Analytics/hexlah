@@ -1,0 +1,27 @@
+iata_code,ident,name,type,municipality,latitude_deg,longitude_deg
+BTU,WBGB,Bintulu Airport,medium_airport,Bintulu,3.12385010719,113.019996643
+KCH,WBGG,Kuching International Airport,large_airport,Kuching,1.487364,110.352859
+LMN,WBGJ,Limbang Airport,medium_airport,Limbang,4.808300018310547,115.01000213623047
+MKM,WBGK,Mukah Airport,medium_airport,Mukah,2.881944,112.043333
+MUR,WBGM,Marudi Airport,medium_airport,Marudi,4.178734,114.330318
+MYY,WBGR,Miri Airport,medium_airport,Miri,4.32201,113.987
+SBW,WBGS,Sibu Airport,medium_airport,Sibu,2.2616,111.985001
+BBN,WBGZ,Bario Airport,medium_airport,Bario,3.734648,115.478548
+LDU,WBKD,Lahad Datu Airport,medium_airport,Lahad Datu,5.03241,118.32376
+BKI,WBKK,Kota Kinabalu International Airport,large_airport,Kota Kinabalu,5.932743,116.049324
+LBU,WBKL,Labuan Airport,medium_airport,Labuan,5.301667,115.248333
+SDK,WBKS,Sandakan Airport,medium_airport,Sandakan,5.900899887084961,118.05899810791016
+TWU,WBKW,Tawau Airport,medium_airport,Tawau,4.31338,118.12152
+MZV,WBMU,Mulu Airport,medium_airport,Mulu,4.048329830169678,114.80500030517578
+TOD,WMBT,Tioman Airport,medium_airport,Tioman Island,2.81818,104.160004
+AOR,WMKA,Sultan Abdul Halim Airport,medium_airport,Alor Satar,6.189670085906982,100.39800262451172
+KBR,WMKC,Sultan Ismail Petra Airport,medium_airport,Kota Baharu,6.1668500900268555,102.29299926757812
+KUA,WMKD,Kuantan Airport,medium_airport,Kuantan,3.7753899097442627,103.20899963378906
+IPH,WMKI,Sultan Azlan Shah Airport,large_airport,Ipoh,4.56733,101.091643
+JHB,WMKJ,Senai International Airport,large_airport,Johor Bahru,1.64131,103.669998
+KUL,WMKK,Kuala Lumpur International Airport,large_airport,Sepang,2.74558,101.709999
+LGK,WMKL,Langkawi International Airport,large_airport,Langkawi,6.32973,99.728699
+MKZ,WMKM,Malacca International Airport,medium_airport,Malacca,2.265613,102.252778
+TGG,WMKN,Sultan Mahmud Airport,medium_airport,Kuala Terengganu,5.3826398849487305,103.10299682617188
+PEN,WMKP,Penang International Airport,large_airport,Penang,5.296303,100.276185
+SZB,WMSA,Sultan Abdul Aziz Shah International Airport,large_airport,Subang,3.13058,101.549004

@@ -1,0 +1,11 @@
+kind,from,from_lon,from_lat,to,to_lon,to_lat,value,unit,year,source
+flight,Kuala Lumpur (KUL),101.709,2.746,Kota Kinabalu (BKI),116.051,5.937,2800000,passengers,2025,"CAAM Waypoint June 2026, Table A8 (both directions)"
+flight,Kuala Lumpur (KUL),101.709,2.746,Kuching (KCH),110.347,1.485,2300000,passengers,2025,"CAAM Waypoint June 2026, Table A8 (both directions)"
+flight,Kuala Lumpur (KUL),101.709,2.746,Penang (PEN),100.277,5.297,2100000,passengers,2025,"CAAM Waypoint June 2026, Table A8 (both directions)"
+flight,Kuala Lumpur (KUL),101.709,2.746,Langkawi (LGK),99.729,6.330,1900000,passengers,2025,"CAAM Waypoint June 2026, Table A8 (both directions)"
+flight,Kuala Lumpur (KUL),101.709,2.746,Johor Bahru (JHB),103.670,1.641,1200000,passengers,2025,"CAAM Waypoint June 2026, Table A8 (both directions)"
+migration,Kuala Lumpur,101.693,3.140,Selangor,101.520,3.070,13800,people,2024,"DOSM Migration Survey Report 2024"
+migration,Selangor,101.520,3.070,Kuala Lumpur,101.693,3.140,6600,people,2024,"DOSM Migration Survey Report 2024"
+migration,Selangor,101.520,3.070,Johor,103.760,1.490,3000,people,2024,"DOSM Migration Survey Report 2024"
+migration,Negeri Sembilan,101.940,2.725,Selangor,101.520,3.070,2600,people,2024,"DOSM Migration Survey Report 2024"
+migration,Pulau Pinang,100.335,5.414,Selangor,101.520,3.070,2000,people,2024,"DOSM Migration Survey Report 2024"

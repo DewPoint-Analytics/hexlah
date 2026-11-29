@@ -1,0 +1,67 @@
+line,name,kind,color,status,note,station,lon,lat
+ecrl1,ECRL Phase 1 (Kota Bharu–Gombak),ecrl,#1f6fb2,opening,Opening 12 December 2026 · 523 km · 16 stations,Kota Bharu,102.24,6.08
+ecrl1,,,,,,Pasir Puteh,102.41,5.84
+ecrl1,,,,,,Jertih,102.50,5.74
+ecrl1,,,,,,Bandar Permaisuri,102.73,5.53
+ecrl1,,,,,,Kuala Terengganu,103.07,5.28
+ecrl1,,,,,,Dungun,103.40,4.77
+ecrl1,,,,,,Kemasik,103.45,4.43
+ecrl1,,,,,,Chukai,103.42,4.24
+ecrl1,,,,,,Cherating,103.39,4.13
+ecrl1,,,,,,Kuantan Port City,103.43,3.97
+ecrl1,,,,,,KotaSAS,103.28,3.84
+ecrl1,,,,,,Paya Besar,103.05,3.75
+ecrl1,,,,,,Maran,102.77,3.58
+ecrl1,,,,,,Temerloh,102.40,3.47
+ecrl1,,,,,,Bentong,101.90,3.52
+ecrl1,,,,,,Gombak,101.72,3.27
+ecrl2,ECRL Phase 2 (Gombak–Port Klang),ecrl,#1f6fb2,construction,Under construction · opening January 2028,Gombak,101.72,3.27
+ecrl2,,,,,,Serendah,101.60,3.37
+ecrl2,,,,,,Puncak Alam,101.44,3.22
+ecrl2,,,,,,Kapar,101.38,3.13
+ecrl2,,,,,,Jalan Kastam (Port Klang),101.42,3.02
+kj,LRT Kelana Jaya Line,lrt,#d50032,open,,Gombak,101.731,3.231
+kj,,,,,,KLCC,101.713,3.159
+kj,,,,,,KL Sentral,101.686,3.134
+kj,,,,,,Kelana Jaya,101.604,3.112
+kj,,,,,,Glenmarie,101.590,3.090
+kj,,,,,,Subang Alam,101.556,3.009
+kj,,,,,,Putra Heights,101.575,2.996
+ag,LRT Ampang Line,lrt,#ff8e10,open,,Sentul Timur,101.695,3.186
+ag,,,,,,Masjid Jamek,101.696,3.149
+ag,,,,,,Chan Sow Lin,101.715,3.128
+ag,,,,,,Ampang,101.762,3.150
+sp,LRT Sri Petaling Line,lrt,#8d0c06,open,,Sentul Timur,101.695,3.186
+sp,,,,,,Masjid Jamek,101.696,3.149
+sp,,,,,,Chan Sow Lin,101.715,3.128
+sp,,,,,,Bandar Tasik Selatan,101.711,3.076
+sp,,,,,,Bukit Jalil,101.692,3.058
+sp,,,,,,Puchong Prima,101.616,2.999
+sp,,,,,,Putra Heights,101.575,2.996
+sa,LRT Shah Alam Line,lrt,#2da5e0,open,Opened 29 June 2026,Bandar Utama,101.617,3.147
+sa,,,,,,Glenmarie 2,101.585,3.085
+sa,,,,,,Stadium Shah Alam,101.545,3.080
+sa,,,,,,UiTM Shah Alam,101.500,3.070
+sa,,,,,,Bandar Baru Klang,101.460,3.050
+sa,,,,,,Pasar Klang,101.448,3.040
+sa,,,,,,Johan Setia,101.470,2.980
+mr,KL Monorail,lrt,#84bd00,open,,KL Sentral,101.687,3.132
+mr,,,,,,Bukit Bintang,101.711,3.146
+mr,,,,,,Titiwangsa,101.695,3.173
+kg,MRT Kajang Line,mrt,#047940,open,,Kwasa Damansara,101.572,3.176
+kg,,,,,,Bandar Utama,101.617,3.147
+kg,,,,,,Pasar Seni,101.695,3.142
+kg,,,,,,Cochrane,101.722,3.132
+kg,,,,,,Taman Connaught,101.745,3.079
+kg,,,,,,Kajang,101.791,2.983
+py,MRT Putrajaya Line,mrt,#ffcd00,open,,Kwasa Damansara,101.572,3.176
+py,,,,,,Kepong Baru,101.640,3.210
+py,,,,,,Titiwangsa,101.695,3.173
+py,,,,,,Tun Razak Exchange,101.718,3.142
+py,,,,,,Kuchai,101.690,3.090
+py,,,,,,Serdang Raya,101.710,3.040
+py,,,,,,Putrajaya Sentral,101.672,2.933
+erl,ERL (KLIA Ekspres and KLIA Transit),erl,#6c2c91,open,,KL Sentral,101.686,3.134
+erl,,,,,,Putrajaya Sentral,101.672,2.933
+erl,,,,,,KLIA,101.709,2.756
+erl,,,,,,klia2,101.686,2.745

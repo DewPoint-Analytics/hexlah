@@ -1,0 +1,25 @@
+id,name,kind,state,lon,lat,rule,year,motif,note,source_url
+unesco-kinabalu,Kinabalu Park,natural,Sabah,116.55,6.05,unesco,2000,peak,"Home of Mount Kinabalu, Malaysia's highest peak",https://whc.unesco.org/en/list/1012
+unesco-mulu,Gunung Mulu National Park,natural,Sarawak,114.92,4.05,unesco,2000,forest,"Limestone pinnacles and some of the world's largest cave chambers",https://whc.unesco.org/en/list/1013
+unesco-frim,FRIM Selangor Forest Park,natural,Selangor,101.63,3.235,unesco,2025,forest,"A rainforest replanted on former mining land a century ago",https://whc.unesco.org/en/statesparties/my
+unesco-melaka,Melaka,landmark,Melaka,102.248,2.195,unesco,2008,brickhall,"Historic City of the Straits of Malacca, inscribed with George Town",https://whc.unesco.org/en/list/1223
+unesco-georgetown,George Town,landmark,Pulau Pinang,100.336,5.414,unesco,2008,quarter,"Historic City of the Straits of Malacca, inscribed with Melaka",https://whc.unesco.org/en/list/1223
+unesco-lenggong,Lenggong Valley,landmark,Perak,100.97,5.10,unesco,2012,mound,"Archaeological sites spanning nearly two million years",https://whc.unesco.org/en/list/1396
+unesco-niah,Niah Caves,landmark,Sarawak,113.78,3.81,unesco,2024,carved,"Archaeological heritage of Niah National Park's caves complex",https://whc.unesco.org/en/list/1014
+ru-um,Universiti Malaya,university,W.P. Kuala Lumpur,101.656,3.121,ru,,hall,"Malaysia's oldest university",https://www.um.edu.my
+ru-ukm,Universiti Kebangsaan Malaysia,university,Selangor,101.783,2.928,ru,,spire,"The National University of Malaysia, Bangi",https://www.ukm.my
+ru-upm,Universiti Putra Malaysia,university,Selangor,101.716,2.999,ru,,redhall,"Serdang",https://www.upm.edu.my
+ru-usm,Universiti Sains Malaysia,university,Pulau Pinang,100.303,5.356,ru,,hall,"Penang",https://www.usm.my
+ru-utm,Universiti Teknologi Malaysia,university,Johor,103.638,1.559,ru,,spire,"Skudai, Johor Bahru",https://www.utm.my
+lm-petronas,Petronas Twin Towers,landmark,W.P. Kuala Lumpur,101.7117,3.1579,curated,1998,obelisk,"The world's tallest buildings from 1998 to 2004",
+lm-langkawi,Langkawi,natural,Kedah,99.80,6.35,tourism,2023,coast,"A UNESCO Global Geopark of 99 islands",https://lada.gov.my/en/statistics
+faith-negara,Masjid Negara,landmark,W.P. Kuala Lumpur,101.6918,3.1420,faith,1965,rotunda,"The National Mosque, built for independence",
+faith-putra,Masjid Putra,landmark,W.P. Putrajaya,101.6892,2.9361,faith,1999,rotunda,"Pink granite dome on Putrajaya Lake",
+faith-shahalam,Masjid Sultan Salahuddin Abdul Aziz Shah,landmark,Selangor,101.5207,3.0787,faith,1988,rotunda,"The Blue Mosque of Shah Alam",
+faith-kristal,Masjid Kristal,landmark,Terengganu,103.1230,5.3218,faith,2008,rotunda,"Steel and glass, on Wan Man island in Kuala Terengganu",
+faith-ubudiah,Masjid Ubudiah,landmark,Perak,100.9509,4.7641,faith,1917,rotunda,"Royal mosque of Kuala Kangsar",
+faith-kglaut,Masjid Kampung Laut,landmark,Kelantan,102.2215,6.0193,faith,,mission,"Among the oldest mosques in Malaysia, built of timber without nails",
+faith-kapitan,Masjid Kapitan Keling,landmark,Pulau Pinang,100.3380,5.4167,faith,1801,rotunda,"George Town's historic mosque, founded by Indian Muslim traders",
+faith-zahir,Masjid Zahir,landmark,Kedah,100.3667,6.1197,faith,1912,rotunda,"Kedah's state mosque in Alor Setar",
+faith-abubakar,Masjid Sultan Abu Bakar,landmark,Johor,103.7476,1.4584,faith,1900,rotunda,"Victorian-Moorish state mosque of Johor Bahru",
+faith-kkcity,Masjid Bandaraya Kota Kinabalu,landmark,Sabah,116.0930,5.9950,faith,2000,rotunda,"The floating mosque on Likas Bay",
