@@ -59,6 +59,83 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
       drawRail(ctx, m.net, vp, o);
     },
   };
+  // ECRL, MRT, LRT, monorail and airport rail: coloured lines through their main stations' hexes.
+  const transitW = (o) => Math.max(1.6, Math.min(7, o.Rpx * 0.07));
+  const segPts = (sg, off) => [sg.x0 + sg.nx * off, sg.y0 + sg.ny * off, sg.x1 + sg.nx * off, sg.y1 + sg.ny * off];
+  const transit = {
+    id: "transit", z: 58, minRpx: 3,
+    visible: () => !!on.transit && m.transit.length > 0,
+    sig: ver,
+    draw(ctx, vp, w, o) {
+      const s = vp.s, lw = transitW(o) / s, gap = lw * 1.15;
+      ctx.globalAlpha = o.lens ? 0.75 : 1;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const urbanOk = o.Rpx >= 9;
+      for (const pass of ["case", "line", "dash"]) {
+        for (const ln of m.transit) {
+          if (ln.kind !== "ecrl" && !urbanOk) continue;
+          const wide = ln.kind === "ecrl" ? 1.5 : 1;
+          if (pass === "dash" && ln.kind !== "ecrl") continue;
+          ctx.beginPath();
+          for (const sg of ln.segs) {
+            const [x0, y0, x1, y1] = segPts(sg, sg.slot * gap);
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x1, y1);
+          }
+          if (pass === "case") {
+            ctx.strokeStyle = "rgba(16,14,12,.75)";
+            ctx.lineWidth = lw * wide + 2 / s;
+            ctx.setLineDash([]);
+          } else if (pass === "line") {
+            ctx.strokeStyle = ln.color || "#ddd";
+            ctx.lineWidth = lw * wide;
+            ctx.setLineDash(ln.status === "construction" ? [lw * 2, lw * 1.6] : []);
+          } else {
+            // ECRL: a pale centre stripe marks standard-gauge intercity track
+            ctx.strokeStyle = "rgba(240,244,250,.85)";
+            ctx.lineWidth = Math.max(0.6 / s, lw * 0.28);
+            ctx.setLineDash(ln.status === "construction" ? [lw * 2, lw * 1.6] : [lw * 2.4, lw * 1.4]);
+          }
+          ctx.stroke();
+        }
+      }
+      ctx.setLineDash([]);
+      // station dots
+      ctx.globalAlpha = 1;
+      for (const ln of m.transit) {
+        if (ln.kind !== "ecrl" && !urbanOk) continue;
+        for (const st of ln.stations || []) {
+          const x = grid().cx(st.cell), y = grid().cy(st.cell);
+          if (x < vp.x0 || x > vp.x1 || y < vp.y0 || y > vp.y1) continue;
+          ctx.beginPath();
+          ctx.arc(x, y, lw * 0.75, 0, Math.PI * 2);
+          ctx.fillStyle = "#f5f1e6";
+          ctx.fill();
+          ctx.lineWidth = Math.max(0.8 / s, lw * 0.3);
+          ctx.strokeStyle = ln.color;
+          ctx.stroke();
+        }
+      }
+    },
+    hit: (x, y, Rpx) => {
+      const R = grid().R, tol = Math.max(0.12 * R, (8 / Rpx) * R);
+      let best = null, bd = tol;
+      for (const ln of m.transit) {
+        if (ln.kind !== "ecrl" && Rpx < 9) continue;
+        for (const sg of ln.segs) {
+          const off = sg.slot * (transitW({ Rpx }) * 1.15) * (R / Rpx);
+          const [x0, y0, x1, y1] = segPts(sg, off);
+          const dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy || 1;
+          const t = Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / L2));
+          const d = Math.hypot(x - (x0 + t * dx), y - (y0 + t * dy));
+          if (d < bd) { bd = d; best = ln; }
+        }
+      }
+      return best ? { kind: "transit", data: best } : null;
+    },
+    tooltip: (it) => tips.transit?.(it.data, m) ?? null,
+  };
   const protectedLand = {
     id: "protected", z: 57, minRpx: 3,
     visible: () => !!on.wonders && m.parks.length > 0,
@@ -221,5 +298,5 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     o.world();
   }
 
-  return [roads, rail, protectedLand, restricted, hubs, forts, wonders, plates, trade];
+  return [roads, rail, transit, protectedLand, restricted, hubs, forts, wonders, plates, trade];
 }

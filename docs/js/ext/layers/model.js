@@ -40,7 +40,7 @@ export const WONDER_MOTIF_BY_ID = {
 const UNI_MOTIFS = ["hall", "redhall", "spire"];
 
 export function wonderMotif(x) {
-  const m = WONDER_MOTIF_BY_ID[x?.id];
+  const m = x?.motif || WONDER_MOTIF_BY_ID[x?.id];
   if (m) return m;
   if (x?.kind === "university") return UNI_MOTIFS[hashStr(x.id) % 3];
   return null; // drawWonder falls back to a generic motif by kind and variant
@@ -79,10 +79,12 @@ export function createModel(w) {
     rangeById: new Map(),
     _vis: new Map(),
   };
+  m.transit = [];
   m.setData = (name, data) => {
     m.data[name] = data || null;
     if (name === "infrastructure") {
       m.net = data ? prepareNetwork(w, data) : null;
+      m.transit = prepareTransit(w, data?.transit);
       m.ports = (data?.ports || []).filter(okCell(w)).map((p) => ({
         kind: "port", data: p, cell: p.cell, tier: portTier(p), prio: 300 + (p.rank || 999),
         minRpx: SITE_RULES.port.minRpx(p), pref: waterAngle(w, p),
@@ -300,4 +302,35 @@ export function hitSites(list, x, y, Rpx, grid) {
     if ((it.x - x) ** 2 + (it.y - y) ** 2 <= r * r) return it;
   }
   return null;
+}
+
+/**
+ * Rail transit lines (ECRL, MRT, LRT, monorail, airport rail) as offset segments: lines that share a link are spread
+ * side by side like a metro map, so each colour stays visible on the 10 km hexes.
+ */
+export function prepareTransit(w, lines) {
+  if (!Array.isArray(lines)) return [];
+  const g = w.grid;
+  const key = (a, b) => (a < b ? `${a},${b}` : `${b},${a}`);
+  const users = new Map();
+  for (const ln of lines) {
+    const cells = ln.cells || [];
+    for (let k = 1; k < cells.length; k++) {
+      const kk = key(cells[k - 1], cells[k]);
+      if (!users.has(kk)) users.set(kk, []);
+      if (!users.get(kk).includes(ln.id)) users.get(kk).push(ln.id);
+    }
+  }
+  return lines.map((ln) => {
+    const cells = ln.cells || [];
+    const segs = [];
+    for (let k = 1; k < cells.length; k++) {
+      const a = cells[k - 1], b = cells[k];
+      const u = users.get(key(a, b));
+      const ax = g.cx(Math.min(a, b)), ay = g.cy(Math.min(a, b)), bx = g.cx(Math.max(a, b)), by = g.cy(Math.max(a, b));
+      const len = Math.hypot(bx - ax, by - ay) || 1;
+      segs.push({ x0: g.cx(a), y0: g.cy(a), x1: g.cx(b), y1: g.cy(b), nx: -(by - ay) / len, ny: (bx - ax) / len, slot: u.indexOf(ln.id) - (u.length - 1) / 2 });
+    }
+    return { ...ln, segs, stationCells: new Set((ln.stations || []).map((s) => s.cell)) };
+  });
 }

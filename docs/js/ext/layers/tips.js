@@ -1,6 +1,5 @@
 // Hover tooltips for the map-art layers (HTML strings; every data value is escaped). Each says where the number comes
-// from and the caveat that matters for it (FAF values are model estimates; bases have no published headcount; the
-// trade arc is a drawing aid; curated landmarks are an editorial pick).
+// from and the caveat that matters for it (curated landmarks are an editorial pick).
 import { esc, compact, int, pct } from "../../format.js";
 import { FORT_KINDS, fortKind, WONDER_KINDS } from "../../render/art/sites.js";
 import { MODE_STYLE } from "../../render/art/improvements.js";
@@ -18,34 +17,27 @@ function usd(n) {
   return `$${int(n)}`;
 }
 
-const HUB_NAME = { L: "Large hub", M: "Medium hub", S: "Small hub", N: "Nonhub primary airport" };
+const AIR_ROLE = { L: "Main international gateway", M: "International airport", S: "Domestic airport", N: "Airstrip" };
 const PORT_TYPE = { coastal: "Coastal port", great_lakes: "Great Lakes port", inland: "Inland river port" };
 
 export const tips = {
-  port(p, m) {
-    const yr = p.year ?? "";
+  port(p) {
     const lines = [
-      `<b>${esc(p.name)}</b> ${muted(`${esc(PORT_TYPE[p.type] || "Port")}, ${esc(p.state || "")}`)}`,
-      `#${esc(p.rank)} by tonnage · <b>${num(p.tons)}</b> short tons (${esc(yr)})`,
+      `<b>${esc(p.name)}</b> ${muted(`Seaport, ${esc(p.state || "")}`)}`,
+      `#${esc(p.rank)} by cargo · <b>${num(p.tons)}</b> tonnes (${esc(p.year ?? "")})`,
     ];
-    if (p.foreign != null || p.domestic != null) lines.push(`Foreign ${num(p.foreign)} · domestic ${num(p.domestic)}`);
-    if (p.imports != null || p.exports != null) lines.push(`Imports ${num(p.imports)} · exports ${num(p.exports)}`);
-    lines.push(muted("USACE principal ports; placed at the port area's centre (long river ports are approximate)."));
+    if (p.growth != null) lines.push(`${sign(p.growth)}${Math.abs(p.growth * 100).toFixed(1)}% on ${esc((p.year || 0) - 1)}`);
+    if (p.teu) lines.push(`${num(p.teu)} containers (TEU)`);
+    if (p.note) lines.push(esc(p.note));
+    lines.push(muted("Ministry of Transport, Transport Statistics Malaysia 2024."));
     return lines.join("<br>");
   },
   airport(a) {
     const lines = [`<b>${esc(a.id)} · ${esc(a.name)}</b> ${muted(esc([a.city, a.state].filter(Boolean).join(", ")))}`];
-    lines.push(a.hub ? esc(HUB_NAME[a.hub] || a.hub) : "All-cargo airport (not a primary passenger airport)");
-    if (a.enplanements != null) {
-      let ch = "";
-      if (a.enplanements_prev > 0) {
-        const r = a.enplanements / a.enplanements_prev - 1;
-        ch = ` (${sign(r)}${Math.abs(r * 100).toFixed(1)}% on ${a.year - 1})`;
-      }
-      lines.push(`<b>${num(a.enplanements)}</b> boardings in ${esc(a.year)}${ch}`);
-    }
-    if (a.cargo_lbs != null) lines.push(`All-cargo landed weight ${num(a.cargo_lbs)} lb`);
-    lines.push(muted("FAA CY enplanements and all-cargo data."));
+    lines.push(esc(AIR_ROLE[a.hub] || "Airport"));
+    if (a.passengers != null) lines.push(`<b>${num(a.passengers)}</b> passengers in ${esc(a.year)}`);
+    if (a.movements != null) lines.push(`<b>${int(a.movements)}</b> aircraft movements in ${esc(a.year)}`);
+    lines.push(muted(a.source || "OurAirports (public domain)."));
     return lines.join("<br>");
   },
   fort(f, m) {
@@ -69,41 +61,44 @@ export const tips = {
       muted("One of the 30 largest DoD boundaries (MIRTA), drawn on the hexes it covers."),
     ].join("<br>");
   },
+  transit(ln) {
+    const kind = { ecrl: "Intercity railway", mrt: "Mass rapid transit", lrt: "Light rail", erl: "Airport rail" }[ln.kind] || "Rail";
+    const st = (ln.stations || []).map((s) => s.name);
+    const lines = [`<b style="color:${esc(ln.color)}">${esc(ln.name)}</b> ${muted(esc(kind))}`];
+    if (ln.note) lines.push(esc(ln.note));
+    if (st.length) lines.push(`${esc(st[0])} → ${esc(st[st.length - 1])}${st.length > 2 ? ` ${muted(`via ${st.slice(1, -1).slice(0, 4).map(esc).join(", ")}${st.length > 6 ? "…" : ""}`)}` : ""}`);
+    lines.push(muted("Drawn through its main stations' hexes, not the exact track."));
+    return lines.join("<br>");
+  },
   wonder(x, m) {
     const k = WONDER_KINDS[x.kind]?.name || "Wonder";
     const rule = m.data.wonders?.rules?.find((r) => r.id === x.rule);
     const mt = x.metrics || {};
-    const lines = [`<b>${esc(x.name)}</b> ${muted(esc([x.state].filter(Boolean).join("")))}`];
-    if (x.kind === "university") {
-      lines.push(`${esc(k)} · #${esc(x.rank)} by research spending`);
-      if (mt.rd_usd != null) lines.push(`R&amp;D ${usd(mt.rd_usd)} (FY${esc(mt.year)})${mt.federal_usd != null ? `, ${pct(mt.federal_usd / mt.rd_usd, 0)} federal` : ""}`);
-      if (mt.enrollment != null) lines.push(`${int(mt.enrollment)} students (12-month headcount, ${esc(mt.enrollment_year)})`);
-    } else if (x.curated) {
-      lines.push(`${esc(k)} · hand-picked (curated, not ranked by data)`);
-      if (mt.visits != null) lines.push(`${num(mt.visits)} recreation visits (${esc(mt.year)})`);
-      if (mt.designated) lines.push(`National Historic Landmark since ${esc(mt.designated)}`);
-    } else {
-      lines.push(`${esc(k)} · #${esc(x.rank)} by visits${mt.unit_type ? ` among ${esc(mt.unit_type === "National Park" ? "National Parks" : "other park units")}` : ""}`);
-      if (mt.visits != null) lines.push(`<b>${num(mt.visits)}</b> recreation visits (${esc(mt.year)})${mt.visits_of ? ` ${muted(`(${esc(mt.visits_of)})`)}` : ""}`);
-      if (mt.area_km2 != null) lines.push(`${int(mt.area_km2)} km²`);
-    }
+    const lines = [`<b>${esc(x.name)}</b> ${muted(esc(x.state || ""))}`];
+    if (x.rule === "unesco") lines.push(`UNESCO World Heritage Site since ${esc(mt.year)}`);
+    else if (x.rule === "faith") lines.push(`Landmark mosque${mt.year ? ` · built ${esc(mt.year)}` : ""}`);
+    else if (x.rule === "ru") lines.push("One of Malaysia's five Research Universities");
+    else if (x.rule === "tourism") lines.push(`${esc(k)} · <b>${num(mt.visits)}</b> visitor arrivals (${esc(mt.year)})`);
+    else lines.push(`${esc(k)} · hand-picked (curated, not ranked by data)`);
+    if (x.note) lines.push(esc(x.note));
     if (rule?.text) lines.push(muted(esc(rule.text)));
     return lines.join("<br>");
   },
-  route(rt, m) {
+  route(rt) {
     const r = rt.route;
-    const t = m.data.trade || {};
-    const a = rt.a?.short || rt.a?.name || r.a, b = rt.b?.short || rt.b?.name || r.b;
-    const modes = Object.entries(r.modes || {}).filter(([, v]) => v >= 0.05).sort((p, q) => q[1] - p[1])
-      .map(([k, v]) => `${esc(MODE_STYLE[k]?.label || k)} ${Math.round(v * 100)}%`).join(" · ");
-    const com = t.commodities?.[r.top_commodity];
-    const lines = [
-      `<b>${esc(a)} ⇄ ${esc(b)}</b> ${muted(`trade route #${esc(r.rank)}`)}`,
-      `<b>${usd(r.value_musd * 1e6)}</b> of freight a year, ${num(r.tons_k * 1e3)} short tons (FAF ${esc(t.year ?? "")} estimate)`,
-    ];
-    if (modes) lines.push(modes);
-    if (com) lines.push(`Top commodity: ${esc(com)}`);
-    lines.push(muted("Both directions summed. Drawn as an arc between each zone's largest city: FAF records where freight starts and ends, not its route."));
-    return lines.join("<br>");
+    const a = rt.a?.short || r.a, b = rt.b?.short || r.b;
+    if (r.kind === "flight") {
+      return [
+        `<b>${esc(a)} ⇄ ${esc(b)}</b> ${muted(`#${esc(r.rank)} domestic air route`)}`,
+        `<b>${num(r.value)}</b> passengers in ${esc(r.year)}, both directions`,
+        muted(`${esc(r.source)}. Drawn as an arc between the two airports.`),
+      ].join("<br>");
+    }
+    return [
+      `<b>${esc(a)} → ${esc(b)}</b> ${muted("people moving house")}`,
+      `<b>${num(r.value)}</b> people moved in ${esc(r.year)}`,
+      muted(`${esc(r.source)}. Only the largest flows are published, so this is not the full picture.`),
+    ].join("<br>");
   },
+
 };
