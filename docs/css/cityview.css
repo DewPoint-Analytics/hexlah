@@ -428,3 +428,18 @@ button.cv-cmp-n:hover { color: #fff3cf; text-decoration-color: var(--gold); }
   .cv-tabs button { flex: 1 1 auto; padding: 5px 4px; }
   .cv-tabs button:not(.on) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* Hexlah: universities in the Education section */
+.cv-unis { display: grid; gap: 6px; margin: 4px 0 8px; }
+.cv-uni { display: grid; grid-template-columns: auto 1fr repeat(3, auto); gap: 10px; align-items: center; padding: 6px 10px;
+  border: 1px solid rgba(236,208,142,.18); border-radius: 8px; background: rgba(10,16,26,.55); }
+.cv-uni-t { display: flex; flex-direction: column; min-width: 0; }
+.cv-uni-t small { color: var(--muted, #9aa7b8); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-uni-v { display: flex; flex-direction: column; align-items: flex-end; min-width: 44px; }
+.cv-uni-v small { color: var(--muted, #9aa7b8); font-size: 10px; letter-spacing: .04em; }
+.cv-uni-x { grid-column: 2 / -1; font-size: 11px; color: var(--muted, #9aa7b8); line-height: 1.4; margin-top: -2px; }
+.cv-uni-x b { color: #e8dcc0; font-weight: 600; }
+.cv-tag { display: inline-block; font: 600 9px/1 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; padding: 2px 5px;
+  margin-left: 4px; border-radius: 4px; color: var(--c); border: 1px solid var(--c); vertical-align: 2px; }
+.cv-medlist { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 4px; font-size: 12.5px; }
+.cv-medlist li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
