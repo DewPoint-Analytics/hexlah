@@ -236,6 +236,42 @@ function economy(m) {
 
 // --- workforce -----------------------------------------------------------------------------------------------------
 // Education: Ministry of Education school data by education office (OpenDOSM), summed over the city's offices.
+function quals(e, n) {
+  if (e.degree_share == null) return "";
+  const box = (lbl, v, sub) => `<div><span class="lbl">${esc(lbl)}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  const vs = (v, nv, f) => (nv == null ? "" : `<span class="${v >= nv ? "good" : "bad"}">MY ${f(nv)}</span>`);
+  const one = (v) => (v == null ? "–" : v.toFixed(1));
+  const us = e.universities || [];
+  const tag = (t, c) => `<span class="cv-tag" style="--c:${c}">${t}</span>`;
+  const uni = us.map((u) => `<div class="cv-uni" title="${esc(u.name)}, main campus ${esc(u.campus)}. Students enrolled in 2025.">
+      <span class="cv-med" style="--bg:#2a7fc1">${icon("l-degrees", "🎓", { size: 15 })}</span>
+      <span class="cv-uni-t"><b>${esc(u.short)} ${u.medicine ? tag("Medicine", "#e07b54") : ""}${u.dentistry ? tag("Dentistry", "#7cc29a") : ""}</b><small>${esc(u.name)} · ${esc(u.campus)}</small></span>
+      <span class="cv-uni-v"><b>${compact(u.phd)}</b><small>PhD</small></span>
+      <span class="cv-uni-v"><b>${compact(u.masters)}</b><small>Master's</small></span>
+      <span class="cv-uni-v"><b>${compact(u.bachelor)}</b><small>Bachelor's</small></span>
+      <span class="cv-uni-x">Graduated in 2025: <b>${int(u.phd_output)}</b> PhD · <b>${int(u.masters_output)}</b> master's · <b>${int(u.bachelor_output)}</b> bachelor's
+        · ${int(u.staff)} academic staff, ${pct(u.staff_phd / u.staff, 0)} with a PhD · ${int(u.international)} international students${u.new_dentists_2024 ? ` · ${u.new_dentists_2024} new dentists registered in 2024` : ""}</span>
+    </div>`).join("");
+  const ms = e.medical_schools || [];
+  const med = ms.length ? `<h4 class="cv-h4">Medical and dental schools <span class="muted">teaching campuses here</span></h4>
+    <ul class="cv-medlist">${ms.map((x) => `<li>${icon("i-health", "🩺", { size: 13 })}<b>${esc(x.uni)}</b> ${esc(x.school)}, ${esc(x.campus)} ${x.medicine ? tag("Medicine", "#e07b54") : ""}${x.dentistry ? tag("Dentistry", "#7cc29a") : ""}</li>`).join("")}</ul>` : "";
+  const st = (e.cert_states || []).join(" and ");
+  return `<h4 class="cv-h4">Qualifications <span class="muted">${esc(st)} labour force, 2025</span></h4>
+    <div class="cv-gdp">
+      ${box("Degree", pct(e.degree_share, 0), vs(e.degree_share, n.degree_share, (v) => pct(v, 0)))}
+      ${box("Diploma", pct(e.diploma_share, 0), vs(e.diploma_share, n.diploma_share, (v) => pct(v, 0)))}
+      ${box("Doctors / 10k", one(e.doctors_per_10k), vs(e.doctors_per_10k, n.doctors_per_10k, one))}
+      ${box("Dentists / 10k", one(e.dentists_per_10k), vs(e.dentists_per_10k, n.dentists_per_10k, one))}
+    </div>
+    ${us.length ? `<h4 class="cv-h4">Universities <span class="muted">public, by main campus · students enrolled 2025</span></h4><div class="cv-unis">${uni}</div>` : ""}
+    ${med}
+    ${n.phd ? `<p class="cv-lead">Malaysia's 20 public universities teach <b>${compact(n.phd)}</b> PhD, <b>${compact(n.masters)}</b> master's and <b>${compact(n.bachelor)}</b> bachelor's students
+      (${compact(n.stem_phd)} of the PhDs are in STEM), with ${compact(n.staff)} academic staff, ${pct(n.staff_phd / n.staff, 0)} of them with a PhD.
+      Engineering, manufacturing and construction is the second-biggest field (<b>${compact(n.pu_enrolment_engineering)}</b> enrolled, ${compact(n.pu_output_engineering)} graduating a year);
+      health and welfare, which includes medicine and dentistry, has <b>${compact(n.pu_enrolment_health)}</b>. ${n.medical_schools} public universities train doctors and ${n.dental_schools} train dentists.
+      The Board of Engineers lists ${compact(n.graduate_engineers)} graduate engineers.</p>` : ""}`;
+}
+
 function education(m) {
   const e = m.city.education;
   const n = m.nation.nation.education || {};
@@ -255,16 +291,29 @@ function education(m) {
     </div>
     ${comp.length ? `<h4 class="cv-h4">Completion <span class="muted">share of students who finish each stage</span></h4>
     <div class="cv-gdp">${comp.map(([lbl, k]) => box(lbl, pct(e[k]), n[k] != null ? `<span class="${cmp(e[k], n[k], "high")}">MY ${pct(n[k])}</span>` : "")).join("")}</div>` : ""}
+    ${quals(e, n)}
     ${tert.length ? `<p class="cv-lead">Public tertiary institutions here: ${tert.map(([k, v]) => `<b>${int(v)}</b> ${esc(k.toLowerCase())}`).join(", ")}.</p>` : ""}
+    <p class="cv-note">Qualifications: DOSM Labour Force Survey 2025 (highest certificate; "degree" covers bachelor's, master's and PhD, which DOSM does not split by state), state figures weighted by where the city's residents live. Doctors: MOH, end of 2020; dentists: Malaysian Dental Council, 2024. Universities: MOHE Statistik Pendidikan Tinggi 2025 (enrolment, graduates, staff, international students); medical and dental schools: Malaysian Medical Council and Malaysian Dental Council. MOHE does not split fields of study by university, and no state counts of engineers are published.</p>
     <p class="cv-note">Ministry of Education (EMIS) via OpenDOSM: government schools and teachers, June 2025; completion rates, 2025 release.
       Figures are by District Education Office${e.shared ? "; one of this city's offices also serves a neighbouring district, so its figures include that district" : ""}${(e.inherited || []).length ? `; ${esc(e.inherited.join(", "))} use the office that serves them` : ""}.</p>
   </section>`;
 }
 
+function wfCards(m) {
+  const c = m.city, n = m.nation.nation;
+  const card = (lbl, v, sub) => `<div><span class="lbl">${esc(lbl)}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  const cards = [
+    c.employed != null ? card("Employed residents", compact(c.employed), c.population ? `${pct(c.employed / c.population, 0)} of residents` : "") : "",
+    c.unemployment != null ? card("Unemployment", pct(c.unemployment), `MY ${pct(n.unemployment)}`) : "",
+    c.participation != null ? card("Participation", pct(c.participation), "ages 15–64 working or looking") : "",
+  ].join("");
+  return cards ? `<div class="cv-gdp">${cards}</div>` : "";
+}
+
 function workforce(m) {
   const cards = m.inds.map((d) => {
     const spec = d.lq != null && d.lq >= 1.25;
-    return `<div class="cv-bld${spec ? " spec" : ""}" title="${esc(d.label)}: ${int(d.jobs)} residents work here (${pct(d.share)}; U.S. ${pct(d.natShare)})">
+    return `<div class="cv-bld${spec ? " spec" : ""}" title="${esc(d.label)}: about ${int(d.jobs)} residents work here (${pct(d.share)}; Malaysia ${pct(d.natShare)})">
       ${medallion(d.icon, "•", d.color, 17)}
       <div class="cv-bld-t"><span class="cv-bld-n">${esc(d.short)}</span>
         <span class="cv-bld-v">${compact(d.jobs)} <small>${pct(d.share, 1)}</small></span></div>
@@ -292,9 +341,10 @@ function workforce(m) {
   return `
   <section class="cv-sec" id="cv-workforce" data-sec="workforce" aria-labelledby="cv-h-workforce">
     <h3 id="cv-h-workforce">${icon("y-production", "⚙️", { size: 15 })}Workforce</h3>
-    <p class="cv-lead">Where the metro's ${int(m.city.employed)} employed residents work, by industry. <span class="cv-lq hi">×N</span> compares an industry's share of jobs with its U.S. share.</p>
+    ${wfCards(m)}
+    <p class="cv-lead">Where the city's ${int(m.city.employed)} employed residents work, by industry. <span class="cv-lq hi">×N</span> compares an industry's share of jobs with its share in Malaysia.</p>
     <div class="cv-blds">${cards || `<p class="muted cv-note">No industry data.</p>`}</div>
-    <p class="cv-note">${esc(m.nation.vintage)}, table C24030 (where residents work, by where they live). The map's districts come from jobs counted where the employers are (BLS QCEW): see Districts.</p>
+    <p class="cv-note">DOSM Labour Force Survey 2025, employed persons by industry (MSIC 2008, by where people live). DOSM publishes the industry mix only by state, so this is ${esc((m.city.jobs_states || []).join(" and "))}'s mix${(m.city.jobs_states || []).length > 1 ? ", weighted by where the city's residents live," : ""} applied to the city's employed residents (district LFS 2024). Wholesale and retail are one section in MSIC, shown as Trade.</p>
   </section>`;
 }
 

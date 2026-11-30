@@ -9,6 +9,7 @@ export const INDUSTRY = {
   manufacturing: { short: "Manufacturing", color: "#9a5a22" },
   wholesale: { short: "Wholesale", color: "#7a6420" },
   retail: { short: "Retail", color: "#8a6a1e" },
+  trade: { short: "Trade", color: "#8a6a1e" },
   transportation: { short: "Logistics", color: "#3d5f73" },
   utilities: { short: "Utilities", color: "#2a5f86" },
   information: { short: "Information", color: "#25557e" },
@@ -26,7 +27,7 @@ export const INDUSTRY = {
   government: { short: "Government", color: "#3a5a4a" },
   services: { short: "Services", color: "#2b4f8a" },
 };
-export const industryIcon = (k) => (k === "services" ? "i-professional" : `i-${k === "government" ? "public_admin" : k}`);
+export const industryIcon = (k) => (k === "services" ? "i-professional" : k === "trade" ? "i-retail" : `i-${k === "government" ? "public_admin" : k}`);
 
 // Land-use groups shown as a hex's "tile yield" (world.json pct keys → group). Cover ids give the map colour.
 export const LAND = [
@@ -43,7 +44,7 @@ const HEX_AREA = (R) => (3 * Math.sqrt(3) / 2) * R * R; // km² of one hex
 export function jobIndustries(city, nation) {
   const n = nation.nation;
   const total = city.employed || sum(city.jobs) || 1;
-  const nTotal = n.employed || sum(n.jobs) || 1;
+  const nTotal = sum(n.jobs) || n.employed || 1; // Hexlah: the national jobs mix is its own year (LFS 2025)
   return Object.entries(city.jobs || {})
     .filter(([, v]) => Number.isFinite(v) && v > 0)
     .map(([key, jobs]) => {
