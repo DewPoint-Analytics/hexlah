@@ -29,7 +29,7 @@ LABELS = {
     "public_admin": "Public administration & defence", "education": "Education", "health": "Health & social work",
     "arts": "Arts, entertainment & recreation", "other": "Other services & households as employers",
 }
-CERTS = ["degree", "diploma", "stpm", "certificate", "spm"]
+CERTS = ["degree", "diploma", "stpm", "certificate", "spm", "pt3", "upsr", "no_certificate", "not_applicable"]
 
 # National context with no state breakdown (MOHE 2025; BEM, 31 July 2025)
 NATIONAL = {
@@ -41,6 +41,18 @@ NATIONAL = {
 SOURCES = [
     {"id": "dosm_lfs_ts", "name": "DOSM Labour Force Survey time series 1982-2025: Table 7 (labour force by highest certificate obtained) and Table 12 (employed persons by industry), by state, 2025",
      "url": "https://www.dosm.gov.my/portal-main/release-content/labour-force-survey-time-series-statistics-by-state-1982-2025", "license": "Government publication"},
+    {"id": "dosm_lfs_occ", "name": "DOSM Labour Force Survey time series 1982-2025, Table 11: employed persons by occupation (MASCO 2020), by state, 2025",
+     "url": "https://www.dosm.gov.my/portal-main/release-content/labour-force-survey-time-series-statistics-by-state-1982-2025", "license": "Government publication"},
+    {"id": "dosm_amenities_2022", "name": "DOSM Basic Amenities Survey Report 2022, Table 1.9: households by selected equipment owned (car, motorcycle/scooter, bicycle), by state",
+     "url": "https://www.dosm.gov.my/uploads/release-content/file_20231108160706.pdf", "license": "Government publication"},
+    {"id": "abm_branches", "name": "Association of Banks in Malaysia: commercial banks and branches distribution by state, 31 December 2025 (excludes standalone Islamic bank branches)",
+     "url": "https://www.abm.org.my/wp-content/uploads/2026/02/Branch-Network-31-December-2025.pdf", "license": "Public document"},
+    {"id": "abm_fin_employees", "name": "Association of Banks in Malaysia (data from Bank Negara Malaysia): number of employees in the financial services sector, 30 June 2026",
+     "url": "https://abm.org.my/", "license": "Public web page"},
+    {"id": "mdec_2025", "name": "MDEC: Malaysia Digital approved investments 2025 (RM87.4 billion, over 31,000 jobs; AI 12,600, GBS 9,000) and 3Q 2025 (KL and Selangor nearly 90% of digital jobs)",
+     "url": "https://www.bernama.com/en/news.php?id=2535552", "license": "News report"},
+    {"id": "mida_2025", "name": "MIDA: approved investments 2025 fact sheet (RM426.7 billion, 244,902 jobs; ICT RM152.9 billion)",
+     "url": "https://www.mida.gov.my/wp-content/uploads/2026/03/Appendix-I_Media-Fact_Sheet-2025_Final.pdf", "license": "Government publication"},
     {"id": "mohe_spt2025", "name": "Ministry of Higher Education, Statistik Pendidikan Tinggi 2025, Chapter 2 (public universities): intake, enrolment and output by level (2.2), STEM (2.3), state of birth (2.4), citizenship (2.5), field of study (2.6), academic staff by qualification (2.10)",
      "url": "https://mohe.gov.my/en/download/statistics/2025-1-1/1850-bab-2-ua-2025-pdf/file", "license": "Government publication"},
     {"id": "moh_pk2021", "name": "Ministry of Health, Petunjuk Kesihatan 2021, Table 4.19: registered doctors by state, 31 December 2020",
@@ -81,7 +93,41 @@ def load(input_dir):
     for m in med:
         m["lon"], m["lat"] = float(m["lon"]), float(m["lat"])
         m["medicine"], m["dentistry"] = m["medicine"] == "1", m["dentistry"] == "1"
-    return {"jobs": jobs, "cert": cert, "unis": unis, "health": health, "born": born, "med": med}
+    occ = {}
+    for r in _rows(input_dir / "workforce" / "employed_occupation_state_2025.csv"):
+        t = num(r["total"])
+        occ[r["state"]] = {k: sum(num(r[g]) for g in gs) / t for k, _, gs in OCCUPATIONS}
+    veh = {r["state"]: {k: float(r[k]) / 100 for k in ("car", "motorcycle", "bicycle")}
+           for r in _rows(input_dir / "transport" / "household_vehicles_state_2022.csv")}
+    banks = _rows(input_dir / "finance" / "bank_branches_state_2025.csv")
+    branches = {}
+    for b in banks:
+        for st, v in b.items():
+            if st not in ("bank", "total") and int(v):
+                branches.setdefault(st, []).append((b["bank"], int(v)))
+    return {"jobs": jobs, "cert": cert, "unis": unis, "health": health, "born": born, "med": med, "occ": occ, "veh": veh,
+            "branches": branches, "n_banks": len(banks)}
+
+
+# National context for the Workforce "Banking, IT and consulting" section (each figure's source is in SOURCES)
+SECTOR_CONTEXT = {
+    "fin_employees": 166396, "fin_employees_date": "30 June 2026",            # BNM via ABM
+    "bank_branches": 1767, "bank_branches_date": "31 December 2025",          # ABM, commercial banks
+    "digital_jobs_2025": 31000, "digital_invest_2025_bn": 87.4,               # MDEC, approved MD investments 2025
+    "gbs_jobs_2025": 9000, "ai_jobs_2025": 12600,
+    "kv_digital_share": 0.9,                                                   # MDEC 3Q 2025: KL + Selangor
+    "mida_jobs_2025": 244902, "mida_invest_2025_bn": 426.7, "ict_invest_2025_bn": 152.9,
+}
+
+
+# MASCO 2020 major groups → the Citizens "Workforce" figures (USACiv's figure art where it fits)
+OCCUPATIONS = [
+    ("executive", "Managers", ("1",)), ("engineer", "Professionals", ("2",)),
+    ("scholar", "Technicians and associate professionals", ("3",)), ("clerk", "Clerical support workers", ("4",)),
+    ("service", "Service and sales workers", ("5",)), ("farmer", "Skilled farm, forestry and fishery workers", ("6",)),
+    ("builder", "Craft and related trades workers", ("7",)), ("maker", "Plant and machine operators and assemblers", ("8",)),
+    ("labourer", "Elementary occupations (cleaners, labourers, helpers)", ("9",)),
+]
 
 
 INT_COLS = ("phd", "masters", "bachelor", "phd_intake", "phd_output", "masters_intake", "masters_output",
@@ -148,7 +194,7 @@ def _state_weights(city, world, abbr):
     return {s: v / tot for s, v in w.items()} if tot else {}
 
 
-def apply(data, world, cities, nation, resources, state_pop, abbr):
+def apply(data, world, cities, nation, resources, state_pop, abbr, citizens=None):
     jobs, cert, health = data["jobs"], data["cert"], data["health"]
     nat = nation["nation"]
     nat["jobs"] = {k: round(v) for k, v in jobs["Malaysia"].items() if k != "_total"}
@@ -175,6 +221,30 @@ def apply(data, world, cities, nation, resources, state_pop, abbr):
     e["stem_phd"], e["stem_masters"], e["stem_bachelor"], e["stem_total"] = 21221, 29811, 210049, 313588
     e["medical_schools"] = sum(1 for u in data["unis"] if u["medicine"])
     e["dental_schools"] = sum(1 for u in data["unis"] if u["dentistry"])
+    # Citizens row "Education": the labour force by highest certificate, in USACiv's five figure groups
+    EDU_KEYS = [("less_than_hs", "Below SPM (no certificate, UPSR or PT3)", ("no_certificate", "not_applicable", "upsr", "pt3")),
+                ("high_school", "SPM", ("spm",)), ("some_college", "STPM or certificate", ("stpm", "certificate")),
+                ("bachelors", "Diploma", ("diploma",)), ("graduate", "Degree (bachelor's, master's or PhD)", ("degree",))]
+    def edu_row(shares_by_state, w, total):
+        sh = {k: sum(wt * sum(shares_by_state[s][c] for c in cs) for s, wt in w.items() if s in shares_by_state) for k, _, cs in EDU_KEYS}
+        t = sum(sh.values()) or 1
+        sh = {k: v / t for k, v in sh.items()}
+        return {"total": round(total), "counts": {k: round(total * v) for k, v in sh.items()},
+                "shares": {k: round(v, 4) for k, v in sh.items()}, "bachelors_plus": round(sh["graduate"], 4)}
+    def occ_row(w, total):
+        sh = {k: sum(wt * data["occ"][s][k] for s, wt in w.items() if s in data["occ"]) for k, _, _ in OCCUPATIONS}
+        t = sum(sh.values()) or 1
+        sh = {k: v / t for k, v in sh.items()}
+        return {"total": round(total), "counts": {k: round(total * v) for k, v in sh.items()}, "shares": {k: round(v, 4) for k, v in sh.items()}}
+    if citizens is not None:
+        citizens.setdefault("groups", {})["workforce"] = [{"key": k, "label": l} for k, l, _ in OCCUPATIONS]
+        citizens.setdefault("figures", {})["workforce"] = 20
+        citizens["national"]["workforce"] = occ_row({"Malaysia": 1}, jobs["Malaysia"]["_total"])
+        citizens.setdefault("groups", {})["education"] = [{"key": k, "label": l} for k, l, _ in EDU_KEYS]
+        citizens.setdefault("figures", {})["education"] = 10
+        citizens["national"]["education"] = edu_row(cert, {"Malaysia": 1}, cert["Malaysia"]["_lf"])
+        citizens["vintage"] = citizens.get("vintage", "") + "; labour force by highest certificate, DOSM LFS 2025 (by state)"
+    nat["sectors"] = SECTOR_CONTEXT
     taken, taken_med = set(), set()
     # metros first, so a campus inside a metro is not claimed by a one-hex town in the same hex (Putrajaya)
     for c in sorted(cities, key=lambda c: not c.get("metro")):
@@ -185,6 +255,11 @@ def apply(data, world, cities, nation, resources, state_pop, abbr):
             share = {k: sum(wt * jobs[s][k] / jobs[s]["_total"] for s, wt in w.items() if s in jobs) for k in SECTIONS}
             c["jobs"] = {k: round(c["employed"] * v) for k, v in share.items() if v > 0}
             c["jobs_states"] = sorted(w, key=lambda s: -w[s])
+        if c.get("employed"):
+            c["banking"] = [{"state": st, "branches": sum(v for _, v in data["branches"].get(st, [])),
+                             "banks": len(data["branches"].get(st, [])),
+                             "top": sorted(data["branches"].get(st, []), key=lambda t: -t[1])[:5]}
+                            for st in sorted(w, key=lambda s: -w[s]) if w[st] >= 0.05]
         ed = c.setdefault("education", {}) if c.get("education") is not None or c.get("metro") else None
         if ed is None:
             continue
@@ -193,6 +268,10 @@ def apply(data, world, cities, nation, resources, state_pop, abbr):
         ed["doctors_per_10k"] = round(sum(wt * 1e4 / float(health[s]["doctor_ratio_2020"]) for s, wt in w.items() if s in health), 1)
         ed["dentists_per_10k"] = round(sum(wt * float(health[s]["dentists_2024"]) / state_pop[s] * 1e4 for s, wt in w.items() if s in health and state_pop.get(s)), 2)
         ed["cert_states"] = sorted(w, key=lambda s: -w[s])
+        if citizens is not None and c["id"] in citizens["cities"] and c.get("employed"):
+            lf = c["employed"] / (1 - (c.get("unemployment") or 0))
+            citizens["cities"][c["id"]]["education"] = edu_row(cert, w, lf) | {"states": ed["cert_states"]}
+            citizens["cities"][c["id"]]["workforce"] = occ_row(w, c["employed"])
         foot = set(c.get("footprint") or [c["cell"]])
         us = []
         for u in data["unis"]:
@@ -238,12 +317,25 @@ def lenses(data, mapped, owner, state_pop):
     defs.insert(3, ("uni_students", "Uni students", "public university students per 10,000 residents, by home state", "float", "degrees", "l-degrees", "🎒", "mohe_spt2025", "good",
          "Malaysian students at public universities in 2025 per 10,000 residents of the state they were born in (MOHE, by state of birth), wherever they study. Shows which states send the most young people to public universities. A state figure.",
          lambda s: born[s]["enrolment"] / state_pop[s] * 1e4))
+    veh = data["veh"]
+    br = {st: sum(v for _, v in lst) for st, lst in data["branches"].items()}
+    defs.append(("bank_branches", "Bank branches", "commercial bank branches per 100,000 residents", "float", "x", "i-finance", "🏦", "abm_branches", "good",
+         "Commercial bank branches per 100,000 residents, 31 December 2025 (Association of Banks in Malaysia; standalone Islamic bank branches not included). Kuala Lumpur has 271 branches of 24 banks; Perlis has 8. A state figure.",
+         lambda s: br.get(s, 0) / state_pop[s] * 1e5))
     out = []
-    for key, name, unit, fmt, ramp, ic, em, src, hi, desc, fn in defs:
+    for key, name, unit, fmt, ramp, ic, em, src, hi, desc, fn in defs + [
+        ("cars", "Cars", "of households own a car", "pct", "x", None, "🚗", "dosm_amenities_2022", "neutral",
+         "Share of households owning at least one car, 2022 (DOSM Basic Amenities Survey). Kuala Lumpur and Putrajaya are near 97–100%; Sabah and Sarawak are about 80%. A state figure.",
+         lambda s: veh[s]["car"]),
+        ("motorbikes", "Motorbikes", "of households own a motorcycle or scooter", "pct", "x", None, "🛵", "dosm_amenities_2022", "neutral",
+         "Share of households owning a motorcycle or scooter, 2022. Highest in the northern and east-coast states (over 90%), lowest in Sabah (45%). A state figure.",
+         lambda s: veh[s]["motorcycle"]),
+    ]:
+        grp = "living" if key in ("cars", "motorbikes") else "economy" if key == "bank_branches" else "education"
         vals = [fn(s["name"]) if s["name"] in cert and s["name"] in state_pop else None for s in mapped]
         vv = sorted(v for v in vals if v is not None)
         hi_ = vv[-2] if len(vv) > 2 and vv[-1] > 1.5 * vv[-2] else vv[-1]  # Putrajaya would flatten the rest
-        out.append({"id": key, "name": name, "group": "education", "unit": unit, "format": fmt, "scale": "linear",
+        out.append({"id": key, "name": name, "group": grp, "unit": unit, "format": fmt, "scale": "linear",
                     "domain": [round(vv[0], 4), round(hi_, 4)], "ramp": ramp, "icon": ic, "emoji": em,
                     "higher_is": hi, "source": src, "description": desc,
                     "values": [round(vals[o], 4) if o >= 0 and vals[o] is not None else None for o in owner]})

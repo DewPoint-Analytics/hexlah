@@ -12,6 +12,7 @@ import mapart
 import citymetro
 import education
 import workforce
+import transport
 
 from shapely.geometry import Polygon, shape
 from shapely.strtree import STRtree
@@ -100,6 +101,9 @@ LENS_STYLE = {  # id: (ramp, svg icon, emoji, new name, short label)
  "diplomas": ("broadband", "l-degree", "📜", None, None),
  "postgrads": ("foreign", "i-education", "🧑‍🎓", None, None),
  "uni_students": ("homeown", "l-degrees", "🎒", None, None),
+ "cars": ("commute", "l-commute", "🚗", None, None),
+ "bank_branches": ("income", "i-finance", "🏦", None, None),
+ "motorbikes": ("disasters", "i-transportation", "🛵", None, None),
  "doctors": ("uninsured", "i-health", "🩺", None, None),
  "dentists": ("home", "i-health", "🦷", None, None),
 }
@@ -318,7 +322,9 @@ def main():
     citizens, cdistricts, ccounties = citymetro.build(world, cities, nation, resources, wonders, infrastructure, INPUT,
                                                       edu=(edu_county, edu_units))
     state_pop = {s["name"]: s["population"] for s in mapped}
-    workforce.apply(wf, world, cities, nation, resources, state_pop, {s["abbr"]: s["name"] for s in mapped})
+    workforce.apply(wf, world, cities, nation, resources, state_pop, {s["abbr"]: s["name"] for s in mapped}, citizens)
+    transport.apply(transport.load(INPUT), cities, nation, citizens, infrastructure)
+    write("infrastructure", infrastructure)  # again: train-line tips now carry ridership
     write("nation", nation)
     write("cities", cities)
     write("resources", resources)
@@ -390,6 +396,7 @@ def main():
     SOURCES.extend(mapart.SOURCES)
     SOURCES.extend(education.SOURCES)
     SOURCES.extend(workforce.SOURCES)
+    SOURCES.extend(transport.SOURCES)
     SOURCES.append({"id":"dci_dc","name":"Mordor Intelligence DCI, Malaysia data center list (data as of 4 November 2026): IT load by state and selected campuses","url":"https://www.mordorintelligence.com/dci/malaysia-data-center-list","license":"Public web page"})
     SOURCES.append({"id":"dosm_hies_2024","name":"DOSM Household Income Survey 2024: Malaysia median household income RM7,017, absolute poverty 5.1%, Gini 0.390","url":"https://www.dosm.gov.my/portal-main/release-content/household-income-survey-report--malaysia--states-2024","license":"Government publication"})
     SOURCES.append({"id":"mpob_area","name":"MPOB, oil palm planted area by state, December 2024","url":"https://bepi.mpob.gov.my/images/area/2024/Area_summary2024.pdf","license":"Government publication"})
