@@ -62,7 +62,7 @@ export const tips = {
     ].join("<br>");
   },
   transit(ln) {
-    const kind = { ecrl: "Intercity railway", mrt: "Mass rapid transit", lrt: "Light rail", erl: "Airport rail" }[ln.kind] || "Rail";
+    const kind = { ktm: "KTM intercity railway", ecrl: "Intercity railway", mrt: "Mass rapid transit", lrt: "Light rail", erl: "Airport rail" }[ln.kind] || "Rail";
     const st = (ln.stations || []).map((s) => s.name);
     const lines = [`<b style="color:${esc(ln.color)}">${esc(ln.name)}</b> ${muted(esc(kind))}`];
     if (ln.note) lines.push(esc(ln.note));

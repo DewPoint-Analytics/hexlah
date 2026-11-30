@@ -13,9 +13,9 @@ import { tips } from "./tips.js";
 const TOGGLES = [
   { id: "roads", label: "Roads", icon: "t-road", def: true, title: "Expressways and trunk roads (Natural Earth, as map art)", layers: ["roads"] },
   { id: "rail", label: "KTM railways", icon: "t-rail", def: true, title: "KTM West Coast and East Coast lines, and the Sabah State Railway (Natural Earth, as map art)", layers: ["rail"] },
-  { id: "transit", label: "ECRL, MRT & LRT", icon: "t-rail", def: true, title: "ECRL (Phase 1 opens 12 Dec 2026; Phase 2 dashed), Klang Valley MRT, LRT, monorail and airport rail", layers: ["transit"] },
+  { id: "transit", label: "Train lines", icon: "t-rail", def: true, title: "KTM intercity lines, the ECRL (Phase 1 opens 12 Dec 2026; Phase 2 dashed), Klang Valley MRT, LRT, monorail and airport rail", layers: ["transit"] },
   { id: "hubs", label: "Ports & airports", icon: "d-harbor", def: true, title: "Ministry of Transport seaports by cargo tonnes, and the main airports", layers: ["hubs"] },
-  { id: "trade", label: "Flows", icon: "t-trade", def: true, title: "The busiest domestic flights (CAAM, 2025) and the inter-state moves DOSM names (2024)", layers: ["trade"] },
+  { id: "trade", label: "Flows", icon: "t-trade", def: false, title: "The busiest domestic flights (CAAM, 2025) and the inter-state moves DOSM names (2024)", layers: ["trade"] },
   { id: "wonders", label: "Wonders", icon: "w-landmark", def: true, title: "UNESCO World Heritage Sites, the five Research Universities, landmark mosques and curated landmarks", layers: ["wonders", "protected", "plates"] },
 ];
 

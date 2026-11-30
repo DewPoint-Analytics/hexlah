@@ -7,7 +7,7 @@
 // restricted ground 58 (hatching on hexes), ports & airports 65, forts 66, wonders 67 (above city tiles, under the fog),
 // name plates 68 (forts and wonders laid out together, clear of city banners and City View district plaques), trade
 // routes 85 (above resources, under state names). Everything is drawn into the cached static map; nothing animates.
-import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX } from "../../render/art/improvements.js";
+import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, drawTradeMarker, ROAD_MIN_RPX } from "../../render/art/improvements.js";
 import { drawFort, drawRestricted, drawProtected, drawWonder, drawPlaque } from "../../render/art/sites.js";
 import { visibleSites, siteSize, hitSites } from "./model.js";
 import { esc } from "../../format.js";
@@ -65,55 +65,76 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
   const transit = {
     id: "transit", z: 58, minRpx: 3,
     visible: () => !!on.transit && m.transit.length > 0,
-    sig: ver,
+    sig: () => `${ver()}|${app?.cityView?.city ? 1 : 0}`,
+    // Drawn like the freight arcs: a pale glow, a dark edge, the line's colour in dashes, and round train medallions.
     draw(ctx, vp, w, o) {
-      const s = vp.s, lw = transitW(o) / s, gap = lw * 1.15;
-      ctx.globalAlpha = o.lens ? 0.75 : 1;
+      const s = vp.s, lw = transitW(o) / s, gap = lw * 1.6;
+      const urbanOk = o.Rpx >= 9;
+      const shown = m.transit.filter((ln) => (ln.kind === "lrt" || ln.kind === "mrt" || ln.kind === "erl" ? urbanOk : true));
+      const widthOf = (ln) => (ln.kind === "ecrl" ? Math.max(lw * 2.2, 5 / s) : ln.kind === "ktm" ? lw * 1.6 : lw);
+      const trace = (ln) => {
+        ctx.beginPath();
+        for (const sg of ln.segs) {
+          const [x0, y0, x1, y1] = segPts(sg, sg.slot * gap);
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x1, y1);
+        }
+      };
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      const urbanOk = o.Rpx >= 9;
-      for (const pass of ["case", "line", "dash"]) {
-        for (const ln of m.transit) {
-          if (ln.kind !== "ecrl" && !urbanOk) continue;
-          // the ECRL is drawn bold (at least 5 css px) so the new intercity line reads from far out
-          const wide = ln.kind === "ecrl" ? Math.max(2.4, (5 / s) / lw) : 1;
-          if (pass === "dash" && ln.kind !== "ecrl") continue;
-          ctx.beginPath();
-          for (const sg of ln.segs) {
-            const [x0, y0, x1, y1] = segPts(sg, sg.slot * gap);
-            ctx.moveTo(x0, y0);
-            ctx.lineTo(x1, y1);
-          }
-          if (pass === "case") {
-            ctx.strokeStyle = "rgba(16,14,12,.75)";
-            ctx.lineWidth = lw * wide + 2 / s;
-            ctx.setLineDash([]);
-          } else if (pass === "line") {
-            ctx.strokeStyle = ln.color || "#ddd";
-            ctx.lineWidth = lw * wide;
-            ctx.setLineDash(ln.status === "construction" ? [lw * 2, lw * 1.6] : []);
-          } else {
-            // ECRL: a pale centre stripe marks standard-gauge intercity track
-            ctx.strokeStyle = "rgba(240,244,250,.85)";
-            ctx.lineWidth = Math.max(0.6 / s, lw * 0.28);
-            ctx.setLineDash(ln.status === "construction" ? [lw * 2, lw * 1.6] : [lw * 2.4, lw * 1.4]);
-          }
-          ctx.stroke();
-        }
+      const inCity = !!app?.cityView?.city;
+      const a0 = inCity ? 0.4 : o.lens ? 0.8 : 1;
+      for (const ln of shown) {
+        const wl = widthOf(ln);
+        ctx.globalAlpha = a0;
+        trace(ln);
+        ctx.setLineDash([]);
+        ctx.strokeStyle = "rgba(30,20,8,.35)";
+        ctx.lineWidth = wl * 2.5 + 3.4 / s;
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(250,241,214,.9)";
+        ctx.lineWidth = wl * 2.5 + 2 / s;
+        ctx.stroke();
+      }
+      for (const ln of shown) {
+        const wl = widthOf(ln);
+        trace(ln);
+        ctx.lineCap = "butt";
+        ctx.strokeStyle = ln.color || "#ddd";
+        ctx.lineWidth = wl * 1.5;
+        ctx.setLineDash(ln.status === "construction" ? [wl * 1.4, wl * 2.2] : [wl * 3.2, wl * 0.9]);
+        ctx.stroke();
       }
       ctx.setLineDash([]);
-      // station dots
-      ctx.globalAlpha = 1;
-      for (const ln of m.transit) {
-        if (ln.kind !== "ecrl" && !urbanOk) continue;
+      ctx.lineCap = "round";
+      // medallions in screen space, about every 220 css px along each line, plus station dots
+      ctx.globalAlpha = inCity ? 0.5 : 1;
+      o.screen();
+      const msize = Math.max(14, Math.min(28, o.Rpx * 0.4));
+      for (const ln of shown) {
+        let run = 110;
+        for (const sg of ln.segs) {
+          const [x0, y0, x1, y1] = segPts(sg, sg.slot * gap);
+          const [sx0, sy0] = o.toScreen(x0, y0), [sx1, sy1] = o.toScreen(x1, y1);
+          const L = Math.hypot(sx1 - sx0, sy1 - sy0);
+          while (run < L) {
+            const f = run / L, mx = sx0 + (sx1 - sx0) * f, my = sy0 + (sy1 - sy0) * f;
+            if (mx > -30 && my > -30 && mx < (vp.x1 - vp.x0) * vp.s + 30 && my < (vp.y1 - vp.y0) * vp.s + 30) drawTradeMarker(ctx, ln.kind === "erl" ? "plane" : "rail", mx, my, msize, ln.color);
+            run += 220;
+          }
+          run -= L;
+        }
+      }
+      o.world();
+      for (const ln of shown) {
         for (const st of ln.stations || []) {
           const x = grid().cx(st.cell), y = grid().cy(st.cell);
           if (x < vp.x0 || x > vp.x1 || y < vp.y0 || y > vp.y1) continue;
           ctx.beginPath();
-          ctx.arc(x, y, lw * 0.75, 0, Math.PI * 2);
+          ctx.arc(x, y, Math.max(lw * 0.9, 2.2 / s), 0, Math.PI * 2);
           ctx.fillStyle = "#f5f1e6";
           ctx.fill();
-          ctx.lineWidth = Math.max(0.8 / s, lw * 0.3);
+          ctx.lineWidth = Math.max(1 / s, lw * 0.35);
           ctx.strokeStyle = ln.color;
           ctx.stroke();
         }
@@ -125,7 +146,7 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
       for (const ln of m.transit) {
         if (ln.kind !== "ecrl" && Rpx < 9) continue;
         for (const sg of ln.segs) {
-          const off = sg.slot * (transitW({ Rpx }) * 1.15) * (R / Rpx);
+          const off = sg.slot * (transitW({ Rpx }) * 1.6) * (R / Rpx);
           const [x0, y0, x1, y1] = segPts(sg, off);
           const dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy || 1;
           const t = Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / L2));
@@ -207,7 +228,7 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
   };
   const trade = {
     id: "trade", z: 85, minRpx: 2,
-    visible: () => !!on.trade && m.routes.length > 0,
+    visible: () => !!on.trade && m.routes.length > 0 && !app?.cityView?.city,
     sig: ver,
     draw(ctx, vp, w, o) {
       drawTradeRoutes(ctx, m.routes, vp, o);
