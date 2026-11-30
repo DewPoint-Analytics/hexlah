@@ -41,6 +41,8 @@ AIRPORT_EXTRA = {  # facts not in OurAirports, with their source
 }
 CAAM = "Civil Aviation Authority of Malaysia, 2024 aircraft movements."
 RULES = [
+    {"id": "sarawak_energy", "name": "Sarawak Energy, Bakun and Murum hydroelectric plants", "url": "https://www.sarawakenergy.com/what-we-do/power-generation", "license": "Public information"},
+    {"id": "rummah_dc", "name": "rummah.my, Malaysia Data Centre Map 2026: 59 campuses with operator, status, capacity and a source for each", "url": "https://rummah.my/explore/data-centres", "license": "Public web page"},
     {"id": "mida_semis", "name": "MIDA and company announcements, semiconductor plants in Malaysia", "url": "https://www.mida.gov.my/success-stories/infineon/", "license": "Public information"},
     {"id": "ree_news", "name": "Rare earths in Malaysia: Lynas, JMG Kenering pilot, Kedah permits (NST, Malaysiakini)", "url": "https://www.nst.com.my/amp/news/nation/2025/07/1251786/govt-identifies-sites-rare-earth-mining-potential", "license": "Public information"},
     {"id": "unesco", "text": "Malaysia's UNESCO World Heritage Sites, in order of inscription."},
@@ -54,6 +56,8 @@ SOURCES = [
     {"id": "ne_roads", "name": "Natural Earth roads and railroads (10m)", "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/", "license": "Public domain"},
     {"id": "ourairports", "name": "OurAirports airport list", "url": "https://ourairports.com/data/", "license": "Public domain"},
     {"id": "caam", "name": "Civil Aviation Authority of Malaysia, aviation statistics 2024", "url": "https://www.caam.gov.my", "license": "Government publication"},
+    {"id": "sarawak_energy", "name": "Sarawak Energy, Bakun and Murum hydroelectric plants", "url": "https://www.sarawakenergy.com/what-we-do/power-generation", "license": "Public information"},
+    {"id": "rummah_dc", "name": "rummah.my, Malaysia Data Centre Map 2026: 59 campuses with operator, status, capacity and a source for each", "url": "https://rummah.my/explore/data-centres", "license": "Public web page"},
     {"id": "mida_semis", "name": "MIDA and company announcements, semiconductor plants in Malaysia", "url": "https://www.mida.gov.my/success-stories/infineon/", "license": "Public information"},
     {"id": "ree_news", "name": "Rare earths in Malaysia: Lynas, JMG Kenering pilot, Kedah permits (NST, Malaysiakini)", "url": "https://www.nst.com.my/amp/news/nation/2025/07/1251786/govt-identifies-sites-rare-earth-mining-potential", "license": "Public information"},
     {"id": "transit", "name": "Rail transit lines: Prasarana, MRT Corp, Malaysia Rail Link (ECRL) station lists; drawn through main stations", "url": "https://www.mrl.com.my", "license": "Public information"},
@@ -220,6 +224,8 @@ def build(world, input_dir, project):
     # Resources: every power plant WRI lists, then the five biggest districts for each signature crop.
     types, items = [], []
     plants = rows("wri_power_plants_my.csv")
+    # WRI's list misses Sarawak's two biggest dams; add them from Sarawak Energy.
+    plants += [{**r, "name": r["name"]} for r in rows("power_extra.csv")]
     for fuel, (tid, name, icon, color) in FUEL.items():
         mine = [p for p in plants if p["primary_fuel"] == fuel]
         if not mine:
@@ -239,6 +245,35 @@ def build(world, input_dir, project):
             cell, x, y = place(r["lon"], r["lat"], r["state"])
             items.append({"type": tid, "name": f"{r['name']}: {r['detail']}", "cell": cell,
                           "value": int(r["value"]) if tid == "semiconductor" else None, "x": x, "y": y})
+
+    # Ports and tourism stay in Resources too (they were there first); the Map layer draws ports again as art.
+    types.append({"id": "port", "name": "Seaport", "icon": "t-port", "category": "trade", "color": "#4aa3df", "unit": "tonnes",
+                  "description": "Seaports by cargo handled in 2024 (Ministry of Transport).", "source": "mot_ports"})
+    for p in ports:
+        items.append({"type": "port", "name": p["name"], "cell": p["cell"], "value": p["tons"], "x": p["x"], "y": p["y"],
+                      **({"teu": p["teu"]} if p.get("teu") else {})})
+    tour = rows("tourism.csv")
+    if tour:
+        types.append({"id": "tourism", "name": "Tourism", "icon": "w-landmark", "category": "trade", "color": "#e58fb6",
+                      "unit": "visitors", "description": "Visitor arrivals counted by a destination's own tourism authority.",
+                      "source": "lada"})
+        for t in tour:
+            cell, x, y = place(t["lon"], t["lat"], t["state"])
+            items.append({"type": "tourism", "name": t["name"], "cell": cell, "value": int(t["visitors"]), "x": x, "y": y})
+
+    # Data centres: the named campuses with a published IT load (DCI, November 2026), placed at their town.
+    dcs = rows("data_centres.csv")
+    if dcs:
+        types.append({"id": "data_centre", "name": "Data centre", "icon": "i-information", "category": "industry",
+                      "color": "#5fc0e8", "unit": "MW",
+                      "description": "All 59 data centre campuses in rummah.my's map (operating, under construction or announced), each with its own source there. Capacity figures mix IT load, facility power and planned totals, so they are not directly comparable; 14 campuses publish none. Placed at their town.",
+                      "source": "rummah_dc"})
+        for d in dcs:
+            cell, x, y = place(d["lon"], d["lat"], d["state"])
+            mw = float(d["mw"]) if d["mw"] else None
+            tag = f"{mw:,.0f} MW {d['mw_type']}" if mw else "capacity not disclosed"
+            items.append({"type": "data_centre", "name": f"{d['name']} ({d['operator']}, {d['place']}) · {d['status']} · {tag}",
+                          "cell": cell, "value": mw, "x": x, "y": y, "status": d["status"]})
 
     raw = districts.merge_children(districts.load_tables(input_dir / "dosm"))
     index = {(c["state"], c["name"]): j for j, c in enumerate(world["counties"])}

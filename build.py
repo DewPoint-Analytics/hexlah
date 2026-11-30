@@ -9,6 +9,8 @@ import sqlite3
 from geography import MissingTile, add_terrain, places, rivers
 import districts
 import mapart
+import citymetro
+import education
 
 from shapely.geometry import Polygon, shape
 from shapely.strtree import STRtree
@@ -37,6 +39,75 @@ SOURCES = [
     {"id":"boundaries","name":"geoBoundaries Malaysia ADM1 · © OpenStreetMap contributors","url":"https://www.geoboundaries.org/api/current/gbOpen/MYS/ADM1/","license":"ODbL 1.0"},
     {"id":"ne","name":"Natural Earth neighbouring land","url":"https://www.naturalearthdata.com/about/terms-of-use/","license":"Public domain"},
 ]
+
+
+# USACiv's lens palettes and icons (from his lenses.json), matched to our lenses by meaning.
+K = {
+ "pop": ["#1b1035", "#4b2377", "#9a3b8a", "#e0645e", "#f9b24a", "#fff3a8"],
+ "income": ["#3a1c0b", "#7a4413", "#b8781f", "#e3b23c", "#f6e27f", "#fffbe0"],
+ "home": ["#0b2a2e", "#165a5c", "#2f8f83", "#7cc29a", "#d4ecb0", "#ffffe0"],
+ "poverty": ["#03051a", "#4c1d4b", "#a11a5b", "#e83f3f", "#f69c73", "#faebdd"],
+ "age": ["#00224e", "#35456c", "#666970", "#948e77", "#c8b866", "#fee838"],
+ "foreign": ["#0b0405", "#382a54", "#395d9c", "#3497a9", "#60ceac", "#def5e5"],
+ "degrees": ["#08203e", "#0f4c81", "#2a7fc1", "#5fa8e0", "#a6d1f2", "#eaf5ff"],
+ "broadband": ["#1a0a2e", "#3f1d6b", "#6a3fa0", "#9a72c9", "#c9a9e6", "#f3e8ff"],
+ "commute": ["#2b0b1e", "#5e1742", "#93275f", "#c84f7c", "#ea8fa8", "#fbd9e1"],
+ "homeown": ["#1c1a05", "#45410f", "#76701d", "#a8a033", "#d4ce62", "#f8f6c4"],
+ "uninsured": ["#1a0505", "#4a0f0f", "#80201a", "#b8452b", "#e07b54", "#f9c9a8"],
+ "forest": ["#0b1f0f", "#14401c", "#1f6b2b", "#3a9443", "#7fc07a", "#d5efcd"],
+ "farmland": ["#141d05", "#2f4510", "#557019", "#84a02a", "#b8cf55", "#eef7b8"],
+ "developed": ["#121218", "#2c2c3c", "#4b4b66", "#727294", "#a3a3c2", "#e2e2f0"],
+ "faith": ["#1a1033", "#3d2466", "#6b3d8f", "#a5649c", "#d99a8f", "#f7dca0"],
+ "amen": ["#3b0a1e", "#7a1f3d", "#b9534f", "#e3a35c", "#c9d97a", "#7ecf8e"],
+ "disasters": ["#14161f", "#2e2a4a", "#5b3466", "#93405f", "#cf6a4a", "#f4b860"],
+ "veterans": ["#0d1a12", "#1f3d2a", "#3b6340", "#6b8a4e", "#a9b46a", "#ece2a6"],
+}
+LENS_STYLE = {  # id: (ramp, svg icon, emoji, new name, short label)
+ "density": ("pop", "l-people", "👥", None, None),
+ "pop_growth": ("amen", "l-people", "📈", None, None),
+ "young": ("age", "l-age", "🧒", None, None),
+ "elders": ("age", "l-age", "🎂", None, None),
+ "noncitizens": ("foreign", "l-foreign-born", "🌍", None, None),
+ "income": ("income", "l-income", "💵", "Income", None),
+ "poverty": ("poverty", "l-poverty", "🥣", None, None),
+ "gini": ("uninsured", None, "⚖️", None, None),
+ "unemployment": ("commute", None, "📉", None, None),
+ "participation": ("homeown", "i-professional", "👷", None, None),
+ "gold_pc": ("income", "l-income", "💰", None, None),
+ "manufacturing": ("developed", "i-manufacturing", "🏭", None, None),
+ "agriculture": ("farmland", "i-agriculture", "🌾", None, None),
+ "mining": ("disasters", "i-mining", "⛏️", None, None),
+ "services": ("broadband", "i-professional", "💼", None, None),
+ "coconut": ("farmland", None, "🥥", None, None),
+ "durian": ("farmland", None, "🍈", None, None),
+ "tea": ("forest", None, "🍵", None, None),
+ "pineapple": ("homeown", None, "🍍", None, None),
+ "coffee": ("veterans", None, "☕", None, None),
+ "oil_palm": ("forest", None, "🌴", None, None),
+ "piped_water": ("home", "i-utilities", "🚰", None, None),
+ "population": ("pop", "l-people", "👥", None, None),
+ "gold": ("income", "l-income", "💰", None, None),
+ "growth": ("amen", None, "📈", None, None),
+ "mosques": ("faith", "l-faith", "🕌", None, None),
+ "mosques_pc": ("faith", "l-faith", "🕌", None, None),
+ "tourism": ("amen", "i-accommodation", "🏨", None, None),
+ "data_centres": ("broadband", "i-information", "🖥️", None, None),
+ "edu_completion": ("degrees", "l-degrees", "🎓", None, "Schooling"),
+ "edu_ptr": ("commute", "i-education", "🧑‍🏫", None, None),
+ "edu_schools": ("degrees", "i-education", "🏫", None, None),
+}
+def style_lenses(lenses):
+    for l in lenses:
+        st = LENS_STYLE.get(l["id"])
+        if not st:
+            continue
+        ramp, ic, em, name, short = st
+        l["ramp"] = K[ramp]
+        if ic: l["icon"] = ic
+        l["emoji"] = em
+        if name: l["name"] = name
+        if short: l["short"] = short
+    return lenses
 
 def read(name):
     return json.loads((INPUT / name).read_text())
@@ -169,9 +240,44 @@ def main():
     write("infrastructure", infrastructure)
     write("wonders", wonders)
     write("resources", resources)
-    write("cities", places(read("cities.geojson")["features"], world, project, W, H))
+    cities = places(read("cities.geojson")["features"], world, project, W, H)
     write("states", mapped)
-    write("nation", {"vintage":"DOSM 2025 · 16 mapped regions","unemployment_source":"DOSM Labour Force Survey 2024 (national rate; states summed from districts, no data for Perlis and the Federal Territories)","year":2025,"gdp_vintage":"DOSM real GDP, 2025 preliminary",
+    # Districts for the report leaderboards' second tab (Malaysia publishes no metro-area statistics).
+    raw = districts.merge_children(districts.load_tables(INPUT / "dosm"))
+    emp_d = {}
+    for r in csv.DictReader((INPUT / "dosm" / "lfs_district.csv").open(encoding="utf-8")):
+        if r["date"] == "2024-01-01" and r["lf_employed"]:
+            emp_d[(r["state"], r["district"])] = float(r["lf_employed"]) * 1000
+    abbr = {s["name"]: s["abbr"] for s in mapped}
+    cty = world["county"]
+    cells_of = {}
+    for i, j in enumerate(cty):
+        if j >= 0:
+            cells_of.setdefault(j, []).append(i)
+    grid_ = mapart.Grid(world)
+    district_rows = []
+    for j, c in enumerate(world["counties"]):
+        m = raw.get((c["state"], c["state"] if c["state"] in districts.TERRITORIES else c["name"]))
+        cells = cells_of.get(j)
+        if not m or not cells:
+            continue
+        mx = sum(grid_.centre(i)[0] for i in cells) / len(cells)
+        my = sum(grid_.centre(i)[1] for i in cells) / len(cells)
+        cell = min(cells, key=lambda i: (grid_.centre(i)[0] - mx) ** 2 + (grid_.centre(i)[1] - my) ** 2)
+        d = {"name": c["name"], "state": c["state"], "abbr": abbr.get(c["state"], ""), "cell": cell,
+             "population": round(m.get("pop2025") or c.get("population") or 0)}
+        if m.get("pop2020"):
+            d["growth"] = round(m["pop2025"] / m["pop2020"] - 1, 4)
+        if m.get("gdp_p0"):
+            d["gdp"] = round(m["gdp_p0"])
+            d["yields"] = {"gold": round(m["gdp_p0"]), "food": round(m.get("gdp_p1") or 0),
+                           "production": round((m.get("gdp_p2") or 0) + (m.get("gdp_p3") or 0) + (m.get("gdp_p4") or 0))}
+        if m.get("u_rate") is not None:
+            d["unemployment"] = round(m["u_rate"] / 100, 4)
+        if (c["state"], c["name"]) in emp_d:
+            d["employed"] = round(emp_d[(c["state"], c["name"])])
+        district_rows.append(d)
+    nation = {"districts": district_rows, "district_note": "Districts: DOSM district GDP is for 2020 (constant 2015 prices); population 2025; unemployment 2024.","vintage":"DOSM 2025 · 16 mapped regions","unemployment_source":"DOSM Labour Force Survey 2024 (national rate; states summed from districts, no data for Perlis and the Federal Territories)","year":2025,"gdp_vintage":"DOSM real GDP, 2025 preliminary",
                      "nation":{"population":population,"gdp":total,"gdp_year":2025,
                                "yields":{"gold":total,**{k:sum(s["yields"][k] for s in mapped) for k in ("food","production","culture")}},
                                "gdp_by_industry":{k:sum(s["gdp_by_industry"][k] for s in mapped) for k in sectors},
@@ -185,7 +291,29 @@ def main():
                          "industries":[],"description":"Real GDP in ringgit at constant 2015 prices. Mapped regional total excludes unallocated Supra GDP."},
                         {"key":"culture","icon":"y-culture","emoji":"🎭","label":"Culture","color":"#b98be0","unit":"guests","industries":[],
                          "description":"Hotel guests in 2024, domestic plus international. Culture is tourism: who comes to stay.","source":"Tourism Malaysia, hotel guests by state, 2024"}],
-                     "industries":{},"gdp_industries":{k:k.title() for k in sectors}})
+                     "industries":{"agriculture":"Agriculture, forestry & fishing","mining":"Mining & quarrying (incl. oil and gas)","manufacturing":"Manufacturing","construction":"Construction","services":"Services (trade, finance, business, government)"},"gdp_industries":{k:k.title() for k in sectors}}
+    # Education: Ministry of Education school data by education office, mapped onto DOSM districts
+    kids = {}
+    with (INPUT / "dosm" / "population_district.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["date"] == "2025-01-01" and r["ethnicity"] == "overall" and r["sex"] == "both" and r["age"] in ("5-9", "10-14", "15-19") and r["population"]:
+                kids[(r["state"], r["district"])] = kids.get((r["state"], r["district"]), 0) + float(r["population"]) * 1000
+    children = {}
+    for c in world["counties"]:
+        k = (c["state"], c["name"])
+        v = kids.get(k) or kids.get((c["state"], c["state"]))
+        if v:
+            children[k] = v
+    edu_lenses, edu_county, edu_nat, edu_units = education.build(world, INPUT, children)
+    nation["nation"]["education"] = edu_nat
+    citizens, cdistricts, ccounties = citymetro.build(world, cities, nation, resources, wonders, infrastructure, INPUT,
+                                                      edu=(edu_county, edu_units))
+    write("nation", nation)
+    write("cities", cities)
+    write("resources", resources)
+    write("citizens", citizens)
+    write("districts", cdistricts)
+    write("counties", ccounties)
     lenses = []
     for key,name,unit,field,source in [
         ("population","State population","residents","population","dosm_pop"),
@@ -233,15 +361,24 @@ def main():
         ("tourism","Tourism","economy","hotel guests per resident","float",["#1d2140","#2f5c8a","#3aa39a","#f2c94c","#fff1c1"],"tourism_hotels",
          "Hotel guests in 2024 (domestic plus international, Tourism Malaysia) per resident. A state figure: every hex in a state shows the same value.",
          lambda s: (int(extra[s["name"]]["hotel_guests_domestic_2024"]) + int(extra[s["name"]]["hotel_guests_international_2024"])) / s["population"]),
+        ("data_centres","Data centres","economy","MW of operating IT load","float",["#101a2a","#1f3f6a","#2f74b0","#5fc0e8","#dff6ff"],"dci_dc",
+         "Data centre IT load in operation by state (Mordor Intelligence DCI, data as of 4 November 2026). Johor and Selangor dominate; Johor alone has about 4.7 GW more under construction or announced. A state figure: every hex in a state shows the same value. Blank = not broken out (the tracker groups 11 smaller states together, 16.3 MW in all).",
+         lambda s: float(extra[s["name"]]["dc_operating_mw"]) if extra[s["name"]]["dc_operating_mw"] != "" else None),
     ]:
         values = [value(s) for s in mapped]
+        vv = [v for v in values if v is not None]
         lenses.append({"id":key,"name":name,"group":group,"unit":unit,"format":fmt,"scale":"linear",
-                       "domain":[round(min(values),4),round(max(values),4)],"ramp":ramp,"higher_is":"neutral","source":source,
-                       "description":desc,"values":[round(values[o],4) if o>=0 else None for o in owner]})
+                       "domain":[round(min(vv),4),round(max(vv),4)],"ramp":ramp,"higher_is":"neutral","source":source,
+                       "description":desc,"values":[round(values[o],4) if o>=0 and values[o] is not None else None for o in owner]})
+    lenses.extend(edu_lenses)
+    style_lenses(district_lenses); style_lenses(lenses)
     write("lenses",{"vintage":"DOSM, latest district and state releases","groups":districts.GROUPS,
                     "lenses":district_lenses+lenses})
     SOURCES.extend(districts.SOURCES)
     SOURCES.extend(mapart.SOURCES)
+    SOURCES.extend(education.SOURCES)
+    SOURCES.append({"id":"dci_dc","name":"Mordor Intelligence DCI, Malaysia data center list (data as of 4 November 2026): IT load by state and selected campuses","url":"https://www.mordorintelligence.com/dci/malaysia-data-center-list","license":"Public web page"})
+    SOURCES.append({"id":"dosm_hies_2024","name":"DOSM Household Income Survey 2024: Malaysia median household income RM7,017, absolute poverty 5.1%, Gini 0.390","url":"https://www.dosm.gov.my/portal-main/release-content/household-income-survey-report--malaysia--states-2024","license":"Government publication"})
     SOURCES.append({"id":"mpob_area","name":"MPOB, oil palm planted area by state, December 2024","url":"https://bepi.mpob.gov.my/images/area/2024/Area_summary2024.pdf","license":"Government publication"})
     SOURCES.append({"id":"tourism_hotels","name":"Tourism Malaysia, hotel guests by state, January-December 2024","url":"https://data.tourism.gov.my/frontend/pdf/infographic_paid_accommodation_survey_performance_january-december_2024_final.pdf","license":"Government publication"})
     SOURCES.append({"id":"lada","name":"Langkawi Development Authority (LADA), visitor arrivals 2023",

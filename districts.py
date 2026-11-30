@@ -47,6 +47,7 @@ GROUPS = [
     {"id": "work", "name": "Work"},
     {"id": "economy", "name": "Economy"},
     {"id": "living", "name": "Living"},
+    {"id": "education", "name": "Education"},
     {"id": "food", "name": "Food"},
     {"id": "faith", "name": "Faith"},
     {"id": "regions", "name": "States"},
@@ -358,7 +359,7 @@ def build(world, states, boundaries, input_dir, project):
     ]
     counties = [{"id": f"{state_of[j]:02d}{j:03d}", "name": keys[j][1] if keys[j][1] not in TERRITORIES else
                  keys[j][1].replace("W.P. ", ""), "state": keys[j][0],
-                 "population": round(metrics[keys[j]].get("pop2025") or 0),
+                 "population": round(metrics[keys[j]].get("pop2025") or 0), "area_km2": round(areas[j], 1),
                  **({"merged": metrics[keys[j]]["merged"]} if metrics[keys[j]].get("merged") else {})}
                 for j in range(len(keys))]
     world["county"] = county
