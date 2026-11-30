@@ -9,6 +9,8 @@
     box.hidden = false;
     video.currentTime = 0;
     video.play().catch(() => {}); // autoplay may need a tap on some phones; the controls are there
+    // GoatCounter event (does nothing if the counter is blocked or not loaded yet)
+    try { window.goatcounter?.count?.({ path: "trailer-open", title: "Trailer opened", event: true }); } catch (e) {}
   };
   const close = () => {
     video.pause();
