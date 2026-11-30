@@ -1,8 +1,4 @@
-<h1 align="center">Hexlah</h1>
-
-<p align="center"><em>Malaysia rolled a strategy map. DOSM brought the stats.</em></p>
-
-<p align="center">
+<p align="center"><img src="docs/media/readme-banner.jpg" alt="Hexlah: Malaysia as a strategy game. Bintulu out-earns KL. Nobody in KL is ready for this conversation." width="100%"></p>
   <a href="https://dewpoint-analytics.github.io/hexlah/"><strong>Open the atlas ↗</strong></a> ·
   <a href="#explore-the-map">Explore the map</a> ·
   <a href="#how-the-atlas-is-built">Behind the build</a>
