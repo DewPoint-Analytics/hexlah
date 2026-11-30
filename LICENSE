@@ -1,21 +1,47 @@
-MIT License
+Hexlah
+Copyright (c) 2026 Shabnam Mohammed Sameer (DewPoint Analytics). All rights reserved.
 
-Copyright (c) 2026 (Dr.) SHABNAM
+Unless a part is listed below as licensed otherwise, everything in this
+repository created by DewPoint Analytics is All Rights Reserved. This includes
+the Malaysia data pipeline (build.py, workforce.py, transport.py and the other
+build scripts), the district, port, education, transport and tourism layers,
+the City View additions, the changes to the original renderer, the website
+design, the trailer video and its captions, the README text and the
+photographs supplied by DewPoint Analytics.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+No part of this work may be copied, modified, distributed, re-hosted or used,
+commercially or otherwise, without prior written permission from
+DewPoint Analytics, except as allowed by law or by the GitHub Terms of Service
+for public repositories (viewing and forking on GitHub).
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Earlier versions of this repository were published under the MIT License.
+Copies obtained under that licence before this change keep its terms; this
+notice applies to the repository from this version onward.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+For permission requests, open an issue on this repository or contact
+DewPoint Analytics.
+
+-------------------------------------------------------------------------------
+Third-party parts keep their own licences
+-------------------------------------------------------------------------------
+
+1. The original USACiv renderer code and procedural art by Andrej Karpathy
+   (in docs/) are licensed under the MIT License. The full MIT text and
+   copyright notice are in docs/LICENSE-USACiv.txt. Those parts remain under
+   the MIT License.
+
+2. Data and imagery from other sources remain under their own terms, as listed
+   in the "Sources and credits" section of README.md, including:
+   - DOSM datasets: CC BY 4.0
+   - geoBoundaries / OpenStreetMap boundaries: ODbL 1.0
+   - Natural Earth data: public domain
+   - Mapzen Terrarium elevation tiles: see source terms
+   - Ministry of Transport, MOHE, MOH, BNM, ABM, MIDA, MDEC and LADA
+     statistics: government and industry publications
+   - data.gov.my datasets: see data.gov.my terms
+   - Wikimedia Commons and Unsplash photographs: the licence stated in each
+     photo credit
+
+3. The trailer's music, "Epic Blockbuster 2" from FreePD.com, is dedicated to
+   the public domain under CC0 1.0. The trailer's visuals, captions and editing
+   remain All Rights Reserved as stated above.
