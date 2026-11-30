@@ -1,4 +1,6 @@
-<p align="center"><img src="docs/media/readme-banner.jpg" alt="Hexlah: Malaysia as a strategy game. Bintulu out-earns KL. Nobody in KL is ready for this conversation." width="100%"></p>
+<p align="center"><a href="https://dewpoint-analytics.github.io/hexlah/?trailer"><img src="docs/media/readme-banner.jpg" alt="Hexlah: Malaysia as a strategy game. Bintulu out-earns KL. Nobody in KL is ready for this conversation. Click to watch the trailer." width="100%"></a></p>
+
+<p align="center">
   <a href="https://dewpoint-analytics.github.io/hexlah/"><strong>Open the atlas ↗</strong></a> ·
   <a href="#explore-the-map">Explore the map</a> ·
   <a href="#how-the-atlas-is-built">Behind the build</a>
@@ -10,7 +12,7 @@ https://github.com/user-attachments/assets/e1fdcac1-458e-4e22-8e78-a3b06263575b
 
 **What if you could explore Malaysia’s economy like a strategy map?** Hexlah brings that idea to life using Andrej Karpathy’s original [USACiv renderer](https://karpathy.ai/usaciv/) and real data from the Department of Statistics Malaysia (DOSM). Pan from Peninsular Malaysia to Sabah and Sarawak, hover any hex to see its district, and switch lenses to watch the country change colour, from household income and poverty to population density and the economy.
 
-**1,284 Malaysian hexes · 10 km tile radius · 160 districts · 13 states and 3 federal territories · 23 data lenses · 14 seaports**
+**1,284 Malaysian hexes · 10 km tile radius · 160 districts · 13 states and 3 federal territories · 41 data lenses · 14 seaports**
 
 ## Explore the map
 
