@@ -65,3 +65,22 @@ erl,ERL (KLIA Ekspres and KLIA Transit),erl,#6c2c91,open,,KL Sentral,101.686,3.1
 erl,,,,,,Putrajaya Sentral,101.672,2.933
 erl,,,,,,KLIA,101.709,2.756
 erl,,,,,,klia2,101.686,2.745
+ktmw,KTM West Coast Line (ETS),ktm,#d9342b,open,Padang Besar to Johor Bahru · electric ETS intercity,Padang Besar,100.32,6.66
+ktmw,,,,,,Alor Setar,100.37,6.12
+ktmw,,,,,,Butterworth,100.37,5.39
+ktmw,,,,,,Ipoh,101.08,4.60
+ktmw,,,,,,Tanjung Malim,101.52,3.68
+ktmw,,,,,,KL Sentral,101.686,3.134
+ktmw,,,,,,Seremban,101.94,2.72
+ktmw,,,,,,Gemas,102.61,2.58
+ktmw,,,,,,Segamat,102.82,2.50
+ktmw,,,,,,Kluang,103.33,2.03
+ktmw,,,,,,JB Sentral,103.76,1.46
+ktme,KTM East Coast Line,ktm,#e07b39,open,Gemas to Tumpat · the Jungle Railway,Gemas,102.61,2.58
+ktme,,,,,,Kuala Lipis,102.05,4.18
+ktme,,,,,,Gua Musang,101.97,4.88
+ktme,,,,,,Kuala Krai,102.20,5.53
+ktme,,,,,,Tumpat,102.17,6.20
+sabah,Sabah State Railway,ktm,#b5652b,open,Tanjung Aru to Tenom · Borneo's only railway,Tanjung Aru,116.05,5.95
+sabah,,,,,,Beaufort,115.75,5.35
+sabah,,,,,,Tenom,115.95,5.12

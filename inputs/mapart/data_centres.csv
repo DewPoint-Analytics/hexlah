@@ -1,0 +1,60 @@
+name,operator,place,state,lon,lat,status,mw,mw_type
+YTL Green Data Center Park,YTL Power International,Kulai,Johor,103.56,1.68,Operating,1200.0,planned total
+YTL Sedenak Tech Park West campus,YTL Power International,Kulai,Johor,103.56,1.68,Announced,1000.0,planned total
+Racks Central RCJM campus,Racks Central,Johor Bahru,Johor,103.76,1.49,Under construction,510.0,planned total
+Bridge MY06,Bridge Data Centres,Kulai,Johor,103.56,1.68,Operating,508.0,planned total
+Bridge MY07,Bridge Data Centres,Johor Bahru,Johor,103.76,1.49,Under construction,374.0,planned total
+Vantage JHB1,Vantage Data Centers,Kulai,Johor,103.56,1.68,Operating,300.0,planned total
+NTT Johor campus (JHB1/JHB10),NTT DATA,Johor Bahru,Johor,103.76,1.49,Announced,290.0,planned total
+AirTrunk JHB3 and JHB4,AirTrunk,Johor Bahru,Johor,103.64,1.43,Announced,280.0,planned total
+TM Nxera Iskandar Puteri campus,TM Nxera,Johor Bahru,Johor,103.64,1.43,Under construction,280.0,facility power
+AirTrunk JHB2,AirTrunk,Johor Bahru,Johor,103.64,1.43,Under construction,270.0,planned total
+STACK JHB01,STACK Infrastructure,Johor Bahru,Johor,103.64,1.43,Under construction,220.0,planned total
+K2 Strategic Sedenak campus,K2 Strategic,Kulai,Johor,103.56,1.68,Under construction,200.0,planned total
+Empyrion MY1 campus,Empyrion Digital,Johor Bahru,Johor,103.64,1.43,Under construction,200.0,planned total
+STT Johor 1 campus,STT GDC,Johor Bahru,Johor,103.76,1.49,Under construction,166.0,planned total
+PDG JH1,Princeton Digital Group,Kulai,Johor,103.56,1.68,Operating,150.0,planned total
+AirTrunk JHB1,AirTrunk,Johor Bahru,Johor,103.64,1.43,Operating,150.0,planned total
+DC-Science and MN Holdings Sedenak,Shanghai DC-Science,Kulai,Johor,103.56,1.68,Announced,120.0,planned total
+Digital Halo JHB1,Digital Halo,Johor Bahru,Johor,103.76,1.49,Under construction,120.0,planned total
+BrightRay MY-01 campus,BrightRay,Kulai,Johor,103.56,1.68,Operating,90.0,planned total
+Bitdeer AI Johor Bahru campus,Bitdeer AI (lessee),Johor Bahru,Johor,103.76,1.49,Under construction,87.0,planned total
+GDC Sedenak AI data centre,Global Data Centre,Kulai,Johor,103.56,1.68,Under construction,21.0,type not stated
+Equinix JH1 and JH2,Equinix,Johor Bahru,Johor,103.76,1.49,Operating,6.0,type not stated
+Microsoft Kulai data centre site,Microsoft,Kulai,Johor,103.56,1.68,Announced,,
+Oracle Cloud Malaysia West regions,Oracle,Kulai,Johor,103.56,1.68,Operating,,
+DayOne Nusajaya Tech Park campus,DayOne,Johor Bahru,Johor,103.64,1.43,Operating,,
+DayOne Kempas Tech Park campus,DayOne,Johor Bahru,Johor,103.72,1.53,Operating,,
+DayOne Gerbang Nusajaya site,DayOne,Johor Bahru,Johor,103.64,1.43,Announced,,
+ZData Gelang Patah data centre,ZData Technologies,Johor Bahru,Johor,103.64,1.43,Under construction,,
+TM One Iskandar Puteri Core Data Centre,TM One,Johor Bahru,Johor,103.64,1.43,Operating,,
+EdgeConneX Bukit Jalil,EdgeConneX,Kuala Lumpur,W.P. Kuala Lumpur,101.68,3.06,Under construction,67.0,planned total
+Bridge MY03,Bridge Data Centres,Kuala Lumpur,W.P. Kuala Lumpur,101.69,3.14,Operating,48.0,planned total
+EdgeConneX Kuala Lumpur CBD,EdgeConneX,Kuala Lumpur,W.P. Kuala Lumpur,101.69,3.14,Under construction,17.0,type not stated
+Microsoft Azure Malaysia West region,Microsoft,Kuala Lumpur,W.P. Kuala Lumpur,101.69,3.14,Operating,,
+DPS Resources Lendu data centre plan,DPS Resources,Alor Gajah,Melaka,102.21,2.38,Announced,500.0,planned total
+Victoria Data Centre Jasin AI campus,Victoria Data Centre,Jasin,Melaka,102.43,2.31,Announced,96.0,type not stated
+DPS Resources Bukit Rambai data centre,DPS Resources,Melaka Tengah,Melaka,102.25,2.2,Announced,89.0,type not stated
+Nexus Yang Green Data Centre campus,Vena Nexus,Seremban,Negeri Sembilan,101.94,2.72,Under construction,350.0,planned total
+Google (Pearl Computing) Springhill campus,Google,Port Dickson,Negeri Sembilan,101.8,2.52,Under construction,,
+Open DC PE2,Open DC,Bayan Lepas,Pulau Pinang,100.28,5.3,Operating,30.0,type not stated
+Privasia Silverstreams data centre,Privasia Technology,Bagan Datuk,Perak,100.79,3.99,Under construction,10.0,IT load
+FutureData data centre park,FutureData,Samarahan,Sarawak,110.5,1.46,Under construction,500.0,planned total
+Bintulu data centre,PPG (being acquired by MaNaDr),Bintulu,Sarawak,113.03,3.17,Announced,150.0,planned total
+Kuching data centre site,Not disclosed,Kuching,Sarawak,110.35,1.55,Announced,25.0,type not stated
+Kuching AI Data Campus (Tanjung Embang),Sarawak state government (PPP),Kuching,Sarawak,110.35,1.55,Announced,,
+Vantage KUL2 (Cyberjaya II campus),Vantage Data Centers,Cyberjaya,Selangor,101.65,2.92,Announced,436.0,type not stated
+EdgeConneX Cyberjaya,EdgeConneX,Cyberjaya,Selangor,101.65,2.92,Under construction,200.0,planned total
+AIMS Cyberjaya AI data centre (new site),AIMS Data Centre,Cyberjaya,Selangor,101.65,2.92,Announced,200.0,type not stated
+Bridge MY01 and MY02,Bridge Data Centres,Cyberjaya,Selangor,101.65,2.92,Operating,98.0,planned total
+SIC Quantum Data Centre,DC Union,Cyberjaya,Selangor,101.65,2.92,Announced,65.0,type not stated
+NEXTDC KL1,NEXTDC,Petaling Jaya,Selangor,101.61,3.11,Operating,65.0,planned total
+AIMS Cyberjaya,AIMS Data Centre,Cyberjaya,Selangor,101.65,2.92,Operating,50.0,facility power
+Vantage KUL1,Vantage Data Centers,Cyberjaya,Selangor,101.65,2.92,Operating,31.0,IT load
+NTT Cyberjaya campus (CBJ1-CBJ6),NTT DATA,Cyberjaya,Selangor,101.65,2.92,Operating,22.0,facility power
+Digital Realty Cyberjaya campus,Digital Realty,Cyberjaya,Selangor,101.65,2.92,Operating,17.0,IT load
+Equinix KL1 (Cyberjaya),Equinix,Cyberjaya,Selangor,101.65,2.92,Operating,5.0,facility power
+"Google data centre, Elmina Business Park",Google,Elmina,Selangor,101.5,3.18,Under construction,,
+"AWS data centre, Persiaran APEC",Amazon Web Services,Cyberjaya,Selangor,101.65,2.92,Under construction,,
+TM One Klang Valley Core Data Centre,TM One,Cyberjaya,Selangor,101.65,2.92,Operating,,
+DayOne Southville City campus,DayOne,Dengkil,Selangor,101.68,2.86,Announced,,
