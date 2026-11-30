@@ -559,3 +559,8 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
 .trailer-go { padding: 9px 20px; border-radius: 6px; border: 1px solid #d6b46a; background: linear-gradient(180deg, #2a3550, #1a2236);
   color: #f2dfae; font: 600 15px/1 Georgia, serif; letter-spacing: .04em; cursor: pointer; }
 .trailer-go:hover, .trailer-close:hover { filter: brightness(1.2); }
+
+/* Copyright line, bottom-right under the lens dock */
+.copyright { position: fixed; right: 10px; bottom: 2px; z-index: 5; font-size: 10px; line-height: 1.2; color: rgba(232,220,192,.55);
+  pointer-events: none; text-shadow: 0 1px 2px #000; white-space: nowrap; }
+@media (max-width: 700px) { .copyright { display: none; } } /* the dock fills the bottom edge on phones */
