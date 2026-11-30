@@ -27,7 +27,7 @@ export function initPedia(data) {
       <p>Explore Malaysia on the original USACiv renderer. Regional figures come from DOSM.</p>
       <h4>How it’s built</h4>
       <p>Each hex has a 10 km radius and is assigned by projected boundary overlap.
-      Most lenses use DOSM's 160 districts, blended where a hex straddles districts; the States lenses repeat a state's figure. Hover any hex to see its district. Relief comes from Mapzen elevation samples. City banners use Natural Earth map-label population estimates.</p>
+      Most lenses use DOSM's 160 districts, blended where a hex straddles districts; the States lenses repeat a state's figure. Hover any hex to see its district. Relief comes from Mapzen elevation samples. City banners show DOSM 2025 population for each city's district (or districts); click a city for its City View.</p>
       <h4>Controls</h4>
       <p>Drag or arrow keys / WASD to pan · scroll, +/– or double-click to zoom · click a region to open it ·
       / or ⌘K to search · L to cycle lenses · ? for all shortcuts · Esc to close.</p>

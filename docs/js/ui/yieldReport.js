@@ -86,13 +86,16 @@ const industryLabel = (nation, k, gdp = false) => {
 const industryIcon = (k) => (hasIcon(`i-${k}`) ? `i-${k}` : k === "government" && hasIcon("i-public_admin") ? "i-public_admin" : null);
 
 // Areas the leaderboards rank: states (index into states.json = world.json states) and metro areas.
-function areas(states, cities) {
+function areas(states, cities, districts) {
   const st = (Array.isArray(states) ? states : [])
     .map((o, i) => (o ? { kind: "state", ref: i, name: o.name || o.abbr || "?", sub: o.abbr || "", o } : null))
     .filter(Boolean);
   const metros = (Array.isArray(cities) ? cities : [])
     .filter((c) => c && c.metro !== false)
     .map((c) => ({ kind: "city", ref: c.id, name: c.name, sub: (c.states || []).join("–"), o: c }));
+  // No metro statistics (Malaysia): the second tab ranks districts instead.
+  if (!metros.length && Array.isArray(districts))
+    return { st, metros: districts.map((d) => ({ kind: "district", ref: d.cell, name: d.name, sub: d.abbr || d.state, o: d })) };
   return { st, metros };
 }
 
@@ -100,7 +103,7 @@ function areas(states, cities) {
 // text for the row's tooltip), subOf}
 function rank(list, valueOf, { asc = false, min = 0, fmt = count3, exact = int, subOf = null } = {}) {
   return list
-    .filter((r) => !min || (r.o.population ?? 0) >= min)
+    .filter((r) => !min || (r.o.population ?? 0) >= (r.kind === "district" ? Math.min(min, 50000) : min))
     .map((r) => ({ r, v: valueOf(r.o) }))
     .filter((x) => fin(x.v))
     .sort((a, b) => (asc ? a.v - b.v : b.v - a.v))
@@ -129,7 +132,7 @@ function stateScope(n, st) {
 // Sorted [{r, v}] of every area with a value (for extremes and medians).
 function sorted(list, valueOf, min = 0) {
   return list
-    .filter((r) => !min || (r.o.population ?? 0) >= min)
+    .filter((r) => !min || (r.o.population ?? 0) >= (r.kind === "district" ? Math.min(min, 50000) : min))
     .map((r) => ({ r, v: valueOf(r.o) }))
     .filter((x) => fin(x.v))
     .sort((a, b) => b.v - a.v);
@@ -147,7 +150,7 @@ export function buildReport(key, { nation, states, cities, lenses, lensVintage }
   const def = statDefs(nation).find((d) => d.key === key);
   if (!def) return null;
   const n = nation.nation || {};
-  const { st, metros } = areas(states, cities);
+  const { st, metros } = areas(states, cities, nation?.districts);
   const scope = stateScope(n, st);
   const fmt = (v) => fmtStat(def, v);
   const rep = {
@@ -179,7 +182,7 @@ function reportPopulation(rep, n, st, metros) {
 
   const g = (o) => o.growth;
   const row = (x, prefix = "") => ({
-    label: `${prefix}${x.r.name}`, sub: x.r.kind === "city" ? x.r.sub : "", value: x.v, text: signedPct(x.v), tone: x.v >= 0 ? "good" : "bad",
+    label: `${prefix}${x.r.name}`, sub: x.r.kind !== "state" ? x.r.sub : "", value: x.v, text: signedPct(x.v), tone: x.v >= 0 ? "good" : "bad",
   });
   const groups = [];
   if (fin(n.growth)) groups.push({ rows: [{ label: "Malaysia", value: n.growth, text: signedPct(n.growth), tone: n.growth >= 0 ? "good" : "bad", strong: true }] });
@@ -210,7 +213,7 @@ function reportUnemployment(rep, n, st, metros) {
   if (ss.length >= 2) rep.context.push(`${rep.scope.note ? rep.scope.inMap : rep.scope.label} range from ${pct(ss.at(-1).v)} to ${pct(ss[0].v)}`);
 
   const tone = (v) => (!fin(n.unemployment) || Math.abs(v / n.unemployment - 1) < 0.03 ? null : v > n.unemployment ? "bad" : "good");
-  const row = (label, x) => ({ label: `${label}: ${x.r.name}`, sub: x.r.kind === "city" ? x.r.sub : "", value: x.v, text: pct(x.v), tone: tone(x.v) });
+  const row = (label, x) => ({ label: `${label}: ${x.r.name}`, sub: x.r.kind !== "state" ? x.r.sub : "", value: x.v, text: pct(x.v), tone: tone(x.v) });
   const spread = (list) => (list.length >= 3 ? [row("Highest", list[0]), row("Median", list[Math.floor(list.length / 2)]), row("Lowest", list.at(-1))] : []);
   const groups = [];
   if (fin(n.unemployment)) groups.push({ rows: [{ label: "Malaysia", value: n.unemployment, text: pct(n.unemployment), strong: true }] });
@@ -276,8 +279,8 @@ function reportSector(rep, def, nation, n, st, metros) {
   const y = (o) => o.yields?.[key];
   const sh = (o) => ratio(y(o), o.gdp ?? o.yields?.gold);
   rep.boards.modes = [
-    { id: "abs", label: "Largest", states: rank(st, y, { fmt: money, exact: dollars }), metros: [] },
-    { id: "rel", label: "Share of state GDP", hint: "How much of each state's economy this is.", states: rank(st, sh, { fmt: pct, exact: pct }), metros: [] },
+    { id: "abs", label: "Largest", hint: "City figures use DOSM district GDP for 2020.", states: rank(st, y, { fmt: money, exact: dollars }), metros: rank(metros, y, { fmt: money, exact: dollars }) },
+    { id: "rel", label: "Share of GDP", hint: "How much of each state's (or city's) economy this is. Cities use 2020 GDP.", states: rank(st, sh, { fmt: pct, exact: pct }), metros: rank(metros, sh, { fmt: pct, exact: pct }) },
   ];
 }
 
@@ -456,7 +459,7 @@ export function initYieldReports(opts) {
         <div class="yr-controls">
           <div class="yr-tabs" role="tablist" aria-label="Areas">
             <button role="tab" id="yr-tab-states" data-tab="states" aria-controls="yr-board" aria-selected="${tab === "states"}" tabindex="${tab === "states" ? 0 : -1}" ${hasStates ? "" : "disabled"}>States</button>
-            <button role="tab" id="yr-tab-metros" data-tab="metros" aria-controls="yr-board" aria-selected="${tab === "metros"}" tabindex="${tab === "metros" ? 0 : -1}" ${hasMetros ? "" : "disabled"}>Metros</button>
+            <button role="tab" id="yr-tab-metros" data-tab="metros" aria-controls="yr-board" aria-selected="${tab === "metros"}" tabindex="${tab === "metros" ? 0 : -1}" ${hasMetros ? "" : "disabled"}>${data.nation?.districts?.length && !(data.cities || []).some((c) => c && c.metro !== false) ? "Districts" : "Metros"}</button>
           </div>
           ${modes.length > 1 ? `<div class="yr-modes" role="group" aria-label="Ranking">${modes
             .map((x) => `<button data-mode="${x.id}" aria-pressed="${x.id === mode}">${esc(x.label)}</button>`).join("")}</div>` : ""}
@@ -573,6 +576,13 @@ export function initYieldReports(opts) {
     if (t.dataset.kind === "state") {
       close(false);
       return opts.onState?.(Number(t.dataset.ref));
+    }
+    if (t.dataset.kind === "district") {
+      close(false);
+      const app = typeof window !== "undefined" ? window.__app : null;
+      const cell = Number(t.dataset.ref), g = app?.w?.grid, cam = app?.cam;
+      if (g && cam) cam.flyTo(g.cx(cell), g.cy(cell), (cam.fitScale || cam.scale) * 2 ** 3, 700);
+      return;
     }
     if (t.dataset.kind === "city") {
       const city = cityById.get(t.dataset.ref);

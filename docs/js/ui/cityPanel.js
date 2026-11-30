@@ -26,9 +26,11 @@ export function openCityPanel(city, ctx) {
     title: city.name,
     titleHtml: `${isCapital(city) ? `<span class="cap" title="National capital">★</span> ` : ""}${esc(city.name)}`,
     sub: `${esc(city.full || "")}${states ? `<div class="chips">${states}</div>` : ""}`,
-    headExtra: `<b>${int(city.population)}</b> <span class="muted">label population estimate</span>`,
+    headExtra: city.metro ? `<b>${int(city.population)}</b> <span class="muted">people in ${(city.counties || []).length > 1 ? `${city.counties.length} districts` : "its district"}, 2025</span>`
+      : `<b>${int(city.population)}</b> <span class="muted">label population estimate</span>`,
     sections: [],
-    foot: "Source: Natural Earth populated places (POP_MAX). Estimates have varying dates and population boundaries.",
+    foot: city.metro ? "Source: DOSM population by district, 2025. Open the City View for its economy, people and districts."
+      : "Source: Natural Earth populated places (POP_MAX). Estimates have varying dates and population boundaries.",
     onClose: ctx.onClose,
     onPedia: ctx.onPedia,
     wire(panel) {
