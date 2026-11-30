@@ -8,15 +8,7 @@
   <a href="#how-the-atlas-is-built">Behind the build</a>
 </p>
 
-
-
-
-
-https://github.com/user-attachments/assets/cb45150f-d0c7-43de-888e-403f5a55d9ac
-
-
-
-
+https://github.com/user-attachments/assets/192de9f1-8dc7-4759-a1bb-7c4c699e397d
 
 <p align="center"><b><a href="https://dewpoint-analytics.github.io/hexlah/">🗺️ Open the live atlas ↗</a></b></p>
 
