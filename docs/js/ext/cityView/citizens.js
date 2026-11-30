@@ -12,10 +12,10 @@ import { compact } from "./fmt.js";
 import { CATEGORY_COLOR, figureCanvas, loadPainter } from "./figures.js";
 
 const ROWS = [
-  { id: "workforce", title: "Workforce", sub: "by occupation", noun: ["worker", "workers"], n: null },
+  { id: "workforce", title: "Workforce", sub: "by occupation", noun: ["worker", "workers"], n: 20 },
   { id: "age", title: "Generations", sub: "by age", noun: ["resident", "residents"], n: null },
-  { id: "commute", title: "Commute", sub: "how workers get to work", noun: ["worker", "workers"], n: null },
-  { id: "education", title: "Education", sub: "adults 25 and over", noun: ["adult", "adults 25+"], n: 10 },
+  { id: "commute", title: "Commute", sub: "public transport trips on an average weekday", noun: ["trip", "trips"], n: 10 },
+  { id: "education", title: "Education", sub: "labour force by highest certificate", noun: ["worker", "workers & job-seekers"], n: 10 },
   { id: "nativity", title: "Origins", sub: "where residents were born", noun: ["resident", "residents"], n: 10 },
   { id: "ethnicity", title: "Communities", sub: "residents by ethnic group and citizenship", noun: ["resident", "residents"], n: 10 },
 ];
@@ -23,15 +23,15 @@ const ROWS = [
 // [singular verb phrase, plural verb phrase] per category, for "1 in 7 workers in X is …" / "7 in 10 … are …".
 const PHRASE = {
   workforce: {
-    executive: ["is an executive or manager", "are executives or managers"],
-    engineer: ["is an engineer, coder or scientist", "are engineers, coders or scientists"],
-    scholar: ["is a teacher, lawyer, artist or media worker", "are teachers, lawyers, artists or media workers"],
-    healer: ["works in health care", "work in health care"],
-    service: ["works in food, cleaning, care or protective service", "work in food, cleaning, care or protective service"],
-    clerk: ["works in sales or an office", "work in sales or offices"],
+    executive: ["is a manager", "are managers"],
+    engineer: ["is a professional (engineer, doctor, teacher, lawyer, scientist…)", "are professionals (engineers, doctors, teachers, lawyers, scientists…)"],
+    scholar: ["is a technician or associate professional", "are technicians or associate professionals"],
+    clerk: ["does clerical work", "do clerical work"],
+    service: ["works in services or sales", "work in services or sales"],
     farmer: ["farms, fishes or works in forestry", "farm, fish or work in forestry"],
-    builder: ["builds, installs or repairs", "build, install or repair"],
-    maker: ["works in a factory, transport or a warehouse", "work in factories, transport or warehouses"],
+    builder: ["works in a craft or trade", "work in crafts or trades"],
+    maker: ["operates a plant or machine or assembles", "operate plants or machines or assemble"],
+    labourer: ["works in an elementary job (cleaner, labourer, helper)", "work in elementary jobs (cleaners, labourers, helpers)"],
   },
   age: {
     child: ["is a child (under 18)", "are children (under 18)"],
@@ -40,19 +40,19 @@ const PHRASE = {
     elder: ["is 65 or older", "are 65 or older"],
   },
   commute: {
-    drove_alone: ["drives to work alone", "drive to work alone"],
-    carpool: ["carpools to work", "carpool to work"],
-    transit: ["takes public transit to work", "take public transit to work"],
-    walk: ["walks to work", "walk to work"],
-    other: ["bikes or takes a taxi, motorcycle or other way to work", "bike or take a taxi, motorcycle or other way to work"],
-    home: ["works from home", "work from home"],
+    mrt: ["is on the MRT", "are on the MRT"],
+    lrt: ["is on the LRT", "are on the LRT"],
+    monorail: ["is on the Monorail", "are on the Monorail"],
+    komuter: ["is on a KTM Komuter train", "are on KTM Komuter trains"],
+    bus: ["is on a Rapid bus", "are on Rapid buses"],
+    shuttle: ["is on the Shuttle Tebrau to Singapore", "are on the Shuttle Tebrau to Singapore"],
   },
   education: {
-    less_than_hs: ["has no high-school diploma", "have no high-school diploma"],
-    high_school: ["finished high school (or a GED) but no college", "finished high school (or a GED) but no college"],
-    some_college: ["has some college or an associate's degree", "have some college or an associate's degree"],
-    bachelors: ["has a bachelor's degree (and no higher)", "have a bachelor's degree (and no higher)"],
-    graduate: ["has a master's, professional degree or doctorate", "have a master's, professional degree or doctorate"],
+    less_than_hs: ["stopped before SPM (no certificate, UPSR or PT3)", "stopped before SPM (no certificate, UPSR or PT3)"],
+    high_school: ["has SPM as their highest certificate", "have SPM as their highest certificate"],
+    some_college: ["has STPM or a skills certificate", "have STPM or a skills certificate"],
+    bachelors: ["has a diploma", "have a diploma"],
+    graduate: ["has a degree (bachelor's, master's or PhD)", "have a degree (bachelor's, master's or PhD)"],
   },
   ethnicity: {
     bumi_malay: ["is Malay", "are Malay"],
@@ -72,11 +72,11 @@ const PHRASE = {
 
 // Short legend labels (the file's labels are long).
 const SHORT = {
-  workforce: { executive: "Executives", engineer: "Engineers", scholar: "Teachers & arts", healer: "Health", service: "Service",
-    clerk: "Sales & office", farmer: "Farm", builder: "Builders", maker: "Makers & movers" },
+  workforce: { executive: "Managers", engineer: "Professionals", scholar: "Technicians", clerk: "Clerical", service: "Service & sales",
+    farmer: "Farm & fishery", builder: "Craft & trades", maker: "Machine operators", labourer: "Elementary" },
   age: { child: "Under 18", young: "18–34", midlife: "35–64", elder: "65+" },
-  commute: { drove_alone: "Drive alone", carpool: "Carpool", transit: "Transit", walk: "Walk", other: "Bike & other", home: "From home" },
-  education: { less_than_hs: "No diploma", high_school: "High school", some_college: "Some college", bachelors: "Bachelor's", graduate: "Graduate" },
+  commute: { mrt: "MRT", lrt: "LRT", monorail: "Monorail", komuter: "Komuter", bus: "Rapid bus", shuttle: "Shuttle Tebrau" },
+  education: { less_than_hs: "Below SPM", high_school: "SPM", some_college: "STPM & cert.", bachelors: "Diploma", graduate: "Degree" },
   ethnicity: { bumi_malay: "Malay", bumi_other: "Other Bumiputera", chinese: "Chinese", indian: "Indian", other_citizen: "Other citizens", other_noncitizen: "Non-citizens" },
   nativity: { born_in_state: "This state", other_state: "Other state", native_abroad: "U.S. citizen abroad", foreign_born: "Other country" },
 };
@@ -190,7 +190,9 @@ export function citizensHtml(m, data) {
       return s > 0 ? `<i style="flex:${s};background:${esc(CATEGORY_COLOR[rd.id]?.[k] || "#888")}" title="${esc(SHORT[rd.id]?.[k] || k)}: ${pct(s, 1)} in Malaysia"></i>` : "";
     }).join("")}</div></div>` : "";
     const cap = `Each figure ≈ ${compact(per)} ${rd.noun[1]} · ${compact(row.total)} in all${rd.n && !row.figures ? " · rounded here" : ""}`;
-    const extra = rd.id === "age" && med != null ? ` · median age ${med.toFixed(1)}${usMed != null ? ` (MY ${usMed.toFixed(1)})` : ""}` : "";
+    const extra = rd.id === "age" && med != null ? ` · median age ${med.toFixed(1)}${usMed != null ? ` (MY ${usMed.toFixed(1)})` : ""}`
+      : rd.id === "commute" && row.per_worker != null ? ` · ${row.per_worker.toFixed(2)} trips per employed resident`
+      : "";
     return `<div class="cv-cz-row" data-row="${rd.id}" style="--n:${n}">${head}
       <div class="cv-figs" role="group" aria-label="${esc(rd.title)}: ${keys.filter((k) => figs[k]).map((k) => `${figs[k]} of ${n} ${SHORT[rd.id]?.[k] || k}`).join(", ")}">${cells.join("")}</div>
       ${usBar}
@@ -204,14 +206,14 @@ export function citizensHtml(m, data) {
   return `
     <div class="cv-cz-top">
       ${chip(med, usMed, (v) => v.toFixed(1), "median age", "Median age, estimated from DOSM's five-year age groups (2025)")}
-      ${chip(ba, usBa, (v) => pct(v, 0), "have a degree", "Adults 25+ with a bachelor's degree or higher")}
+      ${chip(ba, usBa, (v) => pct(v, 0), "have a degree", "Share of the labour force with a degree (DOSM LFS 2025, state figures weighted by where residents live)")}
       ${chip(fb, usFb, (v) => pct(v, 0), "non-citizens", "Residents who are not Malaysian citizens (DOSM 2025)")}
       ${chip(m.city.poverty, m.nation.nation.poverty, (v) => pct(v, 1), "in poverty", "Households below the poverty line (DOSM HIES 2024)")}
     </div>
     ${great}
     ${unreliable}
     <div class="cv-cz${row0.reliable === false ? " unreliable" : ""}">${rows}</div>
-    <p class="cv-note">${esc(data.vintage || "DOSM")}. Figures are rounded (largest remainder) so each row adds up; hover or tap a figure for its share. The 15–19 age group is split 3:2 at 18. DOSM publishes no district figures on occupations, commuting or degrees, so those rows are left out.</p>`;
+    <p class="cv-note">${esc(data.vintage || "DOSM")}. Figures are rounded (largest remainder) so each row adds up; hover or tap a figure for its share. The 15–19 age group is split 3:2 at 18. Education is the labour force's highest certificate (DOSM LFS 2025), published only by state, so it is ${esc((row0.education?.states || []).join(" and ") || "the state")}'s mix weighted by where the city's residents live; Workforce (occupations, MASCO 2020, DOSM LFS 2025) is made the same way. Malaysia publishes no official figures on where residents were born by state, so Origins is left out. Commute is not a survey of how people get to work (Malaysia has none): it splits the city's public-transport trips on an average weekday (Nov 2025–Oct 2026, data.gov.my) between services. Trips are journeys, not people (a return commute is two), and most travel is still by car: 90% of Malaysian households own one (DOSM 2022; see the Cars and Motorbikes lenses).</p>`;
 }
 
 /** Paint the figure canvases and wire the read-outs. */

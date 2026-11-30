@@ -299,6 +299,28 @@ function education(m) {
   </section>`;
 }
 
+function spotlight(m) {
+  const c = m.city, n = m.nation.nation, sc = n.sectors;
+  if (!c.jobs || !sc) return "";
+  const total = Object.values(c.jobs).reduce((a, b) => a + b, 0) || 1;
+  const nTot = Object.values(n.jobs || {}).reduce((a, b) => a + b, 0) || 1;
+  const row = (k, lbl, ic, note) => {
+    const v = c.jobs[k] || 0, sh = v / total, ns = (n.jobs?.[k] || 0) / nTot, lq = ns ? sh / ns : null;
+    return `<div><span class="lbl">${icon(ic, "", { size: 14 })} ${esc(lbl)}</span><b>${compact(v)}</b>
+      <small>${pct(sh, 1)} of jobs${lq ? ` · <span class="${lq >= 1 ? "good" : "bad"}">×${lq.toFixed(1)}</span> Malaysia` : ""}</small><small>${note}</small></div>`;
+  };
+  const bank = (c.banking || []).map((b) => `<li><b>${esc(b.state)}</b>: ${int(b.branches)} branches of ${b.banks} banks
+      <span class="muted">(${b.top.map(([nm, v]) => `${esc(nm)} ${v}`).join(", ")})</span></li>`).join("");
+  return `<h4 class="cv-h4">Banking, IT and consulting <span class="muted">residents' jobs, 2025</span></h4>
+    <div class="cv-gdp">
+      ${row("finance", "Banking & finance", "i-finance", `Malaysia's financial services sector employs ${int(sc.fin_employees)} (${esc(sc.fin_employees_date)}).`)}
+      ${row("information", "IT & communication", "i-information", `MDEC's 2025 approvals promise ${compact(sc.digital_jobs_2025)}+ digital jobs (AI ${compact(sc.ai_jobs_2025)}, GBS ${compact(sc.gbs_jobs_2025)}); about 90% land in KL and Selangor.`)}
+      ${row("professional", "Consulting & professional", "i-professional", "Consulting, accounting, legal, engineering and research firms (MSIC section M).")}
+    </div>
+    ${bank ? `<p class="cv-lead">Commercial bank branches in this city's state${(c.banking || []).length > 1 ? "s" : ""} (31 Dec 2025):</p><ul class="cv-medlist">${bank}</ul>` : ""}
+    <p class="cv-note">Jobs: DOSM LFS 2025 by industry (state mix, as above). Banks publish branches only by state (Association of Banks in Malaysia); company headcounts for banks, multinationals and consulting firms in Malaysia are not published officially, so none are shown. Multinational investment: MIDA approved RM${sc.mida_invest_2025_bn} billion in 2025, expected to create ${int(sc.mida_jobs_2025)} jobs, with RM${sc.ict_invest_2025_bn} billion in information and communication.</p>`;
+}
+
 function wfCards(m) {
   const c = m.city, n = m.nation.nation;
   const card = (lbl, v, sub) => `<div><span class="lbl">${esc(lbl)}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
@@ -344,6 +366,7 @@ function workforce(m) {
     ${wfCards(m)}
     <p class="cv-lead">Where the city's ${int(m.city.employed)} employed residents work, by industry. <span class="cv-lq hi">×N</span> compares an industry's share of jobs with its share in Malaysia.</p>
     <div class="cv-blds">${cards || `<p class="muted cv-note">No industry data.</p>`}</div>
+    ${spotlight(m)}
     <p class="cv-note">DOSM Labour Force Survey 2025, employed persons by industry (MSIC 2008, by where people live). DOSM publishes the industry mix only by state, so this is ${esc((m.city.jobs_states || []).join(" and "))}'s mix${(m.city.jobs_states || []).length > 1 ? ", weighted by where the city's residents live," : ""} applied to the city's employed residents (district LFS 2024). Wholesale and retail are one section in MSIC, shown as Trade.</p>
   </section>`;
 }

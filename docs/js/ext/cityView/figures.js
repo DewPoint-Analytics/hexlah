@@ -31,12 +31,13 @@ export function loadPainter() {
 export const CATEGORY_COLOR = {
   workforce: {
     executive: "#3d4f86", engineer: "#2f8fc4", scholar: "#8a5bc4", healer: "#d8dde4", service: "#d07a3a",
-    clerk: "#c9a23a", farmer: "#6c9a3a", builder: "#e0b020", maker: "#8a5a3a",
+    clerk: "#c9a23a", farmer: "#6c9a3a", builder: "#e0b020", maker: "#8a5a3a", labourer: "#7a7f88",
   },
   age: { child: "#7cc4e8", young: "#5fae6a", midlife: "#c08a4a", elder: "#a8a4b8" },
   ethnicity: { bumi_malay: "#2f8f5a", bumi_other: "#c08a3a", chinese: "#c8463a", indian: "#d8a23a", other_citizen: "#7a8aa0", other_noncitizen: "#5a6ec4" },
   commute: {
     drove_alone: "#c0503a", carpool: "#d0a040", transit: "#3a8ad0", walk: "#5fae6a", other: "#9a6ac4", home: "#c9a45c",
+    mrt: "#2e8b57", lrt: "#3a6ad0", monorail: "#8cc63f", komuter: "#c0503a", bus: "#d0a040", shuttle: "#9a6ac4",
   },
   education: {
     less_than_hs: "#7a7f88", high_school: "#a88a5a", some_college: "#5f9ac4", bachelors: "#3a6ad0", graduate: "#7a3ac4",
@@ -543,6 +544,12 @@ const PAINT = {
       rect(ctx, 0.4, 2.62, 0.3, 0.2, "#1c1f26", 0.05);
       rect(ctx, 1.3, 2.62, 0.3, 0.2, "#1c1f26", 0.05);
     },
+    mrt(ctx, c) { PAINT.commute.transit(ctx, c); },
+    lrt(ctx, c) { PAINT.commute.transit(ctx, c); },
+    monorail(ctx, c) { PAINT.commute.transit(ctx, c); },
+    komuter(ctx, c) { PAINT.commute.transit(ctx, c); },
+    bus(ctx, c) { PAINT.commute.transit(ctx, c); },
+    shuttle(ctx, c) { PAINT.commute.transit(ctx, c); },
     walk(ctx, c) {
       const p = person(ctx, c, { hair: "#3a2a1a", stride: 0.28 });
       void p;
