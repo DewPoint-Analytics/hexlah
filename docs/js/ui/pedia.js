@@ -9,7 +9,7 @@ const COVER_ICON = { forest_deciduous: "l-forest", forest_evergreen: "l-forest",
 const inkOn = (hex) => {
   try { return /^#[0-9a-f]{6}$/i.test(hex || "") && luminance(parseHex(hex)) > 0.4 ? "#1c1710" : "#f8f0d8"; } catch { return "#f8f0d8"; }
 };
-const CATEGORY = { energy: "Energy", mineral: "Minerals", agri: "Agriculture", trade: "Trade" };
+const CATEGORY = { energy: "Energy", mineral: "Minerals", agri: "Agriculture", trade: "Trade", industry: "Industry", knowledge: "Knowledge" };
 
 export function initPedia(data) {
   const modal = document.getElementById("pedia");
