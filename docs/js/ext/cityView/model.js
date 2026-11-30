@@ -24,8 +24,9 @@ export const INDUSTRY = {
   other: { short: "Other services", color: "#4b4b4b" },
   public_admin: { short: "Government", color: "#3a5a4a" },
   government: { short: "Government", color: "#3a5a4a" },
+  services: { short: "Services", color: "#2b4f8a" },
 };
-export const industryIcon = (k) => `i-${k === "government" ? "public_admin" : k}`;
+export const industryIcon = (k) => (k === "services" ? "i-professional" : `i-${k === "government" ? "public_admin" : k}`);
 
 // Land-use groups shown as a hex's "tile yield" (world.json pct keys → group). Cover ids give the map colour.
 export const LAND = [
@@ -60,12 +61,14 @@ export function jobIndustries(city, nation) {
 /** GDP by industry (BEA CAGDP2) with shares and location quotients vs U.S. GDP shares. */
 export function gdpIndustries(city, nation) {
   const g = city.gdp_by_industry;
-  const ng = nation.nation.gdp_by_industry || {};
+  const use2020 = city.gdp_year === 2020 && nation.nation.gdp_by_industry_2020;
+  const ng = (use2020 ? nation.nation.gdp_by_industry_2020 : nation.nation.gdp_by_industry) || {};
   if (!g) return [];
   // Shares of the metro's whole GDP (not of the disclosed industries only), so a withheld sector cannot inflate
   // the others.
   const total = Number.isFinite(city.gdp) && city.gdp > 0 ? city.gdp : sum(g) || 1;
-  const nTotal = Number.isFinite(nation.nation.gdp) && nation.nation.gdp > 0 ? nation.nation.gdp : sum(ng) || 1;
+  const ngdp = use2020 ? nation.nation.gdp_2020 : nation.nation.gdp;
+  const nTotal = Number.isFinite(ngdp) && ngdp > 0 ? ngdp : sum(ng) || 1;
   const est = new Set(city.gdp_estimated || []);
   const rows = Object.entries(g)
     .filter(([, v]) => Number.isFinite(v) && v > 0)
@@ -231,6 +234,7 @@ export function resourceValue(item, type, compact) {
   const u = type?.unit || "";
   if (u === "MW") return v >= 1000 ? `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)} GW` : `${Math.round(v)} MW`;
   if (u === "employees") return `${compact(v)} workers`;
+  if (u === "tonnes") return `${compact(v)} t`;
   if (/tons/.test(u)) return `${compact(v)} t/yr`;
   if (/km²/.test(u)) return `${compact(v)} km² play`;
   return `${compact(v)} ${u}`.trim();

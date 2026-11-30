@@ -172,7 +172,7 @@ export async function install(app) {
     // Room for the city banner above, the lens dock below and the legend at the top left.
     app.fitBounds(b.x0, b.y0, b.x1, b.y1, {
       padTop: mobile ? 72 : 84, padBottom: mobile ? 16 : 86, padLeft: mobile ? 16 : 60, padRight: mobile ? 16 : 40,
-      maxScale: 90 / R, ms: 850,
+      maxScale: 120 / R, ms: 850,
     });
   }
 

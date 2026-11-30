@@ -34,6 +34,7 @@ export const CATEGORY_COLOR = {
     clerk: "#c9a23a", farmer: "#6c9a3a", builder: "#e0b020", maker: "#8a5a3a",
   },
   age: { child: "#7cc4e8", young: "#5fae6a", midlife: "#c08a4a", elder: "#a8a4b8" },
+  ethnicity: { bumi_malay: "#2f8f5a", bumi_other: "#c08a3a", chinese: "#c8463a", indian: "#d8a23a", other_citizen: "#7a8aa0", other_noncitizen: "#5a6ec4" },
   commute: {
     drove_alone: "#c0503a", carpool: "#d0a040", transit: "#3a8ad0", walk: "#5fae6a", other: "#9a6ac4", home: "#c9a45c",
   },
