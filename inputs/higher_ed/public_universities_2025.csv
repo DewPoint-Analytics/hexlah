@@ -1,0 +1,21 @@
+id,name,short,main_campus,lon,lat,state,phd,masters,bachelor,phd_intake,phd_output,masters_intake,masters_output,bachelor_intake,bachelor_output,international,staff,staff_phd,staff_masters,medicine,dentistry,new_dentists_2024
+um,Universiti Malaya,UM,Kuala Lumpur,101.6544,3.1209,W.P. Kuala Lumpur,6050,11765,22140,1381,654,4483,4866,6629,4125,12043,2462,1786,485,1,1,48
+usm,Universiti Sains Malaysia,USM,Gelugor,100.3020,5.3559,Pulau Pinang,6256,6936,21440,1087,917,3350,3488,5797,4934,8730,1895,1378,425,1,1,46
+ukm,Universiti Kebangsaan Malaysia,UKM,Bangi,101.7774,2.9264,Selangor,5815,7415,22617,880,569,3484,3033,5983,4441,9191,1980,1535,366,1,1,23
+upm,Universiti Putra Malaysia,UPM,Serdang,101.7072,2.9996,Selangor,4506,4564,18152,803,802,1969,1905,5408,3757,6281,1795,1455,282,1,0,
+utm,Universiti Teknologi Malaysia,UTM,Skudai,103.6390,1.5590,Johor,4414,3739,20484,828,662,1825,1404,5271,4101,4852,1581,1476,99,0,0,
+uum,Universiti Utara Malaysia,UUM,Sintok,100.5040,6.4570,Kedah,2024,1767,23230,351,318,842,719,5398,5501,1929,1259,1021,205,0,0,
+uiam,Universiti Islam Antarabangsa Malaysia,UIAM,Gombak,101.7340,3.2530,Selangor,1495,2600,21877,382,246,1092,597,6256,4042,3207,1979,1237,525,1,1,54
+unimas,Universiti Malaysia Sarawak,UNIMAS,Kota Samarahan,110.4290,1.4660,Sarawak,1155,1649,15076,196,9,592,322,4669,3435,709,891,504,339,1,0,
+ums,Universiti Malaysia Sabah,UMS,Kota Kinabalu,116.1210,6.0340,Sabah,1285,1437,17133,239,194,514,303,4810,3096,852,1177,798,339,1,0,
+upsi,Universiti Pendidikan Sultan Idris,UPSI,Tanjong Malim,101.5240,3.6850,Perak,2333,2638,17186,516,259,1062,752,4635,4453,1422,853,667,146,0,0,
+uitm,Universiti Teknologi MARA,UiTM,Shah Alam,101.5030,3.0690,Selangor,4411,6711,103028,831,511,3285,2074,37626,28006,1938,9043,3915,4990,1,1,79
+unisza,Universiti Sultan Zainal Abidin,UniSZA,Kuala Terengganu,103.0870,5.3990,Terengganu,854,655,10980,218,115,221,89,3214,2513,986,721,481,196,1,0,
+umt,Universiti Malaysia Terengganu,UMT,Kuala Nerus,103.0860,5.4110,Terengganu,609,552,8906,81,96,184,164,2442,2210,422,648,562,69,0,0,
+usim,Universiti Sains Islam Malaysia,USIM,Nilai,101.7580,2.8430,Negeri Sembilan,801,527,11233,217,97,222,100,2895,2923,728,857,602,195,1,1,36
+uthm,Universiti Tun Hussein Onn Malaysia,UTHM,Parit Raja,103.0860,1.8580,Johor,1210,1577,13932,130,152,685,396,3985,3614,1050,1154,848,255,0,0,
+utem,Universiti Teknikal Malaysia Melaka,UTeM,Durian Tunggal,102.3200,2.3130,Melaka,698,666,14927,142,92,264,201,4863,2597,705,883,612,236,0,0,
+umpsa,Universiti Malaysia Pahang Al-Sultan Abdullah,UMPSA,Pekan,103.4300,3.5440,Pahang,881,805,9973,214,90,260,392,3176,2837,566,817,606,170,0,0,
+unimap,Universiti Malaysia Perlis,UniMAP,Arau,100.2720,6.4610,Perlis,535,564,11599,118,74,170,113,4403,2810,552,1115,747,219,0,0,
+umk,Universiti Malaysia Kelantan,UMK,Kota Bharu,102.2840,6.1650,Kelantan,529,427,13696,26,92,84,165,3450,2804,374,532,360,148,0,0,
+upnm,Universiti Pertahanan Nasional Malaysia,UPNM,Sungai Besi,101.7250,3.0500,W.P. Kuala Lumpur,179,218,3563,35,25,93,54,1621,783,28,400,255,136,1,0,
