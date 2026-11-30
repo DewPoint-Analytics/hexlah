@@ -11,6 +11,7 @@ import districts
 import mapart
 import citymetro
 import education
+import workforce
 
 from shapely.geometry import Polygon, shape
 from shapely.strtree import STRtree
@@ -92,9 +93,15 @@ LENS_STYLE = {  # id: (ramp, svg icon, emoji, new name, short label)
  "mosques_pc": ("faith", "l-faith", "🕌", None, None),
  "tourism": ("amen", "i-accommodation", "🏨", None, None),
  "data_centres": ("broadband", "i-information", "🖥️", None, None),
- "edu_completion": ("degrees", "l-degrees", "🎓", None, "Schooling"),
+ "edu_completion": ("degrees", "i-education", "🏫", None, "Schooling"),
  "edu_ptr": ("commute", "i-education", "🧑‍🏫", None, None),
  "edu_schools": ("degrees", "i-education", "🏫", None, None),
+ "degrees": ("degrees", "l-degrees", "🎓", None, None),
+ "diplomas": ("broadband", "l-degree", "📜", None, None),
+ "postgrads": ("foreign", "i-education", "🧑‍🎓", None, None),
+ "uni_students": ("homeown", "l-degrees", "🎒", None, None),
+ "doctors": ("uninsured", "i-health", "🩺", None, None),
+ "dentists": ("home", "i-health", "🦷", None, None),
 }
 def style_lenses(lenses):
     for l in lenses:
@@ -306,8 +313,12 @@ def main():
             children[k] = v
     edu_lenses, edu_county, edu_nat, edu_units = education.build(world, INPUT, children)
     nation["nation"]["education"] = edu_nat
+    wf = workforce.load(INPUT)
+    workforce.add_universities(wf, resources, mapart.Grid(world), project, owner, world)
     citizens, cdistricts, ccounties = citymetro.build(world, cities, nation, resources, wonders, infrastructure, INPUT,
                                                       edu=(edu_county, edu_units))
+    state_pop = {s["name"]: s["population"] for s in mapped}
+    workforce.apply(wf, world, cities, nation, resources, state_pop, {s["abbr"]: s["name"] for s in mapped})
     write("nation", nation)
     write("cities", cities)
     write("resources", resources)
@@ -371,12 +382,14 @@ def main():
                        "domain":[round(min(vv),4),round(max(vv),4)],"ramp":ramp,"higher_is":"neutral","source":source,
                        "description":desc,"values":[round(values[o],4) if o>=0 and values[o] is not None else None for o in owner]})
     lenses.extend(edu_lenses)
+    lenses.extend(workforce.lenses(wf, mapped, owner, state_pop))
     style_lenses(district_lenses); style_lenses(lenses)
     write("lenses",{"vintage":"DOSM, latest district and state releases","groups":districts.GROUPS,
                     "lenses":district_lenses+lenses})
     SOURCES.extend(districts.SOURCES)
     SOURCES.extend(mapart.SOURCES)
     SOURCES.extend(education.SOURCES)
+    SOURCES.extend(workforce.SOURCES)
     SOURCES.append({"id":"dci_dc","name":"Mordor Intelligence DCI, Malaysia data center list (data as of 4 November 2026): IT load by state and selected campuses","url":"https://www.mordorintelligence.com/dci/malaysia-data-center-list","license":"Public web page"})
     SOURCES.append({"id":"dosm_hies_2024","name":"DOSM Household Income Survey 2024: Malaysia median household income RM7,017, absolute poverty 5.1%, Gini 0.390","url":"https://www.dosm.gov.my/portal-main/release-content/household-income-survey-report--malaysia--states-2024","license":"Government publication"})
     SOURCES.append({"id":"mpob_area","name":"MPOB, oil palm planted area by state, December 2024","url":"https://bepi.mpob.gov.my/images/area/2024/Area_summary2024.pdf","license":"Government publication"})
