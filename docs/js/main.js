@@ -77,6 +77,8 @@ async function main() {
   const canvas = document.getElementById("map");
   const ctx = canvas.getContext("2d");
   const cam = new Camera(world.width, world.height);
+  // Hexlah: our hexes are 10 km (USACiv's are 25 km), so allow zooming in until a hex is as big on screen as his.
+  cam.maxScale = Math.max(cam.maxScale, 150 / ((world.grid && world.grid.radius) || 25));
   let dpr = 1;
   let hits = [];
   let queued = false;
@@ -1267,7 +1269,9 @@ async function main() {
   requestAnimationFrame(() => setTimeout(kickEager, 0));
   setTimeout(kickEager, 400);
   // Extensions load after the first frame is on its way; a missing extension folder is fine.
-  import("./ext/layers/index.js").then((m) => m.install(app)).catch((err) => console.warn("map layers:", err));
+  // City View and the map layers (the advisors extension is U.S.-only and stays off).
+  import("./ext/index.js").then((m) => m.installExtensions(app, ["./cityView/index.js", "./layers/index.js"]))
+    .catch((err) => console.warn("extensions:", err));
 }
 
 main().catch((err) => {
