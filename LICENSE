@@ -6,8 +6,7 @@ repository created by DewPoint Analytics is All Rights Reserved. This includes
 the Malaysia data pipeline (build.py, workforce.py, transport.py and the other
 build scripts), the district, port, education, transport and tourism layers,
 the City View additions, the changes to the original renderer, the website
-design, the trailer video and its captions, the README text and the
-photographs supplied by DewPoint Analytics.
+design, the trailer video and its captions, and the README text.
 
 No part of this work may be copied, modified, distributed, re-hosted or used,
 commercially or otherwise, without prior written permission from
@@ -41,6 +40,9 @@ Third-party parts keep their own licences
    - data.gov.my datasets: see data.gov.my terms
    - Wikimedia Commons and Unsplash photographs: the licence stated in each
      photo credit
+   - Other photographs shown in the README remain the property of their
+     respective owners. DewPoint Analytics claims no rights in them and will
+     credit or remove any of them on request (see the README).
 
 3. The trailer's music, "Epic Blockbuster 2" from FreePD.com, is dedicated to
    the public domain under CC0 1.0. The trailer's visuals, captions and editing
